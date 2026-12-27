@@ -18,145 +18,171 @@
 <h1 align="center">SCOverlay User Manual</h1>
 
 <p align="center">
-  <strong>Installing, configuring and using SCOverlay and its add-ons.</strong>
+  <strong>Installing, configuring and using SCOverlay and its addons.</strong>
   <br>
-  Written for SCOverlay 0.0.5.x.
+  Written for SCOverlay 0.1.
 </p>
 
 ---
 
-## Table of Contents
+## Contents
 
-1.  [**Installation & First Launch**](#1-installation--first-launch)
-2.  [**Basic Controls**](#2-basic-controls)
-3.  [**Settings**](#3-settings)
-4.  [**The Add-on Gallery**](#4-the-add-on-gallery)
-5.  [**Add-on Guides**](#5-add-on-guides)
-    *   [ExecTimer](#exectimer-the-hangar-timer)
-    *   [QuickSheets](#quicksheets-your-in-game-image-viewer)
-    *   [The other add-ons](#the-other-add-ons)
-6.  [**Updates**](#6-updates)
-7.  [**Troubleshooting & FAQ**](#7-troubleshooting--faq)
+1. [Install and first start](#1-install-and-first-start)
+2. [Coming from an older version](#2-coming-from-an-older-version)
+3. [The launcher](#3-the-launcher)
+4. [The overlay](#4-the-overlay)
+5. [Adding and managing addons](#5-adding-and-managing-addons)
+6. [Live data from the game](#6-live-data-from-the-game)
+7. [The addons](#7-the-addons)
+8. [Updates](#8-updates)
+9. [When something does not work](#9-when-something-does-not-work)
 
 ---
 
-## 1. Installation & First Launch
+## 1. Install and first start
 
-**Step 1: Download**
--   ➡️ Get the newest installer from the website: **https://scoverlay.it-en.ch/download/core** (the link always points at the current version).
--   ✔️ Windows SmartScreen will show a warning, because the installer is not code-signed. Click *More info → Run anyway*. If you want to check the file first, [SECURITY.md](../SECURITY.md) shows how to compare its SHA-256 with the published one.
+1. Download the installer: **https://scoverlay.it-en.ch/download/core**
+2. Run it. Windows warns you because it is not signed: *More info → Run anyway*. If you want to check the file first, the steps are in [Security and privacy](../SECURITY.md).
+3. Start SCOverlay. The first time, a **tour** shows what there is. It takes about a minute. You choose the language on the first page and your addons on the last one.
+4. If SCOverlay does not find the Star Citizen folder, the overview says "Game folder missing". Click **Set game folder** and choose the folder `LIVE`. Some addons need it to read your game.
 
-**Step 2: Install**
--   ➡️ Run the installer and click through it.
--   ✔️ It asks where Star Citizen is installed. Choose the `LIVE` folder (for example `C:\Program Files\Roberts Space Industries\StarCitizen\LIVE`). Add-ons use this to find `Game.log` and the game's text files. If you skip it, SCOverlay asks again on first launch, and you can change it any time under *Settings → General*.
+You can open the tour again at any time under **Settings → Help**.
 
-**Step 3: First launch**
--   ➡️ Start SCOverlay from the Start menu or desktop shortcut.
--   ✔️ Nothing big opens. SCOverlay lives in the **system tray**, the area with the small icons next to the clock. A right-click on its icon shows the menu (settings, exit).
--   ✔️ On the very first start SCOverlay offers to install the default add-ons (ExecTimer, QuickSheets, a demo). Click **Yes**; they are downloaded, verified and set up, and SCOverlay restarts.
+## 2. Coming from an older version
 
-That's it. Launch Star Citizen and read on.
+A lot is new in 0.1, and **your previous addons are gone on purpose**. Everyone starts fresh and adds the ones they want.
 
-## 2. Basic Controls
+- In the tour, **Select the ones I had** picks everything you had before.
+- Your settings, hotkeys and data stay. They come back with the addon.
+- Nothing was deleted. The old addons are in `%appdata%\SCOverlay\addons-vorher`. Your own sheets from QuickSheets are carried over when you add it.
+- Addons that did not come from the Gallery stay installed.
+- The settings are no longer in the overlay but in the launcher.
 
--   **Open / close the overlay:** <kbd>Shift</kbd> + <kbd>F10</kbd> by default. Press once to show the panel, again to hide it. You can rebind it under *Settings → Shortcuts*.
--   **The panel:** one tile per add-on. Click a tile to open that add-on's menu or window. The footer has the hotkey overview on the left and the *Gallery* and *Settings* buttons on the right.
--   **If the hotkey doesn't reach the game:** turn on the *ScrollLock fallback* under *Settings → Shortcuts*. Then a **double-tap on <kbd>Scroll Lock</kbd>** opens the overlay; that works even in games that swallow other combinations.
--   **Add-on hotkeys:** many add-ons have their own hotkey (listed in section 5 and under *Settings → Shortcuts*, where all of them can be rebound).
+## 3. The launcher
 
-## 3. Settings
+<p align="center"><img src="../assets/manual/overview-en.png" alt="Overview in the launcher" width="720"></p>
 
-Open the overlay and click **Settings** in the footer.
+The launcher opens when you start SCOverlay. When you close it, SCOverlay keeps running. You then find it through the icon next to the clock or the **Launcher** button in the overlay.
 
--   **General**
-    *   `Language`: English (default) or German. Takes effect immediately for the core; an add-on window that is already open picks it up when you open it next.
-    *   `Star Citizen folder`: where the game is installed. Change it here if you play on PTU or moved the game.
-    *   `Start with Windows` and `Show overlay on start`: off by default. With the second one off, SCOverlay starts quietly in the tray and waits for the hotkey.
-    *   `Unlock Window`: lets you drag and resize the overlay. Lock it again when you're happy with the position.
-    *   `Connection`: shows when the website was last reached. This is the same connection the updater uses.
-    *   `Support the project`: opens the donation page in your browser.
--   **Display**
-    *   `Overlay width / height`: size of the panel in percent of the screen.
-    *   `Tile size`: 60–200 %. Tiles keep this size no matter how large the panel is; a bigger panel shows more tiles, not bigger ones.
-    *   `Theme` and colours.
--   **Shortcuts**
-    *   `Toggle hotkey`: click *Rebind* and press your combination.
-    *   `ScrollLock fallback`: see section 2.
-    *   Every add-on hotkey, with a short description of what it does.
--   **Audio**: which input and output device SCOverlay uses for the sounds add-ons play.
--   **Advanced**: tray icon on/off, the *Enable Debug Log* switch (turn it on before reporting a bug), *Open Data Folder* and a *Bug Report* shortcut.
--   **Addons** (button in the settings): the list of installed add-ons with their versions, enable/disable per add-on, and *Install Addon from .zip* for a package you got outside the Gallery.
+| Page | What you find there |
+|---|---|
+| **Overview** | Whether everything is ready, questions and notes from addons, updates, important hotkeys |
+| **My addons** | Switch on and off, set up (gear), remove |
+| **Gallery** | New addons |
+| **News** | What changed |
+| **Hotkeys** | All hotkeys at a glance |
+| **Settings** | All settings of SCOverlay |
 
-## 4. The Add-on Gallery
+<kbd>Ctrl</kbd> + <kbd>K</kbd> searches addons, settings and hotkeys.
 
-Click **Gallery** in the footer of the main panel. Each card shows an add-on with its description, author and version.
+### Settings
 
--   **Install** downloads the add-on, verifies it and puts it in place. A strip at the top then asks you to **restart** SCOverlay: add-ons are loaded once at startup.
--   **Enable / Disable** switches an installed add-on off without removing it. Also needs a restart.
--   **Remove** deletes the add-on's folder. If SCOverlay still has the add-on loaded, the removal fails with a message; disable it, restart, then remove.
--   Clicking the picture or text of a card opens the add-on's page on the website in your browser.
+<p align="center"><img src="../assets/manual/settings-en.png" alt="Settings in the launcher" width="720"></p>
 
-The same add-ons are listed on the website: https://scoverlay.it-en.ch/gallery
+- **Star Citizen:** game folder and live data (see [section 6](#6-live-data-from-the-game)).
+- **Overlay:** colours, size of the bar and the windows. **Show overlay** brings the real overlay to the front, so you see what happens while you adjust it.
+- **SCOverlay:** language, start with Windows, what opens on start, speaker for sounds.
+- **Help:** tour, report a problem, log, data folder, exit SCOverlay.
 
-Every add-on in the Gallery is built and published by the SCOverlay maintainer from source he holds. What that means for you, and what it doesn't, is spelled out in [SECURITY.md](../SECURITY.md).
+Everything applies immediately.
 
-## 5. Add-on Guides
+## 4. The overlay
 
-### ExecTimer: The Hangar Timer
+<p align="center"><img src="../assets/manual/overlay-en.jpg" alt="The overlay with bar, ExecTimer and Omnia" width="900"></p>
+<p align="center"><em>Shown here without the game on an empty background.</em></p>
 
--   **At a glance:** a countdown for the Executive Hangar cycle in Pyro, as a small HUD in a corner of your screen. It shows the five lamps, the current state (`HANGAR OPEN`, `HANGAR RESET`, `HANGAR CLOSED`) and the time to the next change.
--   **HUD mode** (in the add-on's menu): `Off`, `Always`, or `With overlay` (visible only while the main panel is open). The HUD is click-through, so it never gets in the way of the game.
--   **Corner:** pick one of the four screen corners.
--   **Pre-warning:** a sound a few minutes before the hangar opens (default 5 min). You can change the lead time, the volume and the sound file.
--   **Where the timing comes from:** the cycle anchor is synced from the website, because the hangar cycle shifts with every server restart and patch. If the timer is off by minutes after a patch, that is the anchor being corrected; it catches up on its own.
--   The **?** button in the add-on opens its own help window.
+- **<kbd>Shift</kbd> + <kbd>F10</kbd>** opens and closes it. You change the hotkey under **Hotkeys**.
+- **The bar at the bottom:** one click opens an addon, another click closes it. Gallery, Hotkeys, Launcher and Close are on the right.
+- **Windows** open at the edge. You can move them, they stay where you put them.
+- **At the top** is the clock, with live data also your place and ship.
+- **The hotkey does not work in the game?** Switch on the Scroll Lock key under **Hotkeys**. Then pressing <kbd>Scroll Lock</kbd> twice opens the overlay.
 
-### QuickSheets: Your In-Game Image Viewer
+## 5. Adding and managing addons
 
--   **At a glance:** show your own images (trade maps, mining guides, keybind charts) in windows over the game. Three StormBreaker sheets are included.
--   **Adding your own sheets:**
-    1.  Press <kbd>Win</kbd> + <kbd>R</kbd>, paste `%appdata%\SCOverlay\addons\QuickSheetAddon\sheets` and press Enter.
-    2.  Put `.png` or `.jpg` files in that folder. Sub-folders become sub-menus, so you can sort them (`Mining`, `Trading`, …).
-    3.  A folder that contains exactly one image named like the folder opens that image directly instead of showing a sub-menu.
-    4.  Restart SCOverlay; the menu is built at startup.
--   **The sheet window:** zoom with the mouse wheel or the `−` / `+` / `FIT` buttons, drag the image around, `PIN` keeps the window visible while the main panel is closed (`WIN` hides it with the panel), and the button on the far right switches to fullscreen and back.
+<p align="center"><img src="../assets/manual/gallery-en.png" alt="The Gallery" width="720"></p>
 
-### The other add-ons
+- **Add:** click **Install** in the **Gallery**. All addons are free.
+- **Switch off:** use the switch under **My addons**. The addon stays installed.
+- **Set up:** click the gear under **My addons**. You also change the addon's hotkeys there.
+- **Remove:** click the bin under **My addons**.
+- **From a file:** click **Install from file** under **My addons**. Only use files from people you trust: an addon can do everything on your PC that SCOverlay can.
 
-Each of these has its own window and, mostly, its own help page inside. Hotkeys are the defaults and can be rebound under *Settings → Shortcuts*.
+If a change needs a restart of SCOverlay, the launcher says so and offers **Restart now**.
 
-| Add-on | What it does | Hotkey |
+## 6. Live data from the game
+
+Since Alpha 5.0, Star Citizen can share data with programs on your PC. Addons then know your place, your ship, your balance and the mission you track. **This is optional.** Flight Log and Life Signs need it, all others work without it.
+
+1. In SCOverlay, open **Settings → Connect to the game → Set up**. The guide is there.
+2. In the game, open the options, tab **"Comms, FOIP, VR & Head Tracking"**.
+3. Set **Local Services Access** to **Local Only** and **Game Telemetry** to **Yes**.
+4. Leave **Game Telemetry Actions** off. SCOverlay only reads.
+5. Copy the **Game Telemetry Passphrase** into the field in SCOverlay, click **Check** and then **Save**.
+
+This is **not** the password of your RSI account. Never enter that one. If you press **Regenerate** in the game, a new passphrase applies. SCOverlay tells you, and you enter the new one.
+
+The data stays on your PC. Details: [Security and privacy](../SECURITY.md).
+
+## 7. The addons
+
+These are the default hotkeys. You change them with the gear of the addon.
+
+| Addon | What it does | Hotkey |
 |---|---|---|
-| **Wingman** | Accepts missions that party members share, automatically. Turn it on before you play; it starts off on every launch so it never presses a key you didn't expect. Missions can be blacklisted. | <kbd>Shift</kbd> + <kbd>Ü</kbd> toggles it |
-| **Omnia** | Search everything the game knows: planets, moons, stations, ships, items, missions, prices with age. | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>L</kbd> main window, <kbd>Shift</kbd> + <kbd>F5</kbd> quick search |
-| **OreScout** | Mining reference: ore → signature, location → ores, cluster value → ore and rock count. Optional HUD with your marked ores. | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>O</kbd> |
-| **Workbench** | Blueprints: which exist, which you own (read from your logs), ingredients, salvage yield, and a value calculator. | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>B</kbd> |
-| **OrgaStorage** | Shared spreadsheets for your org. Pair the add-on with your website account once (a six-character code, entered at https://scoverlay.it-en.ch/verbinden). | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>G</kbd> |
-| **MouseMover** | Warns you when you've been idle and then moves the mouse so the game doesn't kick you. Set the idle threshold in its menu. | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>M</kbd> toggles it |
-| **RepTracker** | Measure the reputation bar in the mobiGlas per contract and see what each mission is worth. A setup wizard guides the first measurement. | via its tile |
-| **CitizenHauler** | Trading companion with live UEX Corp data, route planning and route guidance. | via its tile |
-| **BetterPicture** | Photo mode with high-quality screenshots and a colour filter overlay. | via its tile |
+| **Omnia** | One search box for all of Star Citizen: places, ships, goods, gear, blueprints, missions and prices. Works offline too. | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>L</kbd>, <kbd>Shift</kbd> + <kbd>F5</kbd> |
+| **OreScout** | Which ore is found where, and what the number on your scanner means. Marked ores in a small in-game display. | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>O</kbd> |
+| **Workbench** | All blueprints: what you need, what you get back when dismantling, which ones you own. | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>B</kbd> |
+| **ExecTimer** | When the Executive Hangar in Pyro is open and for how long, with an alert beforehand. | from the bar |
+| **RepTracker** | Measures the reputation bar on the screen and shows how many missions are missing for the next rank. | <kbd>Shift</kbd> + <kbd>PageUp</kbd> |
+| **CitizenHauler** | Trade routes for your cargo space and your money, from buying to selling. Prices from UEXCorp. | <kbd>Shift</kbd> + <kbd>F9</kbd> |
+| **Grid-Planer / Grid Planner (new)** | Where every box goes in your cargo hold, sorted by stop. | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>K</kbd> |
+| **Flugbuch / Flight Log (new)** | Keeps a record of your session: earnings, ships, places and missions. Needs the live data. | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>F</kbd> |
+| **Crew-Kasse / Crew Split (new)** | Splits your group's earnings and tells you who sends how much to whom. | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>U</kbd> |
+| **Abholbereit / Ready Timer (new)** | Tells you when crafting, ship or refinery are done. You type in the remaining time. | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>T</kbd> |
+| **Lebenszeichen / Life Signs (new)** | Warns you before oxygen, health, temperature, drink or food run low. Needs the live data. | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>H</kbd> |
+| **QuickSheets** | Your own maps and guides over the game, sorted like a card index. | from the bar |
+| **OrgaStorage** | Shared tables for your organisation. Needs an account on the website, where the tables are stored. | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>G</kbd> |
+| **Wingman** | Accepts missions your party shares. Presses a key in the game to do so. | <kbd>Shift</kbd> + <kbd>Ü</kbd> |
+| **MouseMover** | Warns you when you have been idle for too long, then moves the mouse. | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>M</kbd> |
+| **BetterPicture** | Take pictures in the game and edit them right away. | <kbd>Shift</kbd> + <kbd>F12</kbd> |
 
-## 6. Updates
+<kbd>Shift</kbd> + <kbd>Ü</kbd> is the key to the right of <kbd>P</kbd> on a German keyboard. On other keyboards, choose your own hotkey for Wingman.
 
--   **At start** SCOverlay asks the website for new versions of the core and of every installed add-on. If there is one, a dialog offers to install it now.
--   **While you play** it checks again every two hours. A new version is only announced with a small toast; nothing is installed mid-game. It's installed at the next start.
--   Every download is verified against its published SHA-256 before it's unpacked. A download that doesn't match is deleted.
--   Nothing is ever downloaded without you confirming it.
+### Good to know
 
-## 7. Troubleshooting & FAQ
+- **QuickSheets:** put your own pictures (`.png`, `.jpg`) into the folder for sheets, one click in the addon opens it. Each subfolder becomes a tab. If a picture is named like a place, for example `Lorville.png`, it comes first there with live data.
+- **ExecTimer:** the cycle shifts with patches and server restarts. The addon syncs it over the internet.
+- **OrgaStorage:** connect the addon once with your account on the website. You enter the code at https://scoverlay.it-en.ch/verbinden.
+- **Workbench:** it reads which blueprints you own from the game log on your PC, so the list may be incomplete.
+- **Ready Timer:** the game does not tell when something is done. You type in the time from the terminal, for example "2h 15m".
+- **Wingman and MouseMover:** both send input. Cloud Imperium Games may regard that as forbidden automation. Whether you use them is up to you. Wingman is switched off after every start.
 
--   **Q: SmartScreen or my antivirus warns about SCOverlay. Is it safe?**
-    *   **A:** SCOverlay is not code-signed, so SmartScreen warns on every new version; that's expected and not a verdict on the file. What you *can* check is that the file is the one the website published: compare its SHA-256 with the value in `https://scoverlay.it-en.ch/api/updates/core` (the steps are in [SECURITY.md](../SECURITY.md)). Antivirus heuristics sometimes flag the global hotkey listener; the same document explains exactly what it does and why. If you don't want to trust that, don't run it; that's a legitimate choice.
--   **Q: The hotkey does nothing in the game.**
-    *   **A:** Turn on the *ScrollLock fallback* under *Settings → Shortcuts* and double-tap <kbd>Scroll Lock</kbd>. Also make sure the combination isn't bound in the game.
--   **Q: Where are my settings and add-on data?**
-    *   **A:** In `%appdata%\SCOverlay`. Settings are in `settings.json`, the log in `debug.log`, add-ons in `addons\`.
--   **Q: I moved Star Citizen / I play on PTU.**
-    *   **A:** Change the folder under *Settings → General*. Add-ons that read `Game.log` follow it immediately.
--   **Q: An add-on has disappeared from the menu.**
-    *   **A:** Look in `debug.log` for its name. Either it failed to load (a version mismatch after an update is the usual cause; reinstall it from the Gallery) or the Performance Watchdog unloaded it because it stalled the overlay.
--   **Q: How do I remove an add-on completely?**
-    *   **A:** Gallery → *Remove*, or delete its folder under `%appdata%\SCOverlay\addons\` while SCOverlay is not running.
--   **Q: How do I get support?**
-    *   **A:** Open an issue on GitHub: **https://github.com/BlugDeg/SCOverlay-Updates/issues**. German is as welcome as English. Attach the relevant lines from `debug.log`.
+## 8. Updates
+
+- New versions show up in the **Overview**. Click **Install all**, SCOverlay restarts afterwards.
+- While you play there is only a short notice. Nothing is installed in the middle of the game.
+- Every download is checked against its checksum (SHA-256). If it does not match, it is deleted.
+- Hotkeys, language and game folder are kept during an update.
+
+## 9. When something does not work
+
+**Windows or my antivirus warns me.**
+SCOverlay is not signed, so Windows warns on every new version. You can check that the file really comes from the website: [Security and privacy](../SECURITY.md) shows how. It also explains why SCOverlay listens to keys.
+
+**The hotkey does nothing in the game.**
+Switch on the Scroll Lock key under **Hotkeys** and press <kbd>Scroll Lock</kbd> twice. Also check whether the game uses the same key.
+
+**My addons are gone.**
+When moving to 0.1 this is on purpose, see [section 2](#2-coming-from-an-older-version). Later: an addon that does not start is listed in the overview. Remove it and add it again from the Gallery.
+
+**I play on the PTU or moved the game.**
+**Settings → Star Citizen folder → Change.**
+
+**No live data arrives.**
+**Settings → Read live data** says why.
+
+**Where is my data?**
+**Settings → Data folder → Open.** It is `%appdata%\SCOverlay`.
+
+**I need help.**
+Report it on GitHub: **https://github.com/BlugDeg/SCOverlay-Updates/issues**. German is welcome too. First switch on the log under **Settings → Help**, repeat the problem and attach the matching lines from `debug.log`. Remove anything private. Without a GitHub account: [Discord](https://discord.com/invite/fAqJaKkaUV).

@@ -1,6 +1,6 @@
 ---
 name: Bug report – SCOverlay core
-about: Something in the overlay itself (menu, settings, hotkeys, updater, gallery) is broken
+about: Something in SCOverlay itself (launcher, overlay, settings, hotkeys, updates, gallery) is broken
 title: "[BUG] Core: "
 labels: bug, SCOverlay Core
 assignees: ''
@@ -18,12 +18,12 @@ A clear description of the problem. Deutsch ist genauso willkommen wie Englisch.
 What you expected instead.
 
 **Versions**
-- SCOverlay version (shown in the footer of the overlay or under Settings → General):
+- SCOverlay version (next to the name at the top of the launcher):
 - Windows version:
 - Display scaling (100 %, 125 %, 150 % …):
 
 **Log excerpt**
-Please paste the relevant lines from `%AppData%\SCOverlay\debug.log` (enable the debug log under Settings if it is empty). Remove anything you consider private, for example player names from `Game.log` lines.
+Please paste the relevant lines from `%AppData%\SCOverlay\debug.log` (switch on the log in the launcher under Settings → Help if it is empty). Remove anything you consider private, for example player names from `Game.log` lines.
 
 ```
 (paste here)

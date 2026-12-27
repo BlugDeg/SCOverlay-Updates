@@ -8,7 +8,7 @@ assignees: ''
 ---
 
 **Add-on and version**
-Name and version of the add-on (Settings → Add-ons lists both):
+Name and version of the add-on (the launcher lists both under My addons):
 
 **What happened?**
 A clear description of the problem. Deutsch ist genauso willkommen wie Englisch.

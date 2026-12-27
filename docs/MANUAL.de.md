@@ -20,143 +20,167 @@
 <p align="center">
   <strong>SCOverlay und seine Addons installieren, einrichten und benutzen.</strong>
   <br>
-  Geschrieben für SCOverlay 0.0.5.x.
+  Geschrieben für SCOverlay 0.1.
 </p>
 
 ---
 
-## Inhaltsverzeichnis
+## Inhalt
 
-1.  [**Installation & erster Start**](#1-installation--erster-start)
-2.  [**Grundbedienung**](#2-grundbedienung)
-3.  [**Einstellungen**](#3-einstellungen)
-4.  [**Die Addon-Gallery**](#4-die-addon-gallery)
-5.  [**Addon-Anleitungen**](#5-addon-anleitungen)
-    *   [ExecTimer](#exectimer-der-hangar-timer)
-    *   [QuickSheets](#quicksheets-dein-in-game-bildbetrachter)
-    *   [Die übrigen Addons](#die-übrigen-addons)
-6.  [**Updates**](#6-updates)
-7.  [**Fehlerbehebung & FAQ**](#7-fehlerbehebung--faq)
+1. [Installieren und erster Start](#1-installieren-und-erster-start)
+2. [Von einer älteren Version kommen](#2-von-einer-älteren-version-kommen)
+3. [Der Launcher](#3-der-launcher)
+4. [Das Overlay](#4-das-overlay)
+5. [Addons hinzufügen und verwalten](#5-addons-hinzufügen-und-verwalten)
+6. [Live-Daten aus dem Spiel](#6-live-daten-aus-dem-spiel)
+7. [Die Addons](#7-die-addons)
+8. [Updates](#8-updates)
+9. [Wenn etwas nicht geht](#9-wenn-etwas-nicht-geht)
 
 ---
 
-## 1. Installation & erster Start
+## 1. Installieren und erster Start
 
-**Schritt 1: Herunterladen**
--   ➡️ Den neuesten Installer von der Website holen: **https://scoverlay.it-en.ch/download/core** (der Link zeigt immer auf die aktuelle Version).
--   ✔️ Windows SmartScreen zeigt eine Warnung, weil der Installer nicht code-signiert ist. Klicke *Weitere Informationen → Trotzdem ausführen*. Wer die Datei vorher prüfen will: [SECURITY.de.md](../SECURITY.de.md) zeigt, wie man ihre SHA-256 mit der veröffentlichten vergleicht.
+1. Lade die Installationsdatei: **https://scoverlay.it-en.ch/download/core**
+2. Führe sie aus. Windows warnt, weil sie nicht signiert ist: *Weitere Informationen → Trotzdem ausführen*. Wer sie vorher prüfen will, findet die Schritte in [Sicherheit und Datenschutz](../SECURITY.de.md).
+3. Starte SCOverlay. Beim ersten Mal zeigt ein **Rundgang**, was es gibt. Er dauert etwa eine Minute. Auf der ersten Seite wählst du die Sprache, auf der letzten deine Addons.
+4. Findet SCOverlay den Ordner von Star Citizen nicht, steht in der Übersicht «Spielordner fehlt». Klicke auf **Spielordner wählen** und wähle den Ordner `LIVE`. Einige Addons brauchen ihn, um dein Spiel zu lesen.
 
-**Schritt 2: Installieren**
--   ➡️ Installer ausführen und durchklicken.
--   ✔️ Er fragt, wo Star Citizen installiert ist. Wähle den Ordner `LIVE` (zum Beispiel `C:\Program Files\Roberts Space Industries\StarCitizen\LIVE`). Addons finden darüber die `Game.log` und die Textdateien des Spiels. Wer es überspringt, wird beim ersten Start noch einmal gefragt, und ändern lässt es sich jederzeit unter *Einstellungen → Allgemein*.
+Den Rundgang öffnest du jederzeit wieder unter **Einstellungen → Hilfe**.
 
-**Schritt 3: Erster Start**
--   ➡️ SCOverlay über das Startmenü oder die Desktop-Verknüpfung starten.
--   ✔️ Es öffnet sich nichts Grosses. SCOverlay lebt im **Infobereich** der Taskleiste, dem Bereich mit den kleinen Symbolen neben der Uhr. Ein Rechtsklick auf sein Symbol zeigt das Menü (Einstellungen, Beenden).
--   ✔️ Beim allerersten Start bietet SCOverlay an, die Standard-Addons zu installieren (ExecTimer, QuickSheets, ein Demo). Klicke **Ja**; sie werden geladen, geprüft und eingerichtet, und SCOverlay startet neu.
+## 2. Von einer älteren Version kommen
 
-Das war's. Star Citizen starten und weiterlesen.
+Mit 0.1 ist vieles neu, und **deine bisherigen Addons sind mit Absicht weg**. Alle fangen frisch an und fügen hinzu, was sie möchten.
 
-## 2. Grundbedienung
+- Im Rundgang wählt **Meine bisherigen wählen** alles, was du vorher hattest.
+- Deine Einstellungen, Tasten und Daten bleiben. Sie kommen mit dem Addon zurück.
+- Gelöscht wurde nichts. Die alten Addons liegen in `%appdata%\SCOverlay\addons-vorher`. Eigene Karten aus QuickSheets kommen beim Hinzufügen von selbst mit.
+- Addons, die nicht aus der Gallery stammen, bleiben installiert.
+- Die Einstellungen sind nicht mehr im Overlay, sondern im Launcher.
 
--   **Overlay ein- und ausblenden:** <kbd>Shift</kbd> + <kbd>F10</kbd> als Vorgabe. Einmal drücken zeigt die Fläche, nochmal drücken blendet sie aus. Umbelegen unter *Einstellungen → Tastenkürzel*.
--   **Die Fläche:** eine Kachel je Addon. Ein Klick auf eine Kachel öffnet das Menü oder Fenster dieses Addons. In der Fusszeile stehen links die Übersicht der Tastenkürzel und rechts die Knöpfe *Gallery* und *Einstellungen*.
--   **Wenn das Kürzel im Spiel nicht ankommt:** unter *Einstellungen → Tastenkürzel* den *Rollen-Taste-Fallback* einschalten. Dann öffnet ein **Doppeltipp auf <kbd>Rollen</kbd>** (Scroll Lock) das Overlay; das funktioniert auch in Spielen, die andere Kombinationen schlucken.
--   **Addon-Kürzel:** viele Addons haben ein eigenes Kürzel (siehe Abschnitt 5 und *Einstellungen → Tastenkürzel*, wo sich alle umbelegen lassen).
+## 3. Der Launcher
 
-## 3. Einstellungen
+<p align="center"><img src="../assets/manual/overview-de.png" alt="Übersicht im Launcher" width="720"></p>
 
-Overlay öffnen und in der Fusszeile auf **Einstellungen** klicken.
+Der Launcher öffnet sich, wenn du SCOverlay startest. Schliesst du ihn, läuft SCOverlay weiter. Du findest ihn dann über das Symbol neben der Uhr oder über den Knopf **Launcher** im Overlay.
 
--   **Allgemein**
-    *   `Sprache`: Englisch (Vorgabe) oder Deutsch. Wirkt für den Kern sofort; ein bereits offenes Addon-Fenster übernimmt es beim nächsten Öffnen.
-    *   `Star-Citizen-Ordner`: wo das Spiel installiert ist. Hier ändern, wenn du auf PTU spielst oder das Spiel verschoben hast.
-    *   `Mit Windows starten` und `Overlay beim Start anzeigen`: beides als Vorgabe aus. Mit dem zweiten aus startet SCOverlay still im Infobereich und wartet auf das Kürzel.
-    *   `Fenster entsperren`: erlaubt, das Overlay zu verschieben und in der Grösse zu ändern. Danach wieder sperren.
-    *   `Verbindung`: zeigt, wann die Website zuletzt erreicht wurde. Es ist dieselbe Verbindung, die der Updater benutzt.
-    *   `Projekt unterstützen`: öffnet die Spendenseite im Browser.
--   **Anzeige**
-    *   `Overlay-Breite / -Höhe`: Grösse der Fläche in Prozent des Bildschirms.
-    *   `Kachelgrösse`: 60–200 %. Kacheln behalten diese Grösse unabhängig von der Fläche; eine grössere Fläche zeigt mehr Kacheln, nicht grössere.
-    *   `Theme` und Farben.
--   **Tastenkürzel**
-    *   `Umschalt-Kürzel`: auf *Neu belegen* klicken und die Kombination drücken.
-    *   `Rollen-Taste-Fallback`: siehe Abschnitt 2.
-    *   Jedes Addon-Kürzel, mit einer kurzen Beschreibung, was es tut.
--   **Audio**: welches Ein- und Ausgabegerät SCOverlay für die Töne der Addons benutzt.
--   **Erweitert**: Tray-Symbol ein/aus, der Schalter *Debug-Protokoll aktivieren* (vor einer Fehlermeldung einschalten), *Datenordner öffnen* und eine Abkürzung zum *Fehlerbericht*.
--   **Addons** (Knopf in den Einstellungen): die Liste der installierten Addons mit Versionen, Ein-/Ausschalten je Addon, und *Addon aus .zip installieren* für ein Paket, das du ausserhalb der Gallery bekommen hast.
+| Seite | Was du dort findest |
+|---|---|
+| **Übersicht** | Ob alles bereit ist, Fragen und Hinweise der Addons, Updates, wichtige Tasten |
+| **Meine Addons** | Ein- und ausschalten, einstellen (Zahnrad), entfernen |
+| **Gallery** | Neue Addons |
+| **Neuigkeiten** | Was sich geändert hat |
+| **Tasten** | Alle Tasten auf einen Blick |
+| **Einstellungen** | Alle Einstellungen von SCOverlay |
 
-## 4. Die Addon-Gallery
+<kbd>Ctrl</kbd> + <kbd>K</kbd> sucht nach Addons, Einstellungen und Tasten.
 
-In der Fusszeile der Hauptfläche auf **Gallery** klicken. Jede Karte zeigt ein Addon mit Beschreibung, Autor und Version.
+### Einstellungen
 
--   **Installieren** lädt das Addon, prüft es und legt es ab. Ein Streifen oben bittet dann um einen **Neustart** von SCOverlay: Addons werden einmal beim Start geladen.
--   **Aktivieren / Deaktivieren** schaltet ein installiertes Addon ab, ohne es zu entfernen. Braucht ebenfalls einen Neustart.
--   **Entfernen** löscht den Ordner des Addons. Hat SCOverlay das Addon noch geladen, scheitert das mit einer Meldung; erst deaktivieren, neu starten, dann entfernen.
--   Ein Klick auf Bild oder Text einer Karte öffnet die Seite des Addons auf der Website im Browser.
+<p align="center"><img src="../assets/manual/settings-de.png" alt="Einstellungen im Launcher" width="720"></p>
 
-Dieselben Addons stehen auf der Website: https://scoverlay.it-en.ch/gallery
+- **Star Citizen:** Spielordner und Live-Daten (siehe [Abschnitt 6](#6-live-daten-aus-dem-spiel)).
+- **Overlay:** Farben, Grösse der Leiste und der Fenster. **Overlay zeigen** holt das echte Overlay nach vorne, damit du beim Einstellen siehst, was passiert.
+- **SCOverlay:** Sprache, mit Windows starten, was sich beim Start öffnet, Lautsprecher für die Töne.
+- **Hilfe:** Rundgang, Fehler melden, Protokoll, Datenordner, SCOverlay beenden.
 
-Jedes Addon in der Gallery wird vom Betreuer von SCOverlay aus Quellcode gebaut und veröffentlicht, der ihm vorliegt. Was das für dich bedeutet und was nicht, steht in [SECURITY.de.md](../SECURITY.de.md).
+Alles gilt sofort.
 
-## 5. Addon-Anleitungen
+## 4. Das Overlay
 
-### ExecTimer: Der Hangar-Timer
+<p align="center"><img src="../assets/manual/overlay-de.jpg" alt="Das Overlay mit Leiste, ExecTimer und Omnia" width="900"></p>
+<p align="center"><em>Hier ohne Spiel vor einem leeren Hintergrund.</em></p>
 
--   **Auf einen Blick:** ein Countdown für den Zyklus des Executive Hangars in Pyro, als kleines HUD in einer Ecke deines Bildschirms. Es zeigt die fünf Lampen, den Zustand (`HANGAR OFFEN`, `HANGAR RESET`, `HANGAR GESCHLOSSEN`) und die Zeit bis zum nächsten Wechsel.
--   **HUD-Modus** (im Menü des Addons): `Aus`, `Immer` oder `Mit Overlay` (nur sichtbar, solange die Hauptfläche offen ist). Das HUD ist klickdurchlässig und steht dem Spiel nie im Weg.
--   **Ecke:** eine der vier Bildschirmecken wählen.
--   **Vorwarnung:** ein Ton einige Minuten bevor der Hangar öffnet (Vorgabe 5 min). Vorlauf, Lautstärke und Tondatei lassen sich ändern.
--   **Woher die Zeit kommt:** der Anker des Zyklus wird von der Website abgeglichen, weil sich der Hangar-Zyklus mit jedem Server-Neustart und Patch verschiebt. Geht der Timer nach einem Patch um Minuten falsch, wird gerade der Anker korrigiert; er holt es von selbst auf.
--   Der **?**-Knopf im Addon öffnet seine eigene Anleitung.
+- **<kbd>Shift</kbd> + <kbd>F10</kbd>** öffnet und schliesst es. Die Taste änderst du unter **Tasten**.
+- **Die Leiste unten:** Ein Klick öffnet ein Addon, noch ein Klick schliesst es. Rechts stehen Gallery, Tasten, Launcher und Schliessen.
+- **Fenster** öffnen sich am Rand. Du kannst sie verschieben, sie bleiben dort.
+- **Oben** steht die Uhr, mit Live-Daten auch dein Ort und dein Schiff.
+- **Die Taste geht im Spiel nicht?** Schalte unter **Tasten** die Rollen-Taste ein. Dann öffnet zweimal <kbd>Rollen</kbd> das Overlay.
 
-### QuickSheets: Dein In-Game-Bildbetrachter
+## 5. Addons hinzufügen und verwalten
 
--   **Auf einen Blick:** eigene Bilder (Handelskarten, Bergbau-Guides, Tastenbelegungen) in Fenstern über dem Spiel anzeigen. Drei StormBreaker-Sheets sind dabei.
--   **Eigene Sheets hinzufügen:**
-    1.  <kbd>Win</kbd> + <kbd>R</kbd> drücken, `%appdata%\SCOverlay\addons\QuickSheetAddon\sheets` einfügen und Enter.
-    2.  `.png`- oder `.jpg`-Dateien in diesen Ordner legen. Unterordner werden zu Untermenüs, so lassen sie sich sortieren (`Bergbau`, `Handel`, …).
-    3.  Ein Ordner mit genau einem Bild, das so heisst wie der Ordner, öffnet das Bild direkt statt eines Untermenüs.
-    4.  SCOverlay neu starten; das Menü wird beim Start aufgebaut.
--   **Das Sheet-Fenster:** zoomen mit dem Mausrad oder den Knöpfen `−` / `+` / `FIT`, das Bild verschieben, `PIN` hält das Fenster sichtbar, während die Hauptfläche zu ist (`WIN` blendet es mit der Fläche aus), und der Knopf ganz rechts wechselt in den Vollbildmodus und zurück.
+<p align="center"><img src="../assets/manual/gallery-de.png" alt="Die Gallery" width="720"></p>
 
-### Die übrigen Addons
+- **Hinzufügen:** In der **Gallery** auf **Installieren** klicken. Alle Addons sind gratis.
+- **Ausschalten:** Unter **Meine Addons** den Schalter umlegen. Das Addon bleibt installiert.
+- **Einstellen:** Unter **Meine Addons** auf das Zahnrad klicken. Dort änderst du auch die Tasten des Addons.
+- **Entfernen:** Unter **Meine Addons** auf den Papierkorb klicken.
+- **Aus einer Datei:** Unter **Meine Addons** auf **Aus Datei installieren** klicken. Nimm nur Dateien von Leuten, denen du vertraust: Ein Addon darf auf deinem PC alles, was SCOverlay auch darf.
 
-Jedes davon hat ein eigenes Fenster und meist eine eigene Hilfeseite darin. Die Kürzel sind die Vorgaben und lassen sich unter *Einstellungen → Tastenkürzel* umbelegen.
+Braucht eine Änderung einen Neustart von SCOverlay, sagt es der Launcher und bietet **Jetzt neu starten** an.
 
-| Addon | Was es tut | Kürzel |
+## 6. Live-Daten aus dem Spiel
+
+Star Citizen kann seit Alpha 5.0 Daten an Programme auf deinem PC geben. Addons kennen dann deinen Ort, dein Schiff, deinen Kontostand und den verfolgten Auftrag. **Das ist freiwillig.** Flugbuch und Lebenszeichen brauchen es, alle anderen gehen auch ohne.
+
+1. Öffne in SCOverlay **Einstellungen → Mit dem Spiel verbinden → Einrichten**. Dort steht die Anleitung.
+2. Öffne im Spiel die Optionen, Reiter **«Comms, FOIP, VR & Head Tracking»**.
+3. Stelle **Local Services Access** auf **Local Only** und **Game Telemetry** auf **Yes**.
+4. Lass **Game Telemetry Actions** aus. SCOverlay liest nur.
+5. Kopiere die **Game Telemetry Passphrase** in das Feld in SCOverlay, klicke auf **Prüfen** und dann auf **Speichern**.
+
+Das ist **nicht** das Passwort deines RSI-Kontos. Gib dieses nie ein. Drückst du im Spiel auf **Regenerate**, gilt ein neues Passwort. SCOverlay sagt es dir, und du trägst das neue ein.
+
+Die Daten bleiben auf deinem PC. Einzelheiten: [Sicherheit und Datenschutz](../SECURITY.de.md).
+
+## 7. Die Addons
+
+Die Tasten sind die Vorgaben. Du änderst sie beim Zahnrad des Addons.
+
+| Addon | Was es tut | Taste |
 |---|---|---|
-| **Wingman** | Nimmt Missionen, die Party-Mitglieder teilen, automatisch an. Vor dem Spielen einschalten; es startet bei jedem Start aus, damit es nie eine Taste drückt, die du nicht erwartest. Missionen lassen sich ausschliessen. | <kbd>Shift</kbd> + <kbd>Ü</kbd> schaltet um |
-| **Omnia** | Alles durchsuchen, was das Spiel kennt: Planeten, Monde, Stationen, Schiffe, Gegenstände, Missionen, Preise mit Alter. | <kbd>Strg</kbd> + <kbd>Shift</kbd> + <kbd>L</kbd> Hauptfenster, <kbd>Shift</kbd> + <kbd>F5</kbd> Schnellsuche |
-| **OreScout** | Bergbau-Nachschlagewerk: Erz → Signatur, Ort → Erze, Clusterwert → Erz und Brockenzahl. Optionales HUD mit deinen gemerkten Erzen. | <kbd>Strg</kbd> + <kbd>Shift</kbd> + <kbd>O</kbd> |
-| **Workbench** | Baupläne: welche es gibt, welche du besitzt (aus deinen Logs gelesen), Zutaten, Zerlegeausbeute und ein Werte-Rechner. | <kbd>Strg</kbd> + <kbd>Shift</kbd> + <kbd>B</kbd> |
-| **OrgaStorage** | Geteilte Tabellen für deine Orga. Das Addon einmal mit deinem Website-Konto koppeln (ein sechsstelliger Code, eingegeben auf https://scoverlay.it-en.ch/verbinden). | <kbd>Strg</kbd> + <kbd>Shift</kbd> + <kbd>G</kbd> |
-| **MouseMover** | Warnt dich, wenn du länger untätig warst, und bewegt dann die Maus, damit das Spiel dich nicht rauswirft. Die Schwelle stellst du in seinem Menü ein. | <kbd>Strg</kbd> + <kbd>Shift</kbd> + <kbd>M</kbd> schaltet um |
-| **RepTracker** | Den Rufbalken im mobiGlas je Auftrag messen und sehen, was jede Mission bringt. Ein Assistent führt durch die erste Messung. | über seine Kachel |
-| **CitizenHauler** | Handelsbegleiter mit Live-Daten von UEX Corp, Routenplanung und Routenführung. | über seine Kachel |
-| **BetterPicture** | Fotomodus mit hochwertigen Bildschirmfotos und Farbfilter-Overlay. | über seine Kachel |
+| **Omnia** | Ein Suchfeld für ganz Star Citizen: Orte, Schiffe, Waren, Ausrüstung, Baupläne, Aufträge und Preise. Geht auch ohne Internet. | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>L</kbd>, <kbd>Shift</kbd> + <kbd>F5</kbd> |
+| **OreScout** | Welches Erz es wo gibt und was der Wert auf deinem Scanner bedeutet. Gemerkte Erze klein im Spiel. | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>O</kbd> |
+| **Workbench** | Alle Baupläne: was du brauchst, was du beim Zerlegen zurückbekommst, welche du schon hast. | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>B</kbd> |
+| **ExecTimer** | Wann der Executive Hangar in Pyro offen ist und wie lange noch, mit Vorwarnung. | über die Leiste |
+| **RepTracker** | Misst den Rufbalken am Bildschirm und zeigt, wie viele Aufträge bis zum nächsten Rang fehlen. | <kbd>Shift</kbd> + <kbd>PageUp</kbd> |
+| **CitizenHauler** | Handelsrouten für deinen Laderaum und dein Geld, vom Kauf bis zum Verkauf. Preise von UEXCorp. | <kbd>Shift</kbd> + <kbd>F9</kbd> |
+| **Grid-Planer (neu)** | Wo jede Kiste im Laderaum hingehört, geordnet nach Halten. | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>K</kbd> |
+| **Flugbuch (neu)** | Schreibt deine Sitzung mit: Verdienst, Schiffe, Orte und Aufträge. Braucht die Live-Daten. | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>F</kbd> |
+| **Crew-Kasse (neu)** | Teilt den Verdienst eurer Gruppe auf und sagt, wer wem wie viel überweist. | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>U</kbd> |
+| **Abholbereit (neu)** | Meldet sich, wenn Herstellung, Schiff oder Raffinerie fertig sind. Du tippst die Restzeit ein. | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>T</kbd> |
+| **Lebenszeichen (neu)** | Warnt, bevor Sauerstoff, Gesundheit, Temperatur, Trinken oder Essen knapp werden. Braucht die Live-Daten. | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>H</kbd> |
+| **QuickSheets** | Deine eigenen Karten und Anleitungen über dem Spiel, sortiert wie in einem Karteikasten. | über die Leiste |
+| **OrgaStorage** | Gemeinsame Tabellen für deine Organisation. Braucht ein Konto auf der Website, dort liegen die Tabellen. | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>G</kbd> |
+| **Wingman** | Nimmt Aufträge an, die deine Gruppe teilt. Drückt dafür eine Taste im Spiel. | <kbd>Shift</kbd> + <kbd>Ü</kbd> |
+| **MouseMover** | Warnt dich, wenn du zu lange nichts machst, und bewegt danach die Maus. | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>M</kbd> |
+| **BetterPicture** | Bilder im Spiel aufnehmen und gleich bearbeiten. | <kbd>Shift</kbd> + <kbd>F12</kbd> |
 
-## 6. Updates
+### Gut zu wissen
 
--   **Beim Start** fragt SCOverlay die Website nach neuen Versionen des Kerns und jedes installierten Addons. Gibt es eine, bietet ein Dialog an, sie jetzt zu installieren.
--   **Während du spielst** prüft es alle zwei Stunden erneut. Eine neue Version wird nur mit einem kleinen Toast gemeldet; mitten im Spiel wird nichts installiert. Eingespielt wird sie beim nächsten Start.
--   Jeder Download wird vor dem Entpacken gegen seine veröffentlichte SHA-256 geprüft. Ein Download, der nicht passt, wird gelöscht.
--   Es wird nie etwas heruntergeladen, ohne dass du es bestätigst.
+- **QuickSheets:** Lege eigene Bilder (`.png`, `.jpg`) in den Ordner für Karten, ein Klick im Addon öffnet ihn. Jeder Unterordner wird ein Register. Heisst ein Bild wie ein Ort, zum Beispiel `Lorville.png`, erscheint es mit Live-Daten dort zuvorderst.
+- **ExecTimer:** Der Zyklus verschiebt sich mit Patches und Neustarts der Server. Das Addon gleicht ihn über das Internet ab.
+- **OrgaStorage:** Verbinde das Addon einmal mit deinem Konto auf der Website. Den Code gibst du auf https://scoverlay.it-en.ch/verbinden ein.
+- **Workbench:** Welche Baupläne du hast, liest es aus dem Protokoll des Spiels auf deinem PC. Die Liste kann darum unvollständig sein.
+- **Abholbereit:** Das Spiel verrät nicht, wann etwas fertig ist. Du tippst die Zeit vom Terminal ab, zum Beispiel «2h 15m».
+- **Wingman und MouseMover:** Beide senden Eingaben. Cloud Imperium Games kann das als unerlaubte Automatik ansehen. Ob du sie benutzt, entscheidest du. Wingman ist nach jedem Start ausgeschaltet.
 
-## 7. Fehlerbehebung & FAQ
+## 8. Updates
 
--   **F: SmartScreen oder mein Virenscanner warnt vor SCOverlay. Ist es sicher?**
-    *   **A:** SCOverlay ist nicht code-signiert, deshalb warnt SmartScreen bei jeder neuen Version; das ist erwartbar und kein Urteil über die Datei. Was du prüfen *kannst*: dass die Datei die ist, die die Website veröffentlicht hat. Vergleiche ihre SHA-256 mit dem Wert in `https://scoverlay.it-en.ch/api/updates/core` (die Schritte stehen in [SECURITY.de.md](../SECURITY.de.md)). Virenscanner-Heuristiken stossen sich manchmal am globalen Tastatur-Horcher; dasselbe Dokument erklärt genau, was er tut und warum. Wer dem nicht vertrauen will, lässt es weg; das ist eine legitime Entscheidung.
--   **F: Das Kürzel tut im Spiel nichts.**
-    *   **A:** Unter *Einstellungen → Tastenkürzel* den *Rollen-Taste-Fallback* einschalten und <kbd>Rollen</kbd> doppelt tippen. Ausserdem prüfen, ob die Kombination im Spiel belegt ist.
--   **F: Wo sind meine Einstellungen und Addon-Daten?**
-    *   **A:** In `%appdata%\SCOverlay`. Einstellungen in `settings.json`, das Protokoll in `debug.log`, Addons in `addons\`.
--   **F: Ich habe Star Citizen verschoben / ich spiele auf PTU.**
-    *   **A:** Den Ordner unter *Einstellungen → Allgemein* ändern. Addons, die die `Game.log` lesen, folgen sofort.
--   **F: Ein Addon ist aus dem Menü verschwunden.**
-    *   **A:** In `debug.log` nach seinem Namen suchen. Entweder ist es beim Laden gescheitert (meist eine Versionsabweichung nach einem Update; aus der Gallery neu installieren) oder der Performance Watchdog hat es entladen, weil es das Overlay ausgebremst hat.
--   **F: Wie entferne ich ein Addon vollständig?**
-    *   **A:** Gallery → *Entfernen*, oder seinen Ordner unter `%appdata%\SCOverlay\addons\` löschen, während SCOverlay nicht läuft.
--   **F: Wo bekomme ich Hilfe?**
-    *   **A:** Ein Issue auf GitHub öffnen: **https://github.com/BlugDeg/SCOverlay-Updates/issues**. Deutsch ist genauso willkommen wie Englisch. Die passenden Zeilen aus `debug.log` anhängen.
+- Neue Versionen erscheinen in der **Übersicht**. Ein Klick auf **Alle einspielen**, danach startet SCOverlay neu.
+- Während du spielst, kommt nur ein kurzer Hinweis. Mitten im Spiel wird nichts eingespielt.
+- Jeder Download wird anhand seiner Prüfsumme (SHA-256) kontrolliert. Passt sie nicht, wird er gelöscht.
+- Tasten, Sprache und Spielordner bleiben bei einem Update erhalten.
+
+## 9. Wenn etwas nicht geht
+
+**Windows oder mein Virenscanner warnt.**
+SCOverlay ist nicht signiert, darum warnt Windows bei jeder neuen Version. Du kannst prüfen, ob die Datei wirklich von der Website stammt: [Sicherheit und Datenschutz](../SECURITY.de.md) zeigt, wie. Dort steht auch, warum SCOverlay Tasten mitliest.
+
+**Die Taste tut im Spiel nichts.**
+Schalte unter **Tasten** die Rollen-Taste ein und drücke zweimal <kbd>Rollen</kbd>. Prüfe auch, ob im Spiel etwas anderes auf der Taste liegt.
+
+**Meine Addons sind weg.**
+Beim Umstieg auf 0.1 ist das Absicht, siehe [Abschnitt 2](#2-von-einer-älteren-version-kommen). Später: Ein Addon, das nicht startet, steht in der Übersicht. Entferne es und füge es aus der Gallery neu hinzu.
+
+**Ich spiele auf dem PTU oder habe das Spiel verschoben.**
+**Einstellungen → Ordner von Star Citizen → Ändern.**
+
+**Die Live-Daten kommen nicht an.**
+Unter **Einstellungen → Live-Daten lesen** steht, woran es liegt.
+
+**Wo liegen meine Daten?**
+**Einstellungen → Datenordner → Öffnen.** Es ist `%appdata%\SCOverlay`.
+
+**Ich brauche Hilfe.**
+Melde es auf GitHub: **https://github.com/BlugDeg/SCOverlay-Updates/issues**, gern auf Deutsch. Schalte vorher unter **Einstellungen → Hilfe** das Protokoll ein, wiederhole den Fehler und hänge die passenden Zeilen aus `debug.log` an. Entferne, was privat ist. Ohne GitHub-Konto: [Discord](https://discord.com/invite/fAqJaKkaUV).
