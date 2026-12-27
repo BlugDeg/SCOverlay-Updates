@@ -30,7 +30,7 @@
 <p align="center">
   <strong>Your modular cockpit assistant for Star Citizen.</strong>
   <br>
-  A free, lightweight in-game overlay that you extend with add-ons.
+  A free, lightweight in-game overlay that you extend with addons.
 </p>
 
 <!-- Badges -->
@@ -46,68 +46,84 @@
 
 ## What is SCOverlay?
 
-SCOverlay is a small Windows application that draws a menu over Star Citizen. Press a hotkey in the game and a panel of tiles appears, one per add-on: a hangar timer, cheat sheets, a mining reference, a game lexicon, reputation tracking, shared spreadsheets for your org, and more. Press the hotkey again and it is gone.
+SCOverlay is a small Windows program for Star Citizen. It has two parts:
 
-The core only provides the window, the hotkeys, the settings and the update system. Everything you actually use is an **add-on**, and add-ons are installed, updated and switched on or off from inside the overlay.
+- **The launcher** on your desktop: add addons, updates, news and all settings.
+- **The overlay** in the game: <kbd>Shift</kbd> + <kbd>F10</kbd> shows a bar with your addons at the bottom. They open at the edge, the middle of the screen stays free.
+
+<p align="center"><img src="../assets/manual/overlay-en.jpg" alt="The overlay: bar at the bottom, ExecTimer at the top, Omnia on the right" width="900"></p>
+<p align="center"><em>The overlay, shown here without the game on an empty background.</em></p>
+
+Everything you use is an **addon**. You choose the ones you want.
 
 ## Free, funded by donations
 
-There is no licence key, no account and no subscription. Download it, install it, play. If SCOverlay is useful to you, you can support its development on the website: **https://scoverlay.it-en.ch/donate**
+SCOverlay and all addons are free. There is no licence key and no subscription, and you do not need an account (exception: OrgaStorage). If SCOverlay is useful to you, you can make a voluntary donation: **https://scoverlay.it-en.ch/donate**
 
-## Key features
+## What it can do
 
-- **Add-on platform.** A stable, documented API; each add-on is its own DLL. See the [SDK manual](SDK_MANUAL.md) if you want to build one.
-- **In-app Gallery.** Browse, install, enable, disable and remove add-ons without leaving the game.
-- **Automatic updates** for the core and every add-on. Every download is verified against its published SHA-256 before anything is installed; a download only starts after you confirm it.
-- **Global hotkeys** that work over the fullscreen game. Default toggle: <kbd>Shift</kbd> + <kbd>F10</kbd>, rebindable.
-- **Performance Watchdog.** An add-on that stalls the overlay is unloaded instead of costing you frames.
-- **Bilingual.** English and German, switchable in the settings.
-- **No telemetry, no accounts.** What the application does on your PC is written down in [SECURITY.md](../SECURITY.md).
+- **16 addons** in the Gallery, added with one click.
+- **Live data from the game**, if you like: addons then know your place, ship and balance. You switch it on yourself, and the data stays on your PC. SCOverlay only reads.
+- **Updates** for SCOverlay and every addon. Every download is checked against its checksum (SHA-256) before it is installed.
+- **Hotkeys** that work in the game and can be changed.
+- **English and German.**
+- **Documented:** what the program reads, writes and sends on your PC is written down in [Security and privacy](../SECURITY.md).
+
+<p align="center"><img src="../assets/manual/overview-en.png" alt="The launcher with the overview" width="720"></p>
 
 ## Download and install
 
-1. **Download the newest installer:** https://scoverlay.it-en.ch/download/core
-   The website is the source of truth. The releases on this GitHub page are a mirror that older installations still use for their update check; they may lag behind.
-2. **Run the installer.** It asks where Star Citizen is installed (the `LIVE` folder) so add-ons can find `Game.log`. You can skip that and set it later under *Settings → General*.
-3. **Windows SmartScreen will warn you.** The installer is not code-signed (see [SECURITY.md](../SECURITY.md) for why, and for how to verify the download's hash instead). Choose *More info → Run anyway*.
-4. **Start SCOverlay.** It lives in the system tray. Launch Star Citizen and press <kbd>Shift</kbd> + <kbd>F10</kbd>.
+1. **Download the installer:** https://scoverlay.it-en.ch/download/core
+   The website is the source of truth. The releases on this GitHub page are old.
+2. **Run the file.** Windows warns you because it is not signed. Choose *More info → Run anyway*. Why that is and how to check the file first is explained in [Security and privacy](../SECURITY.md).
+3. **Start SCOverlay.** A short tour shows you everything. At the end you choose your addons.
+4. **Launch Star Citizen** and press <kbd>Shift</kbd> + <kbd>F10</kbd>.
 
-The [user manual](MANUAL.md) walks through the first launch, the settings and every bundled add-on.
+**Coming from an older version?** With 0.1 your addons are gone on purpose, everyone starts fresh. Your settings and data stay and come back with the addon.
 
-## Add-ons
+More in the [user manual](MANUAL.md).
 
-All add-ons below are available from the Gallery inside the overlay and on the [website](https://scoverlay.it-en.ch/gallery).
+## Addons
 
-| Add-on | What it does |
+You find all of them in the Gallery in the launcher and on the [website](https://scoverlay.it-en.ch/gallery).
+
+| Addon | What it does |
 |---|---|
-| **ExecTimer** | Countdown for the Executive Hangar cycle in Pyro, as a small HUD in a screen corner, with a pre-warning sound. |
-| **QuickSheets** | Shows your own images (maps, guides, keybind charts) in zoomable windows over the game. Folders become menus. |
-| **Wingman** | Accepts missions that party members share, automatically, in the one or two seconds the game gives you. |
-| **Omnia** | The Star Citizen lexicon: one search box over planets, stations, ships, items, missions, prices. Quick search with <kbd>Shift</kbd> + <kbd>F5</kbd>. |
-| **OreScout** | Mining reference: ore to scanner signature, location to ores, and a cluster value back to ore and rock count. |
-| **Workbench** | Crafting: which blueprints exist, which you own (from your logs), what a blueprint needs and what it yields when broken down, with a value calculator. |
-| **RepTracker** | Turns the mobiGlas reputation bar into numbers: measure it per contract and see what each mission is worth. |
-| **OrgaStorage** | Shared spreadsheets for your organisation, edited by several members at once, with formulas. |
-| **MouseMover** | Notices when you are idle, warns you, then moves the mouse so the game does not kick you for inactivity. |
-| **CitizenHauler** | Trading companion with live UEX Corp data, route planning and a Datarunner mode. |
-| **BetterPicture** | Photo mode: high-quality screenshots (RAW, 16-bit) with a colour filter overlay. |
+| **Omnia** | One search box for all of Star Citizen: places, ships, goods, gear, blueprints, missions and prices. Works offline too. |
+| **OreScout** | Which ore is found where, and what the number on your scanner means. Marked ores in a small in-game display. |
+| **Workbench** | All blueprints: what you need, what you get back when dismantling, which ones you own. |
+| **ExecTimer** | When the Executive Hangar in Pyro is open and for how long, with an alert beforehand. |
+| **RepTracker** | Measures the reputation bar on the screen and shows how many missions are missing for the next rank. |
+| **CitizenHauler** | Trade routes for your cargo space and your money, from buying to selling. Prices from UEXCorp. |
+| **Grid-Planer / Grid Planner (new)** | Where every box goes in your cargo hold, sorted by stop. |
+| **Flugbuch / Flight Log (new)** | Keeps a record of your session: earnings, ships, places and missions. Needs the live data. |
+| **Crew-Kasse / Crew Split (new)** | Splits your group's earnings and tells you who sends how much to whom. |
+| **Abholbereit / Ready Timer (new)** | Tells you when crafting, ship or refinery are done. You type in the remaining time. |
+| **Lebenszeichen / Life Signs (new)** | Warns you before oxygen, health, temperature, drink or food run low. Needs the live data. |
+| **QuickSheets** | Your own maps and guides over the game, sorted like a card index. |
+| **OrgaStorage** | Shared tables for your organisation. Needs an account on the website, where the tables are stored. |
+| **Wingman** | Accepts missions your party shares. Presses a key in the game to do so. |
+| **MouseMover** | Warns you when you have been idle for too long, then moves the mouse. |
+| **BetterPicture** | Take pictures in the game and edit them right away. |
+
+SCOverlay is an independent fan project. Roberts Space Industries and Cloud Imperium Games neither support nor endorse it. Wingman and MouseMover send input. Cloud Imperium Games may regard that as forbidden automation, whether you use them is up to you.
 
 ## Security and trust
 
-The core is closed source. So that you do not have to take that on faith, [SECURITY.md](../SECURITY.md) lists exactly which hosts the application contacts, which files it writes, what its input listener does and how the add-on trust model works, in a form you can verify with a firewall or Process Monitor. It also states plainly what is not there: no code signing, no independent audit, no add-on sandbox.
+The core is closed source. So that you do not have to take that on faith, [SECURITY.md](../SECURITY.md) lists exactly which hosts the application contacts, which files it writes, what its input listener does and how the addon trust model works, in a form you can verify with a firewall or Process Monitor. It also states plainly what is not there: no code signing, no independent audit, no addon sandbox.
 
 ## Documentation
 
 - [User manual](MANUAL.md) (English) · [Benutzerhandbuch](MANUAL.de.md) (Deutsch)
-- [SDK manual](SDK_MANUAL.md) for add-on developers (English) · [SDK-Handbuch](SDK_MANUAL.de.md) (Deutsch)
+- [SDK manual](SDK_MANUAL.md) for addon developers (English) · [SDK-Handbuch](SDK_MANUAL.de.md) (Deutsch)
 - [Security and privacy](../SECURITY.md) (English) · [Sicherheit und Datenschutz](../SECURITY.de.md) (Deutsch)
 - [Patch notes](https://scoverlay.it-en.ch/patchnotes) on the website
 
 ## Get involved
 
 - **Found a bug or have an idea?** Open an [issue](https://github.com/BlugDeg/SCOverlay-Updates/issues). German is as welcome as English.
-- **Want to build an add-on?** The [SDK manual](SDK_MANUAL.md) takes you from an empty project to a working tile in a few minutes. An add-on is your work and stays yours.
+- **Want to build an addon?** The [SDK manual](SDK_MANUAL.md) takes you from an empty project to a working addon in a few minutes. An addon is your work and stays yours.
 
 ## License
 
-SCOverlay is free of charge under a proprietary licence: use it freely, do not redistribute or modify the application itself. Add-ons you write belong to you. Full text in [LICENSE.md](../LICENSE.md).
+SCOverlay is free of charge under a proprietary licence: use it freely, do not redistribute or modify the application itself. Addons you write belong to you. Full text in [LICENSE.md](../LICENSE.md).

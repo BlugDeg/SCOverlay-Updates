@@ -46,51 +46,67 @@
 
 ## Was ist SCOverlay?
 
-SCOverlay ist ein kleines Windows-Programm, das ein Menü über Star Citizen legt. Im Spiel eine Taste drücken, und eine Fläche mit Kacheln erscheint, eine je Addon: ein Hangar-Timer, Spickzettel, ein Bergbau-Nachschlagewerk, ein Spiellexikon, Ruf-Messung, geteilte Tabellen für die Orga und mehr. Taste nochmal drücken, und es ist weg.
+SCOverlay ist ein kleines Windows-Programm für Star Citizen. Es hat zwei Teile:
 
-Der Kern liefert nur das Fenster, die Tastenkürzel, die Einstellungen und das Update-System. Alles, was du tatsächlich benutzt, ist ein **Addon**, und Addons werden aus dem Overlay heraus installiert, aktualisiert und ein- oder ausgeschaltet.
+- **Der Launcher** auf dem Desktop: Addons hinzufügen, Updates, Neuigkeiten und alle Einstellungen.
+- **Das Overlay** im Spiel: <kbd>Shift</kbd> + <kbd>F10</kbd> zeigt unten eine Leiste mit deinen Addons. Sie öffnen sich am Rand, die Bildmitte bleibt frei.
 
-## Kostenlos, getragen von Spenden
+<p align="center"><img src="../assets/manual/overlay-de.jpg" alt="Das Overlay: Leiste unten, ExecTimer oben, Omnia rechts" width="900"></p>
+<p align="center"><em>Das Overlay, hier ohne Spiel vor einem leeren Hintergrund.</em></p>
 
-Es gibt keinen Lizenzschlüssel, kein Konto und kein Abonnement. Herunterladen, installieren, spielen. Wenn dir SCOverlay etwas bringt, kannst du die Entwicklung auf der Website unterstützen: **https://scoverlay.it-en.ch/donate**
+Alles, was du benutzt, ist ein **Addon**. Du wählst selbst, welche du möchtest.
 
-## Hauptmerkmale
+## Gratis, getragen von Spenden
 
-- **Addon-Plattform.** Eine stabile, dokumentierte API; jedes Addon ist eine eigene DLL. Wer selbst eines bauen will, findet den Weg im [SDK-Handbuch](SDK_MANUAL.de.md).
-- **Gallery in der App.** Addons durchstöbern, installieren, ein- und ausschalten und entfernen, ohne das Spiel zu verlassen.
-- **Automatische Updates** für den Kern und jedes Addon. Jeder Download wird vor der Installation gegen seine veröffentlichte SHA-256 geprüft; ein Download beginnt erst, wenn du ihn bestätigst.
-- **Globale Tastenkürzel**, die über dem Vollbildspiel funktionieren. Vorgabe zum Ein- und Ausblenden: <kbd>Shift</kbd> + <kbd>F10</kbd>, frei belegbar.
-- **Performance Watchdog.** Ein Addon, das das Overlay ausbremst, wird entladen, statt dich Bilder pro Sekunde zu kosten.
-- **Zweisprachig.** Englisch und Deutsch, in den Einstellungen umschaltbar.
-- **Keine Telemetrie, keine Konten.** Was die Anwendung auf deinem PC tut, steht in [SECURITY.de.md](../SECURITY.de.md).
+SCOverlay und alle Addons sind gratis. Es gibt keinen Lizenzschlüssel und kein Abo, und du brauchst kein Konto (Ausnahme: OrgaStorage). Wenn dir SCOverlay etwas bringt, kannst du freiwillig spenden: **https://scoverlay.it-en.ch/donate**
+
+## Was es kann
+
+- **16 Addons** in der Gallery, mit einem Klick hinzugefügt.
+- **Live-Daten aus dem Spiel**, wenn du willst: Addons kennen dann deinen Ort, dein Schiff und deinen Kontostand. Du schaltest es selbst ein, und die Daten bleiben auf deinem PC. SCOverlay liest nur.
+- **Updates** für SCOverlay und jedes Addon. Jeder Download wird vor dem Einspielen anhand seiner Prüfsumme (SHA-256) kontrolliert.
+- **Tasten**, die im Spiel funktionieren und sich ändern lassen.
+- **Deutsch und Englisch.**
+- **Offengelegt:** Was das Programm auf deinem PC liest, schreibt und sendet, steht in [Sicherheit und Datenschutz](../SECURITY.de.md).
+
+<p align="center"><img src="../assets/manual/overview-de.png" alt="Der Launcher mit der Übersicht" width="720"></p>
 
 ## Herunterladen und installieren
 
-1. **Den neuesten Installer laden:** https://scoverlay.it-en.ch/download/core
-   Die Website ist die massgebliche Quelle. Die Releases auf dieser GitHub-Seite sind ein Spiegel, den ältere Installationen noch für ihre Update-Prüfung benutzen; sie können hinterherhinken.
-2. **Installer ausführen.** Er fragt, wo Star Citizen installiert ist (der Ordner `LIVE`), damit Addons die `Game.log` finden. Das lässt sich überspringen und später unter *Einstellungen → Allgemein* nachholen.
-3. **Windows SmartScreen wird warnen.** Der Installer ist nicht code-signiert (warum, und wie du stattdessen die Prüfsumme des Downloads vergleichst, steht in [SECURITY.de.md](../SECURITY.de.md)). Wähle *Weitere Informationen → Trotzdem ausführen*.
-4. **SCOverlay starten.** Es lebt im Infobereich der Taskleiste. Star Citizen starten und <kbd>Shift</kbd> + <kbd>F10</kbd> drücken.
+1. **Installationsdatei laden:** https://scoverlay.it-en.ch/download/core
+   Die Website ist die massgebliche Quelle. Die Releases auf dieser GitHub-Seite sind alt.
+2. **Datei ausführen.** Windows warnt, weil sie nicht signiert ist. Wähle *Weitere Informationen → Trotzdem ausführen*. Warum das so ist und wie du die Datei vorher prüfst, steht in [Sicherheit und Datenschutz](../SECURITY.de.md).
+3. **SCOverlay starten.** Ein kurzer Rundgang zeigt dir alles. Am Ende wählst du deine Addons.
+4. **Star Citizen starten** und <kbd>Shift</kbd> + <kbd>F10</kbd> drücken.
 
-Das [Benutzerhandbuch](MANUAL.de.md) führt durch den ersten Start, die Einstellungen und jedes mitgelieferte Addon.
+**Du kommst von einer älteren Version?** Mit 0.1 sind deine Addons mit Absicht weg, alle fangen frisch an. Deine Einstellungen und Daten bleiben und kommen mit dem Addon zurück.
+
+Mehr dazu in der [Anleitung](MANUAL.de.md).
 
 ## Addons
 
-Alle Addons unten gibt es in der Gallery im Overlay und auf der [Website](https://scoverlay.it-en.ch/gallery).
+Alle findest du in der Gallery im Launcher und auf der [Website](https://scoverlay.it-en.ch/gallery).
 
 | Addon | Was es tut |
 |---|---|
-| **ExecTimer** | Countdown für den Zyklus des Executive Hangars in Pyro, als kleines HUD in einer Bildschirmecke, mit Vorwarnton. |
-| **QuickSheets** | Zeigt deine eigenen Bilder (Karten, Guides, Tastenbelegungen) in zoombaren Fenstern über dem Spiel. Ordner werden zu Menüs. |
-| **Wingman** | Nimmt Missionen, die Party-Mitglieder teilen, automatisch an, in den ein bis zwei Sekunden, die das Spiel dafür lässt. |
-| **Omnia** | Das Star-Citizen-Lexikon: ein Suchfeld über Planeten, Stationen, Schiffe, Gegenstände, Missionen, Preise. Schnellsuche mit <kbd>Shift</kbd> + <kbd>F5</kbd>. |
-| **OreScout** | Bergbau-Nachschlagewerk: Erz zu Scanner-Signatur, Ort zu Erzen, und ein Clusterwert zurück zu Erz und Brockenzahl. |
-| **Workbench** | Baupläne: welche es gibt, welche du besitzt (aus deinen Logs), was ein Bauplan braucht und was er beim Zerlegen zurückgibt, mit Werte-Rechner. |
-| **RepTracker** | Macht aus dem Rufbalken im mobiGlas Zahlen: je Auftrag messen und sehen, was jede Mission bringt. |
-| **OrgaStorage** | Geteilte Tabellen für deine Organisation, von mehreren Mitgliedern gleichzeitig bearbeitet, mit Formeln. |
-| **MouseMover** | Merkt, wenn du untätig bist, warnt dich und bewegt dann die Maus, damit das Spiel dich nicht wegen Inaktivität rauswirft. |
-| **CitizenHauler** | Handelsbegleiter mit Live-Daten von UEX Corp, Routenplanung und Datarunner-Modus. |
-| **BetterPicture** | Fotomodus: hochwertige Bildschirmfotos (RAW, 16 Bit) mit Farbfilter-Overlay. |
+| **Omnia** | Ein Suchfeld für ganz Star Citizen: Orte, Schiffe, Waren, Ausrüstung, Baupläne, Aufträge und Preise. Geht auch ohne Internet. |
+| **OreScout** | Welches Erz es wo gibt und was der Wert auf deinem Scanner bedeutet. Gemerkte Erze klein im Spiel. |
+| **Workbench** | Alle Baupläne: was du brauchst, was du beim Zerlegen zurückbekommst, welche du schon hast. |
+| **ExecTimer** | Wann der Executive Hangar in Pyro offen ist und wie lange noch, mit Vorwarnung. |
+| **RepTracker** | Misst den Rufbalken am Bildschirm und zeigt, wie viele Aufträge bis zum nächsten Rang fehlen. |
+| **CitizenHauler** | Handelsrouten für deinen Laderaum und dein Geld, vom Kauf bis zum Verkauf. Preise von UEXCorp. |
+| **Grid-Planer (neu)** | Wo jede Kiste im Laderaum hingehört, geordnet nach Halten. |
+| **Flugbuch (neu)** | Schreibt deine Sitzung mit: Verdienst, Schiffe, Orte und Aufträge. Braucht die Live-Daten. |
+| **Crew-Kasse (neu)** | Teilt den Verdienst eurer Gruppe auf und sagt, wer wem wie viel überweist. |
+| **Abholbereit (neu)** | Meldet sich, wenn Herstellung, Schiff oder Raffinerie fertig sind. Du tippst die Restzeit ein. |
+| **Lebenszeichen (neu)** | Warnt, bevor Sauerstoff, Gesundheit, Temperatur, Trinken oder Essen knapp werden. Braucht die Live-Daten. |
+| **QuickSheets** | Deine eigenen Karten und Anleitungen über dem Spiel, sortiert wie in einem Karteikasten. |
+| **OrgaStorage** | Gemeinsame Tabellen für deine Organisation. Braucht ein Konto auf der Website, dort liegen die Tabellen. |
+| **Wingman** | Nimmt Aufträge an, die deine Gruppe teilt. Drückt dafür eine Taste im Spiel. |
+| **MouseMover** | Warnt dich, wenn du zu lange nichts machst, und bewegt danach die Maus. |
+| **BetterPicture** | Bilder im Spiel aufnehmen und gleich bearbeiten. |
+
+SCOverlay ist ein unabhängiges Fanprojekt. Roberts Space Industries und Cloud Imperium Games unterstützen oder empfehlen es nicht. Wingman und MouseMover senden Eingaben. Cloud Imperium Games kann das als unerlaubte Automatik ansehen, ob du sie benutzt, entscheidest du.
 
 ## Sicherheit und Vertrauen
 
@@ -106,7 +122,7 @@ Der Kern ist nicht quelloffen. Damit du das nicht einfach glauben musst, listet 
 ## Mach mit
 
 - **Fehler gefunden oder eine Idee?** Öffne ein [Issue](https://github.com/BlugDeg/SCOverlay-Updates/issues). Deutsch ist genauso willkommen wie Englisch.
-- **Ein Addon bauen?** Das [SDK-Handbuch](SDK_MANUAL.de.md) bringt dich in wenigen Minuten vom leeren Projekt zur funktionierenden Kachel. Ein Addon ist dein Werk und bleibt es.
+- **Ein Addon bauen?** Das [SDK-Handbuch](SDK_MANUAL.de.md) bringt dich in wenigen Minuten vom leeren Projekt zum funktionierenden Addon. Ein Addon ist dein Werk und bleibt es.
 
 ## Lizenz
 

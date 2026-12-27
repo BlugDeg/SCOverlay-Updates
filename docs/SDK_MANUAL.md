@@ -15,7 +15,7 @@
 --><a href="https://github.com/BlugDeg/SCOverlay-Updates/blob/main/docs/SDK_MANUAL.de.md"><img src="https://img.shields.io/badge/DE-555?style=for-the-badge" alt="Deutsch"></a>
 </p>
 
-<h1 align="center">SCOverlay Addon SDK (API 0.0.5.0)</h1>
+<h1 align="center">SCOverlay Addon SDK (SCOverlay 0.1)</h1>
 
 <p align="center">
   <strong>The Ultimate Developer's Guide to the SCOverlay Platform.</strong>
@@ -25,7 +25,7 @@
 
 <!-- Badges -->
 <p align="center">
-  <a href="https://github.com/BlugDeg/SCOverlay-Updates/blob/main/LICENSE"><img src="https://img.shields.io/github/license/BlugDeg/SCOverlay-Updates" alt="License"></a>
+  <a href="https://github.com/BlugDeg/SCOverlay-Updates/blob/main/LICENSE.md"><img src="https://img.shields.io/github/license/BlugDeg/SCOverlay-Updates" alt="License"></a>
   <a href="https://scoverlay.it-en.ch/donate"><img src="https://img.shields.io/badge/Donate-support%20the%20project-orange" alt="Donate"></a>
   <a href="https://github.com/BlugDeg/SCOverlay-Updates/issues"><img src="https://img.shields.io/badge/Issue%20Council-Active-brightgreen" alt="Status"></a>
 </p>
@@ -169,8 +169,8 @@ Every add-on must implement this interface.
 | :--- | :--- | :--- |
 | `Name`, `Author`, `Version` | `string` | Metadata for display in settings. |
 | `Initialize(host)` | `void` | **Most important method.** You receive the `IAddonHost` here. Store it in a variable! You can also register events or start background tasks here. |
-| `GetMainMenuButtons()` | `IEnumerable<AddonButton>` | Returns buttons displayed in the SCOverlay main menu. |
-| `GetSettingsControl(host)` | `UserControl?` | (Modern) Returns a complete WinForms `UserControl` displayed in settings. Allows complex UIs. |
+| `GetMainMenuButtons()` | `IEnumerable<AddonButton>` | Returns buttons that appear in the bar at the bottom of the screen. Choose short names, long ones are cut. |
+| `GetSettingsControl(host)` | `UserControl?` | (Modern) Returns a complete WinForms `UserControl` that the launcher shows under *My addons* behind the gear. Allows complex UIs. |
 | `GetSettingsControls()` | `IEnumerable<AddonControl>` | (Legacy) Deprecated method for simple list settings. Prefer `GetSettingsControl`. |
 | `Draw(g, bounds)` | `void` | Called when the overlay is drawn. **Warning:** Slow code here slows down the game! Use this only for overlays that must *always* be visible (e.g., crosshair). |
 | `OnOverlayVisibilityChanged(visible)` | `void` | Fired when the user opens or closes the overlay menu. |
@@ -299,18 +299,44 @@ _myControl.Invoke((MethodInvoker)delegate {
 ---
 ## Chapter 8: API additions since 0.0.4.0
 
-The `SCOverlay.API.dll` in this repository (`addons/SCOverlay.API.dll`) is **0.0.5.0**. Everything below needs at least that version on the user's machine; adding members to `IAddonHost` is binary-safe, so an add-on built against 0.0.5.0 still loads on an older core as long as it does not *call* the new members there (wrap such calls, see the last bullet).
+The `SCOverlay.API.dll` in this repository (`addons/SCOverlay.API.dll`) is exactly the one from **SCOverlay 0.1.0.0**. Its file version still reads 0.0.5.0, but `Telemetrie` and `Launcher` are new. Download it again if you are missing those two. Adding members to `IAddonHost` is binary-safe, so an add-on built with it still loads on an older core as long as it does not *call* the new members there (wrap such calls, see the last bullet).
 
 | Member | What it is for |
 | :--- | :--- |
-| `IAddon.Kurzbeschreibung` | One short line (max. 40 characters) shown under the add-on's name on its menu tile. Has a default implementation (empty), so older add-ons keep compiling. |
-| `AddonButton(id, getLabel, onClick, string iconKey)` | Picks one of the built-in tile glyphs (`timer`, `trade`, `mining`, `scan`, `log`, `settings`, `picture`, `sound`, `sheet`, `table`, `craft`, `accept`, `rep`, ...). Unknown keys draw a plain rounded square. |
-| `AddonButton(id, getLabel, onClick, Image icon)` | Your own tile symbol as a bitmap. Works on every shipped core. |
-| `IAddonHost.RegisterHotkey(callback, id, defaultHotkey, string? description)` | Same as before, plus a short description that the core shows next to the hotkey in *Settings → Shortcuts*. |
+| `IAddon.Kurzbeschreibung` | One short line (max. 40 characters) about the add-on, shown in the launcher and as a hint when pointing at its button. Has a default implementation (empty), so older add-ons keep compiling. |
+| `AddonButton(id, getLabel, onClick, string iconKey)` | Picks one of the built-in glyphs (`timer`, `trade`, `mining`, `scan`, `log`, `settings`, `picture`, `sound`, `sheet`, `table`, `craft`, `accept`, `rep`, ...). Unknown keys draw a plain rounded square. |
+| `AddonButton(id, getLabel, onClick, Image icon)` | Your own symbol as a bitmap. Works on every shipped core. |
+| `IAddonHost.RegisterHotkey(callback, id, defaultHotkey, string? description)` | Same as before, plus a short description that the core shows next to the hotkey in the launcher under *Hotkeys*. |
 | `IAddonHost.Spiel` (`ISpielPfade`) | Where Star Citizen is installed, answered once by the core and shared with every add-on: `Bekannt`, `Kanalordner`, `Kanal`, `GameLog`, `LogBackups`, `LogDateien(mitBackups)`, `GlobalIni`, `GlobalIniDateien`, and a `Geaendert` event. **Always check `Bekannt` first**; "not installed" and "question skipped" are valid states and then everything is `null`. Do not guess a path yourself. |
 | `IAddonHost.Nyx` (`INyxTheme`) | The design system: `Color(token)`, `Font(role[, designPx])`, `Space`, `Radius`, `Scale(designPx)` for DPI, and ready-made GDI+ calls (`DrawSurface`, `DrawButton`, `DrawInput`, `DrawTag`, `DrawIconTile`, `DrawText`, `DrawStat`, `DrawDivider`). `ThemeChanged` fires when the user switches the colour scheme. For **WPF** add-ons, `SharedResourceDictionary` is a `ResourceDictionary` you merge into your window (`Resources.MergedDictionaries.Insert(0, (ResourceDictionary)host.Nyx.SharedResourceDictionary)`); use `{DynamicResource}` throughout, then a theme switch reaches your window live. |
+| `IAddonHost.Telemetrie` (`ITelemetrie`), new in SCOverlay 0.1 | Live data from the game: place, ship, balance, vitals, tracked mission. Read only. The core connects once, your add-on subscribes with `Abonniere`. See below. |
+| `IAddonHost.Launcher` (`ILauncher`), new in SCOverlay 0.1 | Questions and notes in the launcher's overview instead of a window of your own: `Zeige`, `Entferne`, `Oeffne`. Call it on every start, the core remembers what has been answered. At most three open messages per add-on. `Einstellen` is `true` while the user adjusts something with *Show overlay*; a display should then appear even without the game. |
 | `IWindowService.SetMousePassthrough(bool)` | Makes the overlay click-through for HUD-style add-ons. |
 | `[Addon(LicenseId = ...)]` | Still compiles, does nothing. Licensing was removed; SCOverlay is free. Leave it out of new add-ons. |
+
+**Using live data:**
+
+```csharp
+public void Initialize(IAddonHost host)
+{
+    _host = host;
+    try { StartLiveData(); }
+    catch (Exception ex) when (ex is MissingMethodException or TypeLoadException) { /* older core: carry on without live data */ }
+}
+
+[MethodImpl(MethodImplOptions.NoInlining)]
+private void StartLiveData() =>
+    _live = _host!.Telemetrie.Abonniere(Name, d =>
+    {
+        // Runs on the UI thread. Every part can be null.
+        string? place = d.Ort?.Namen.LastOrDefault()?.Anzeige;
+        string? ship = d.Fahrzeug?.Name;
+    }, maxProSekunde: 1);
+
+public void Shutdown() => _live?.Dispose();
+```
+
+Your add-on has to work without live data too: the user switches it on, and it can stop in the middle of the game. `Telemetrie.Zustand` tells you why, `ZustandText` says it in the user's language. For lookups use `Kennung` and `Klasse`, the display names depend on the game language. Read the [CIG licence](https://github.com/cig-oss/starcitizen-sdk/blob/main/LICENSE) first: the data may not be used for automation, for example.
 
 Things that cost real time and are not obvious:
 
@@ -325,7 +351,7 @@ Things that cost real time and are not obvious:
 
 ## Chapter 9: Getting into the Gallery
 
-The Gallery inside the overlay and on the website lists add-ons that users can install with one click. What is in there is described honestly in [SECURITY.md](../SECURITY.md), and the rule for listing follows from it:
+The Gallery in SCOverlay and on the website lists add-ons that users can install with one click. What is in there is described honestly in [SECURITY.md](../SECURITY.md), and the rule for listing follows from it:
 
 - **Only add-ons whose source the maintainer can read and build get listed.** There is no sandbox and no permission model; the maintainer building the package from source is what stands between a listing and the user's machine. That applies to updates too.
 - **Package format:** a `.zip` named `<AddonId>.zip` with exactly one folder `<AddonId>/` at the root, containing your DLL, its `.deps.json` and any resources you load at runtime (sounds, sheets, data). No `.pdb`, no `SCOverlay.API.dll`, no `bin/obj` leftovers.
