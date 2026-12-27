@@ -1,9 +1,11 @@
 # SCOverlay Software License Agreement
-**Version 1.1, September 2026**
+**Version 1.2, 27 December 2026**
 
 This Software License Agreement ("Agreement") applies to the SCOverlay software, including its documentation, its add-on SDK and all associated files ("the Software"), created by BlugDeg and contributors ("the Author").
 
 **SCOverlay is free of charge.** There is no licence key, no activation, no subscription and no account requirement. The project is funded by voluntary donations. This Agreement exists to protect the project's integrity and its intellectual property, not to sell it. It is **not** an OSI-approved open-source licence: the compiled application is free to use, but its source code is not published.
+
+SCOverlay is an independent fan project. It is neither endorsed nor supported by Roberts Space Industries or Cloud Imperium Games.
 
 ---
 
@@ -21,6 +23,8 @@ The Author grants you a non-exclusive, non-transferable, limited license to:
 
 ### **Section 2: Restrictions**
 
+These restrictions apply to the Author's own work. They do **not** apply to Third-Party Content, for which only the terms of its owner count (see Section 3).
+
 You are expressly **prohibited** from doing the following:
 
 1.  **Redistribution:** You may not redistribute, sell, rent, lease, sublicense or otherwise transfer rights to the Software, in whole or in part, in any form. All distribution must occur through the official channels designated by the Author. Linking to the official download is, of course, welcome.
@@ -31,10 +35,11 @@ You are expressly **prohibited** from doing the following:
 
 ### **Section 3: Third-Party Content**
 
-This Software may include images, icons, intellectual property and other assets ("Third-Party Content") originating from third parties (e.g. Cloud Imperium Games, community wikis, font authors).
+This Software may include software libraries, images, icons, fonts, intellectual property and other assets ("Third-Party Content") originating from third parties (e.g. Cloud Imperium Games, community wikis, font authors).
 
 -   This license does **not** grant you any rights to the Third-Party Content. The use of such content is subject to the license terms of its respective owner.
 -   The Author makes a best effort to provide proper attribution and links to the original creators of this content. Attribution notices ship alongside the Software where a licence requires it.
+-   **Star Citizen SDK:** The Software contains parts of the Star Citizen SDK, Copyright Cloud Imperium Games. They are licensed by Roberts Space Industries (RSI) under the "Star Citizen Developer Terms and Licence". You receive your licence for these parts directly from RSI. The licence text and notice are in the folder `Lizenzen` of the installed Software, and [online](https://github.com/cig-oss/starcitizen-sdk/blob/main/LICENSE).
 
 ### **Section 4: Contributions**
 
@@ -50,11 +55,13 @@ IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMA
 ---
 
 # SCOverlay Software-Lizenzvereinbarung
-**Version 1.1, September 2026**
+**Version 1.2, 27. Dezember 2026**
 
 Diese Software-Lizenzvereinbarung ("Vereinbarung") gilt für die SCOverlay-Software, einschliesslich ihrer Dokumentation, ihres Addon-SDK und aller zugehörigen Dateien ("die Software"), die von BlugDeg und Mitwirkenden ("der Autor") erstellt wurde.
 
 **SCOverlay ist kostenlos.** Es gibt keinen Lizenzschlüssel, keine Aktivierung, kein Abonnement und keine Kontopflicht. Das Projekt wird durch freiwillige Spenden getragen. Diese Vereinbarung schützt die Integrität des Projekts und sein geistiges Eigentum; sie verkauft nichts. Sie ist **keine** von der OSI anerkannte Open-Source-Lizenz: die kompilierte Anwendung darf frei genutzt werden, ihr Quellcode ist aber nicht veröffentlicht.
+
+SCOverlay ist ein unabhängiges Fanprojekt. Es wird von Roberts Space Industries und Cloud Imperium Games weder unterstützt noch empfohlen.
 
 Im Falle von Abweichungen zwischen der deutschen Übersetzung und der englischen Originalfassung ist die englische Fassung rechtlich bindend.
 
@@ -74,6 +81,8 @@ Der Autor gewährt Ihnen eine nicht-exklusive, nicht übertragbare, beschränkte
 
 ### **Abschnitt 2: Einschränkungen**
 
+Diese Einschränkungen gelten für das eigene Werk des Autors. Sie gelten **nicht** für Inhalte von Drittanbietern; dort zählen allein die Bedingungen des jeweiligen Eigentümers (siehe Abschnitt 3).
+
 Es ist Ihnen ausdrücklich **verboten**, Folgendes zu tun:
 
 1.  **Weiterverbreitung:** Sie dürfen die Software, weder ganz noch teilweise, in irgendeiner Form weiterverbreiten, verkaufen, vermieten, verleasen, unterlizenzieren oder anderweitig Rechte daran übertragen. Jegliche Verbreitung darf nur über die vom Autor festgelegten offiziellen Kanäle erfolgen. Ein Link auf den offiziellen Download ist selbstverständlich willkommen.
@@ -84,10 +93,11 @@ Es ist Ihnen ausdrücklich **verboten**, Folgendes zu tun:
 
 ### **Abschnitt 3: Inhalte von Drittanbietern**
 
-Diese Software kann Bilder, Symbole, geistiges Eigentum und andere Inhalte ("Inhalte von Drittanbietern") enthalten, die von Dritten stammen (z. B. von Cloud Imperium Games, Community-Wikis, Schriftautoren).
+Diese Software kann Software-Bibliotheken, Bilder, Symbole, Schriften, geistiges Eigentum und andere Inhalte ("Inhalte von Drittanbietern") enthalten, die von Dritten stammen (z. B. von Cloud Imperium Games, Community-Wikis, Schriftautoren).
 
 -   Diese Lizenz gewährt Ihnen **keine** Rechte an den Inhalten von Drittanbietern. Die Nutzung solcher Inhalte unterliegt den Lizenzbedingungen des jeweiligen Eigentümers.
 -   Der Autor bemüht sich nach bestem Wissen um eine ordnungsgemässe Zuschreibung und Verlinkung zu den ursprünglichen Erstellern. Wo eine Lizenz es verlangt, werden die Hinweise mit der Software ausgeliefert.
+-   **Star Citizen SDK:** Die Software enthält Teile des Star Citizen SDK, Copyright Cloud Imperium Games. Roberts Space Industries (RSI) lizenziert sie unter den «Star Citizen Developer Terms and Licence». Ihre Lizenz für diese Teile erhalten Sie direkt von RSI. Lizenztext und Hinweise liegen im Ordner `Lizenzen` der installierten Software und stehen [online](https://github.com/cig-oss/starcitizen-sdk/blob/main/LICENSE).
 
 ### **Abschnitt 4: Mitwirkung**
 
