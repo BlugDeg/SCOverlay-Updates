@@ -1,10 +1,12 @@
 # Sicherheit und Datenschutz
 
-*Stand: 9. September 2026, geprüft gegen SCOverlay 0.0.5.4. English version: [SECURITY.md](SECURITY.md).*
+*Stand: 27. Dezember 2026, geprüft gegen SCOverlay 0.1.0.0. English version: [SECURITY.md](SECURITY.md).*
 
 SCOverlay ist ein kostenloses, spendenfinanziertes Desktop-Overlay für Star Citizen, geschrieben von einer Person. Der Kern ist nicht quelloffen. Dieses Dokument richtet sich an Leute, die vernünftigerweise wissen wollen, was ein Programm ohne einsehbaren Quellcode auf ihrem Rechner tut, bevor sie es starten. Alles hier ist so formuliert, dass du es **selbst nachprüfen** kannst, mit einem Firewall-Protokoll, Process Monitor oder Wireshark; nichts hier verlangt, mir zu glauben.
 
 Es sagt ausserdem klar, was SCOverlay **nicht** bietet. Lieber liest du hier ein ehrliches „Nein", als es später zu entdecken.
+
+SCOverlay ist ein unabhängiges Fanprojekt. Es wird von Roberts Space Industries und Cloud Imperium Games weder unterstützt noch empfohlen.
 
 ## 1. Was vorhanden ist und was nicht
 
@@ -12,10 +14,12 @@ Es sagt ausserdem klar, was SCOverlay **nicht** bietet. Lieber liest du hier ein
 |---|---|
 | Sind Installer oder Programmdatei code-signiert? | **Nein.** Windows SmartScreen warnt beim ersten Start. Abschnitt 2 zeigt, wie du einen Download stattdessen prüfst. |
 | Werden Prüfsummen veröffentlicht? | **Ja.** Jede Fassung des Kerns und jedes Addons wird mit ihrer SHA-256 über die Update-API veröffentlicht, und der Client prüft diese Summe, bevor er etwas entpackt. |
-| Gibt es Telemetrie, Absturzberichte oder Analytik? | **Nein.** Die Anwendung sendet keine Nutzungsdaten, keine Kennungen und keine Hardware-Informationen. |
-| Braucht es ein Konto? | **Nein.** Ein Addon (OrgaStorage) kann optional mit einem Website-Konto gekoppelt werden; siehe Abschnitt 5. |
+| Sendet SCOverlay Nutzungsdaten, Absturzberichte oder Analytik? | **Nein.** Die Anwendung sendet keine Nutzungsdaten, keine Kennungen und keine Hardware-Informationen. Wenn sie nach Updates und Neuigkeiten fragt, sieht und protokolliert der Server aber die IP-Adresse; siehe Abschnitt 2. |
+| Liest SCOverlay Live-Daten aus dem Spiel? | **Nur wenn du es einschaltest.** Sie bleiben auf deinem PC. Siehe Abschnitt 4. |
+| Kann ein Addon etwas ins Internet senden, das ich eingebe? | **Zwei können es, beide nur, wenn du sie dafür benutzt:** OrgaStorage (gemeinsame Tabellen) und CitizenHauler (Preismeldung an UEXCorp). Siehe Abschnitt 6. |
+| Braucht es ein Konto? | **Nein.** OrgaStorage kann mit einem Website-Konto gekoppelt werden, und für Preismeldungen in CitizenHauler brauchst du ein Konto bei UEXCorp. Beides ist freiwillig. |
 | Wurde der Code unabhängig geprüft (Audit)? | **Nein**, und es ist keines geplant. Ein spendenfinanziertes Hobbyprojekt kann das nicht bezahlen. |
-| Sind Addons in einer Sandbox oder mit Berechtigungen versehen? | **Nein.** Siehe Abschnitt 4. Das ist die wichtigste Einschränkung in diesem Dokument. |
+| Sind Addons in einer Sandbox oder mit Berechtigungen versehen? | **Nein.** Siehe Abschnitt 5. Das ist die wichtigste Einschränkung in diesem Dokument. |
 
 ## 2. Downloads und Updates
 
@@ -30,86 +34,188 @@ Es sagt ausserdem klar, was SCOverlay **nicht** bietet. Lieber liest du hier ein
 Invoke-RestMethod https://scoverlay.it-en.ch/api/updates/core | Select-Object version, @{n='sha256';e={$_.asset.sha256}}
 
 # 2. Die heruntergeladene Datei hashen und vergleichen
-Get-FileHash .\SCOverlay-Setup-0.0.5.4.exe -Algorithm SHA256
+Get-FileHash .\SCOverlay-Setup-0.1.0.0.exe -Algorithm SHA256
 ```
 
 Ersetze `core` durch den Produktschlüssel eines Addons (zum Beispiel `wingman`, `orescout`, `omnia`), um ein Addon-Paket zu prüfen.
 
-**Wann die App mit dem Server spricht.** Beim Start (Update-Prüfung, danach die Abfrage der Rundnachricht), danach alle zwei Stunden für Updates und einmal pro Minute für die Rundnachricht (eine winzige Anfrage mit ETag, fast immer beantwortet mit „nichts Neues"), und wenn du die Gallery in der App öffnest. Alles sind reine HTTPS-`GET`-Anfragen; der Kern sendet nie ein `POST`. **Ein Download beginnt erst, wenn du ihn in einem Dialog bestätigst.** Updates, die während des Spielens gefunden werden, werden mit einem Toast gemeldet und beim nächsten Start eingespielt.
+**Wann die App mit dem Server spricht.** Beim Start (Update-Prüfung, danach die Abfrage der Rundnachricht), danach alle zwei Stunden für Updates und einmal pro Minute für die Rundnachricht (eine winzige Anfrage mit ETag, fast immer beantwortet mit „nichts Neues"), und wenn der Launcher oder die Gallery die Liste der Addons zeigt. Alles sind reine HTTPS-`GET`-Anfragen; der Kern sendet nie ein `POST`. **Ein Download beginnt erst, wenn du ihn auslöst oder bestätigst.** Updates, die während des Spielens gefunden werden, werden nur gemeldet.
+
+**Was ein Server dabei sieht.** Wie bei jeder Website sieht die Gegenstelle deine IP-Adresse und die Uhrzeit der Anfrage. Der Kern schickt dazu nur den Namen des Programmteils (zum Beispiel `SCOverlay-Updater/2.0`), keine Kennung von dir oder deinem PC. `scoverlay.it-en.ch` liegt hinter Cloudflare, das die Anfragen durchleitet.
+
+**Was davon gespeichert wird.** Mein Server protokolliert jede Anfrage: Zeitpunkt, IP-Adresse, aufgerufene Adresse und Name des Programmteils. Das Protokoll wird nach rund fünf Wochen überschrieben. Weil SCOverlay jede Minute nach der Rundnachricht fragt, liesse sich daraus ablesen, wann es an einem Internetanschluss lief. Lädst du in Omnia Einzelheiten nach, steht dort auch, welcher Eintrag es war. Ich benutze das Protokoll, um Fehler zu suchen, Missbrauch abzuwehren und zu zählen, wie viele SCOverlay benutzen. Ein Profil über einzelne Personen erstelle ich nicht. Für Besuche auf der Website mit dem Browser gilt die Seite [Rechtliches](https://scoverlay.it-en.ch/legal).
+
+**Das grosse Update auf 0.1.0.0.** Beim ersten Start legt diese Fassung die bisherigen Addons aus der Gallery einmalig beiseite, nach `%AppData%\SCOverlay\addons-vorher\`. Du wählst danach selbst, welche du wieder willst. Deine Einstellungen und Daten bleiben erhalten.
 
 ## 3. Was die Anwendung auf deinem System tut
 
-Geprüft gegen den Quellcode von 0.0.5.4. Wenn du ein Verhalten findest, das hier nicht steht, ist das ein Fehler in der Software oder in diesem Dokument, und ich will davon wissen.
+Geprüft gegen den Quellcode von 0.1.0.0. Wenn du ein Verhalten findest, das hier nicht steht, ist das ein Fehler in der Software oder in diesem Dokument, und ich will davon wissen.
 
 ### Netzwerk
 
 | Host | Zweck | Wann |
 |---|---|---|
-| `scoverlay.it-en.ch` | Update-Prüfung, Gallery-Liste, Rundnachricht, Daten für den Hangar-Timer | Siehe Abschnitt 2 |
-| `release-assets.githubusercontent.com` | Der eigentliche Download eines Updates oder Addon-Pakets | Nur nachdem du eine Installation bestätigt hast |
+| `scoverlay.it-en.ch` | Update-Prüfung, Gallery-Liste, Rundnachricht | Siehe Abschnitt 2 |
+| `release-assets.githubusercontent.com` | Der eigentliche Download eines Updates oder Addon-Pakets | Nur nachdem du eine Installation ausgelöst oder bestätigt hast |
+| `raw.githubusercontent.com` | Vorschaubilder der Addons | Wenn Gallery, Launcher oder Rundgang ein Bild zeigen, das noch nicht auf deinem PC liegt |
+| `127.0.0.1:2942` (dein eigener PC) | Live-Daten aus dem laufenden Star Citizen | Nur wenn du sie einschaltest; siehe Abschnitt 4 |
 
-Das ist die vollständige Liste für den Kern. Links, die sich in deinem Browser öffnen (Spendenseite, GitHub-Issues), sind keine Verbindungen, die die Anwendung selbst aufbaut. Fassungen vor 0.0.4.0 haben die GitHub-API direkt für ihre Update-Prüfung angesprochen; aktuelle Fassungen tun das nicht.
+Das ist die vollständige Liste für den Kern. Was einzelne Addons kontaktieren, steht in Abschnitt 6. Links, die sich in deinem Browser öffnen (Spenden bei `donate.stripe.com`, GitHub), sind keine Verbindungen, die die Anwendung selbst aufbaut. Fassungen vor 0.0.4.0 haben die GitHub-API direkt für ihre Update-Prüfung angesprochen; aktuelle Fassungen tun das nicht.
 
 ### Dateien und Registry
 
 | Ort | Inhalt |
 |---|---|
-| `%AppData%\SCOverlay\settings.json` | Alle Einstellungen, einschliesslich Tastenkürzel und der Addon-Einstellungen, die über die Host-API gespeichert werden. Klartext. |
-| `%AppData%\SCOverlay\debug.log`, `…\log\` | Diagnoseprotokoll. Es hält Ereignisse und die **Namen** ausgelöster Tastenkürzel fest, nie rohe Tastendrücke. |
-| `%AppData%\SCOverlay\addons\<AddonName>\` | Installierte Addons, ein Ordner je Addon. Addons legen ihre eigenen Daten neben oder unter diesem Ordner ab. |
-| `%AppData%\SCOverlay\cache\gallery\` | Vorschaubilder für die Gallery in der App. |
-| `%LocalAppData%\SCOverlay\fonts\` | Die zwei eingebetteten UI-Schriften, einmal entpackt, damit Windows sie von der Platte laden kann. |
-| `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` | **Nur**, wenn du „Mit Windows starten" einschaltest. Wird beim Ausschalten wieder entfernt. |
+| `%AppData%\SCOverlay\settings.json` | Alle Einstellungen, einschliesslich Tastenkürzel und der Addon-Einstellungen, die über die Host-API gespeichert werden. **Klartext.** |
+| `%AppData%\SCOverlay\telemetrie.dat` | Das Passwort für die Live-Daten des Spiels, DPAPI-verschlüsselt unter deinem Windows-Benutzer. Es ist nicht das Passwort deines RSI-Kontos. |
+| `%AppData%\SCOverlay\debug.log` | Diagnoseprotokoll, **nur wenn du es einschaltest**. Es hält Ereignisse und die **Namen** ausgelöster Tastenkürzel fest, nie rohe Tastendrücke. Der Kern schreibt keine Live-Daten hinein. |
+| `%AppData%\SCOverlay\log\` | Protokoll der Updates. CitizenHauler legt hier ein Protokoll seiner Abfragen ab, das nach 7 Tagen gelöscht wird. |
+| `%AppData%\SCOverlay\addons\<AddonName>\` | Installierte Addons, ein Ordner je Addon. |
+| `%AppData%\SCOverlay\addons-vorher\` | Addons, die das grosse Update beiseitegelegt hat. Du kannst den Ordner löschen, wenn du sie nicht mehr brauchst. |
+| `%AppData%\SCOverlay\AddonData\` und Ordner mit dem Namen eines Addons | Daten einzelner Addons; siehe Abschnitt 6. |
+| `%AppData%\SCOverlay\Resources\` | Töne, Symbole und Schriften des Programms. |
+| `%AppData%\SCOverlay\cache\gallery\` | Vorschaubilder für die Gallery. |
+| `%LocalAppData%\SCOverlay\fonts\` | Die eingebetteten UI-Schriften, entpackt, damit Windows sie von der Platte laden kann. |
+| `%TEMP%` | Heruntergeladene Pakete während einer Installation. |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` | **Nur**, wenn „Mit Windows starten" eingeschaltet ist. Bei der ersten Installation ist das Kästchen dafür schon angekreuzt; nimm das Häkchen weg, wenn du es nicht willst. Beim Ausschalten im Launcher wird der Eintrag wieder entfernt. |
 | Dein Star-Citizen-Ordner | Nur lesend. Der Kern fragt, wo das Spiel installiert ist, damit Addons `Game.log` und die Lokalisierungsdateien lesen können. Dort wird nichts geschrieben. |
+
+**Löschen.** Die Deinstallation löscht `%AppData%\SCOverlay` vollständig, also auch Einstellungen, das Passwort für die Live-Daten und alle Addon-Daten, die darin liegen. **Willst du etwas behalten, kopiere es vorher.** Übrig bleiben die Schriften unter `%LocalAppData%\SCOverlay` und Bilder, die du mit BetterPicture gemacht hast. Tabellen in OrgaStorage liegen auf dem Server und werden durch eine Deinstallation nicht gelöscht.
 
 ### Eingabe
 
-Der Kern registriert einen **Raw-Input**-Horcher für Tastatur und Maus mit dem Flag `INPUTSINK` auf seinem Overlay-Fenster. Das heisst, er wird systemweit über Tasten- und Mausereignisse benachrichtigt, auch während das Spiel den Fokus hat. Nur so funktionieren globale Tastenkürzel über einem Vollbildspiel; es gibt keinen Weg, der diese Eigenschaft nicht hätte. Was mit den Ereignissen passiert: jedes Tastenereignis wird mit den registrierten Kürzeln verglichen und dann verworfen. Tastendrücke werden nicht gespeichert, nicht protokolliert und nicht übertragen. Es gibt keine Low-Level-Tastaturhooks (`SetWindowsHookEx`).
+Der Kern registriert einen **Raw-Input**-Horcher für Tastatur und Maus mit dem Flag `INPUTSINK` auf seinem Overlay-Fenster. Das heisst, er wird systemweit über Tasten- und Mausereignisse benachrichtigt, auch während das Spiel den Fokus hat. So funktionieren die globalen Tastenkürzel über einem Vollbildspiel. Was mit den Ereignissen passiert: jedes Tastenereignis wird mit den registrierten Kürzeln verglichen und dann verworfen. Tastendrücke werden nicht gespeichert, nicht protokolliert und nicht übertragen. Es gibt keine Low-Level-Tastaturhooks (`SetWindowsHookEx`).
 
-Zwei Dinge können Eingaben *erzeugen*, beide nur auf Anforderung: Wenn ein Addon ein interaktives Fenster öffnet und den Kern bittet, die Spieleingabe zu blockieren, simuliert der Kern einen Mausklick, um diesem Fenster den Fokus zu geben; und einzelne Addons können selbst Eingaben senden (siehe Tabelle in Abschnitt 5).
+Der Kern *erzeugt* in zwei Fällen selbst einen Mausklick:
+
+- **Beim Öffnen des Overlays** klickt er einmal auf seine eigene Leiste, damit sie Tastatur und Maus bekommt.
+- **Beim Schliessen** klickt er einmal in die Mitte des Bildschirms, auf dem das vorher aktive Fenster liegt, meist also ins Spiel, damit es sofort wieder reagiert. War das vorherige Fenster der Launcher von SCOverlay, klickt er nicht.
+
+Der Mauszeiger bewegt sich dabei mit. Solange ein Addon die Eingabe für sich allein beansprucht, entfallen beide Klicks.
+
+Einzelne Addons können selbst Eingaben senden; siehe Abschnitt 6.
 
 ### Bildschirm
 
 Der Kern kann mit `CopyFromScreen` ein Bildschirmfoto machen, aber nur, wenn ein Addon über die Host-API eines anfordert. Von sich aus tut der Kern das nie. Er liest nicht den Speicher des Spiels, injiziert nichts in den Spielprozess und hängt sich nicht in dessen Renderer: Das Overlay ist ein gewöhnliches, von Windows gezeichnetes Fenster im Vordergrund.
 
-## 4. Addons: das Vertrauensmodell, klar gesagt
+## 4. Live-Daten aus Star Citizen
 
-Ein Addon ist eine .NET-Assembly, die SCOverlay **in seinen eigenen Prozess mit vollem Vertrauen** lädt. Es gibt keine Sandbox, kein Berechtigungsmanifest und keine Fähigkeitsprüfung. Ein Addon kann technisch alles, was dein Windows-Benutzerkonto kann: Dateien lesen und schreiben, Netzwerkverbindungen öffnen, Eingaben lesen und senden, Bildschirmfotos machen. Die Host-API bietet für manches davon Bequemlichkeit (Bildschirmfotos, Eingabeblockierung, Tastenkürzel, Einstellungen), aber sie ist keine Schranke; ein Addon braucht die API für nichts davon.
+Seit Alpha 5.0 kann das Spiel ausgewählte Daten an Programme auf deinem eigenen PC geben. SCOverlay benutzt dafür die Schnittstelle, die Cloud Imperium Games für solche Programme vorgesehen hat.
+
+**Wann.** In SCOverlay sind Live-Daten anfangs **aus**. Du musst sie an zwei Orten einschalten: im Spiel und in SCOverlay. Verbunden wird nur, solange das Spiel läuft und etwas die Daten braucht: ein Addon, die Kopfzeile des offenen Overlays (sie zeigt Ort und Schiff) oder der Knopf „Prüfen".
+
+**Was gelesen wird:**
+
+- Charaktername, Kontostand (aUEC) und CrimeStat
+- Gesundheit, Sauerstoff, Hunger, Durst und Körpertemperatur
+- Ort, Rechtszone und Waffenruhe
+- dein Fahrzeug und dein Sitzmodus
+- der Auftrag, den du gerade verfolgst
+- Ereignisse: erschienen, gestorben, wiederbelebt, bewusstlos, Sitz betreten oder verlassen
+
+**Wozu.** Um dir diese Werte anzuzeigen und deine Addons damit zu versorgen, zum Beispiel damit die passende Karte zu deinem Ort erscheint.
+
+**Wer sie bekommt.** Nur SCOverlay und die Addons auf deinem PC. Weder der Kern noch eines der Addons in Abschnitt 6 sendet Live-Daten ins Internet oder sammelt sie über mehrere Spieler. Die Verbindung zum Spiel verlässt deinen PC nicht. Sie ist unverschlüsselt, weil das Spiel sie so anbietet.
+
+**Wie lange.** Der Kern hält nur den aktuellen Stand im Arbeitsspeicher. Drei Addons speichern etwas daraus auf deinem PC, damit sie ihren Zweck erfüllen: Flugbuch, Abholbereit und Grid-Planer. Was genau und wie du es löschst, steht in Abschnitt 6.
+
+**Was SCOverlay damit nicht tut.** Es liest nur. Es löst über diese Schnittstelle nie eine Aktion im Spiel aus, obwohl sie das anbietet. Lass „Game Telemetry Actions" im Spiel ausgeschaltet; SCOverlay braucht es nicht.
+
+**Das Passwort.** Das Spiel gibt dir für diese Verbindung ein eigenes Passwort. Gib in SCOverlay nie das Passwort deines RSI-Kontos ein, es wird nie danach gefragt. Das Passwort liegt verschlüsselt in `telemetrie.dat`. Ein Addon bekommt es über die Host-API nicht. Weil Addons im selben Prozess laufen, könnte ein bösartiges Addon es technisch trotzdem lesen; siehe Abschnitt 5.
+
+**Ausschalten und löschen.** Schalte Live-Daten im Launcher unter *Einstellungen* aus. Das gespeicherte Passwort entfernst du, indem du `telemetrie.dat` löschst. Mit „Regenerate" im Spiel wird das alte Passwort ungültig.
+
+**Grenzen.** Die Werte können fehlen, verspätet oder falsch sein, und ein Spiel-Update kann die Schnittstelle ändern. Verlass dich in einer kritischen Lage auf die Anzeige im Spiel.
+
+## 5. Addons: das Vertrauensmodell, klar gesagt
+
+Ein Addon ist eine .NET-Assembly, die SCOverlay **in seinen eigenen Prozess mit vollem Vertrauen** lädt. Es gibt keine Sandbox, kein Berechtigungsmanifest und keine Fähigkeitsprüfung. Ein Addon kann technisch alles, was dein Windows-Benutzerkonto kann: Dateien lesen und schreiben, Netzwerkverbindungen öffnen, Eingaben lesen und senden, Bildschirmfotos machen. Die Host-API bietet für manches davon Bequemlichkeit (Bildschirmfotos, Eingabeblockierung, Tastenkürzel, Einstellungen, Live-Daten), aber sie ist keine Schranke; ein Addon braucht die API für nichts davon.
 
 Ich sage das lieber offen, als ein Berechtigungsmodell anzudeuten, das es nicht gibt. Die Folgen:
 
 - **Ein Addon zu installieren heisst, seinem Autor vollständig zu vertrauen.** Die SHA-256-Prüfung belegt nur, dass du die Datei bekommen hast, die der Server veröffentlicht hat.
-- **Zwischen einem Eintrag und deinem Rechner steht der Betreuer.** Jedes Addon, das derzeit in der Gallery steht, ist von mir aus Quellcode gebaut und veröffentlicht, der mir vorliegt: zehn der elf sind meine eigenen, BetterPicture stammt von P-WHITE und wird von mir aus dessen Quellcode gebaut. In der Gallery liegt keine fremde Binärdatei, die ich nicht selbst übersetzt habe. Addon-Updates laufen denselben Weg, eine neue Fassung eines Addons erreicht also niemanden, ohne durch meine Hände zu gehen.
+- **Zwischen einem Eintrag und deinem Rechner steht der Betreuer.** Jedes Addon in der Gallery ist von mir aus Quellcode gebaut und veröffentlicht, der mir vorliegt: BetterPicture stammt von P-WHITE und wird von mir aus dessen Quellcode gebaut, alle anderen sind meine eigenen. In der Gallery liegt kein fremdes Addon, das ich nicht selbst übersetzt habe. Addon-Updates laufen denselben Weg, eine neue Fassung eines Addons erreicht also niemanden, ohne durch meine Hände zu gehen.
 - **Regel für die Gallery:** gelistet wird nur, was ich im Quellcode lesen und selbst bauen kann. Ändert sich das, ändert sich zuerst dieses Dokument.
 - Der **Performance Watchdog** kann ein Addon entladen, das das Overlay ausbremst. Das ist eine Leistungsfunktion, keine Sicherheitsgrenze.
-- Du kannst ein Addon unter *Einstellungen → Addons* abschalten oder seinen Ordner unter `%AppData%\SCOverlay\addons\` löschen. Beides wirkt beim nächsten Start.
+- Du kannst ein Addon im Launcher unter *Meine Addons* abschalten oder entfernen, oder seinen Ordner unter `%AppData%\SCOverlay\addons\` löschen, während SCOverlay geschlossen ist.
 
 Ein echtes Berechtigungs- oder Manifestsystem müsste vom Host durchgesetzt werden, und bei .NET im selben Prozess kann ich das nicht ehrlich versprechen. Sollte je eines dazukommen, wird es hier beschrieben, einschliesslich dessen, was es durchsetzen kann und was nicht.
 
-## 5. Was jedes gelistete Addon tut
+## 6. Was jedes gelistete Addon tut
 
-Alle Addons unten stehen zum Prüfdatum in der Gallery. „Kontaktiert" nennt jeden externen Host, mit dem das Addon Verbindung aufnimmt; „Liest" nennt Spieldateien, die es liest.
+Alle Addons unten stehen zum Prüfdatum in der Gallery. Tabelle 1 zeigt, worauf ein Addon zugreift. Tabelle 2 zeigt, was es auf deinem PC speichert.
 
-| Addon | Kontaktiert | Liest | Sendet Eingaben | Bildschirmfotos | Anmerkung |
+### Tabelle 1: Zugriffe
+
+„Kontaktiert" nennt jeden externen Host, mit dem das Addon Verbindung aufnimmt; „Spieldateien" nennt Dateien des Spiels, die es liest; „Live-Daten" nennt, was es davon benutzt, falls du sie eingeschaltet hast.
+
+| Addon | Kontaktiert | Spieldateien | Live-Daten | Sendet Eingaben | Bildschirmfotos |
 |---|---|---|---|---|---|
-| ExecTimer | `scoverlay.it-en.ch` | – | – | – | Holt den Anker des Hangar-Zyklus und die Serverzeit. |
-| QuickSheets | – | Bilder, die du in seinen `sheets`-Ordner legst | – | – | Vollständig offline. |
-| BetterPicture | – | – | Ja, ein Klick, um sein eigenes Fenster zu fokussieren | Ja, das ist sein Zweck | Fotomodus; die Bilder bleiben auf deiner Platte. |
-| CitizenHauler | `api.uexcorp.space` | – | – | Ja, im Fenster der Routenführung | Spricht die UEX-Corp-API direkt für Handelsdaten an. |
-| OreScout | `scoverlay.it-en.ch` | – | – | – | Bergbau-Nachschlagedaten, lokal zwischengespeichert. |
-| RepTracker | – | `Game.log`, `global.ini` | – | Ja, wenn du einen Rufbalken misst | Alles bleibt lokal. |
-| Wingman | – | `Game.log` | Ja: drückt die Annahmetaste und kann das Spiel nach vorn holen | – | Nur solange eingeschaltet; startet bei jedem Start ausgeschaltet. |
-| Omnia | `scoverlay.it-en.ch`; Bilder bei Bedarf von `starcitizen.tools` / `cstone.space` | `global.ini` | – | – | Der Suchindex wird einmal geladen und zwischengespeichert. |
-| Workbench | `scoverlay.it-en.ch`; Bilder bei Bedarf von `starcitizen.tools` / `cstone.space` | `Game.log` (inkl. Backups), `global.ini` | – | – | Der Bauplan-Besitz wird lokal aus deinen Logs abgeleitet. |
-| OrgaStorage | `scoverlay.it-en.ch` | – | – | – | Optionale Kopplung mit deinem Website-Konto über einen Einmalcode. Das Geräte-Token liegt DPAPI-verschlüsselt unter deinem Windows-Benutzer, nie in `settings.json`. |
-| MouseMover | – | – | Ja: bewegt die Maus, wenn du untätig bist | – | Liest den *Zustand* von Tastatur, Maus und Joystick, um Untätigkeit zu erkennen; nichts wird aufgezeichnet. |
+| Abholbereit | – | – | Ort, verfolgter Auftrag | – | – |
+| BetterPicture | – (siehe unten) | – | – | Ja, ein Klick, um sein eigenes Fenster zu fokussieren | Ja, das ist sein Zweck |
+| CitizenHauler | `api.uexcorp.space` | – | Ort, Kontostand, verfolgter Auftrag | – | Ja, nur wenn du den Fotoknopf drückst |
+| Crew-Kasse | – | – | – | – | – |
+| ExecTimer | `scoverlay.it-en.ch` | – | Ort (nur das Sternsystem) | – | – |
+| Flugbuch | – | – | Kontostand, Fahrzeug, Ort, verfolgter Auftrag, Tod und Bewusstlosigkeit; Charaktername nur im Arbeitsspeicher | – | – |
+| Grid-Planer | `api.star-citizen.wiki`, nur wenn du „Schiffe laden" drückst | – | Fahrzeug, Ort | – | – |
+| Lebenszeichen | – | – | Vitalwerte, Ereignisse | – | – |
+| MouseMover | – | – | – | Ja: bewegt die Maus, wenn du untätig bist | – |
+| Omnia | `scoverlay.it-en.ch`; Bilder bei Bedarf von `media.starcitizen.tools`, `cstone.space`, `cdn.star-citizen.wiki` | `global.ini` | Ort, Fahrzeug | – | – |
+| OreScout | `scoverlay.it-en.ch` | – | Ort, Sitzmodus | – | – |
+| OrgaStorage | `scoverlay.it-en.ch` (liest **und sendet**) | – | – | – | – |
+| QuickSheets | – | – | Ort | – | – |
+| RepTracker | – | `Game.log`, `global.ini` | verfolgter Auftrag | – | Ja, wenn du einen Rufbalken misst |
+| Wingman | – | `Game.log` | – | Ja: drückt die Annahmetaste und kann das Spiel nach vorn holen | – |
+| Workbench | `scoverlay.it-en.ch`; Bilder bei Bedarf von `media.starcitizen.tools`, `cstone.space`, `cdn.star-citizen.wiki` | `Game.log` (inkl. Backups) | – | – | – |
+
+### Tabelle 2: Was auf deinem PC gespeichert wird
+
+Pfade ohne Laufwerk liegen unter `%AppData%\SCOverlay\`. Wo nichts anderes steht, bleiben die Daten, bis du sie löschst oder SCOverlay deinstallierst.
+
+| Addon | Gespeichert |
+|---|---|
+| Abholbereit | Deine Abholscheine: Art, Zeit, was und wo, in `ReadyTimer\`. |
+| BetterPicture | Deine Bilder im Windows-Ordner *Bilder* unter `BetterPicture`; Einstellungen und Daten des Editors unter `AddonData\`. |
+| CitizenHauler | Verlauf und Favoriten in `AddonData\CitizenHauler\`; Preise und Terminalfotos im Ordner des Addons. **UEXCorp-Token und Secret Key liegen im Klartext in `settings.json`.** |
+| Crew-Kasse | Die Namen und Beträge, die du eintippst, in `CrewSplit\`. |
+| ExecTimer | Zwischenspeicher des Hangar-Zyklus. |
+| Flugbuch | Eine Datei je Spielsitzung in `FlightLog\`, Klartext: Zeiten, Schiffe, Orte, verfolgte Aufträge, Tode und Änderungen am Kontostand. Dein Charaktername wird nicht gespeichert. Es fragt dich vor der ersten Aufzeichnung. Du kannst einzelne oder alle Sitzungen im Addon löschen. |
+| Grid-Planer | Schiffsliste und dein Ladeplan samt Schiff in `AddonData\GridPlanr\`. |
+| Lebenszeichen | Nur Einstellungen und zwei Warntöne. Deine Vitalwerte werden nicht gespeichert. |
+| MouseMover | Nur Einstellungen. |
+| Omnia | Suchindex, Einzelheiten und Bilder in `Omnia\`. |
+| OreScout | Zwischenspeicher der Bergbaudaten. |
+| OrgaStorage | Das Geräte-Token in `OrgaStorage\`, DPAPI-verschlüsselt unter deinem Windows-Benutzer, nie in `settings.json`. |
+| QuickSheets | Nur Einstellungen. Deine Karten sind Bilder, die du in seinen Ordner `sheets` legst. |
+| RepTracker | Aufträge, Auftraggeber und Ruf sowie die Bilder der letzten Messung in `RepTracker\`. Eines davon kann deinen ganzen Bildschirm zeigen. |
+| Wingman | Nur Einstellungen. |
+| Workbench | Welche Baupläne du besitzt, abgeleitet aus deinen Logs, und Bilder. |
+
+### Was du dazu wissen solltest
+
+- **CitizenHauler sendet nur, wenn du eine Preismeldung abschickst.** Dann gehen Terminal, Ware, Preise und Bestand an UEXCorp, zusammen mit deinem UEXCorp-Token und Secret Key und, wenn du eines gemacht hast, einem Foto. Das Foto zeigt den **ganzen Bildschirm**, nicht nur das Terminal; das Overlay wird vorher ausgeblendet. Prüfe, was sonst sichtbar ist. Live-Daten gehen nicht an UEXCorp. Für diese Daten gelten die Regeln von UEXCorp.
+- **OrgaStorage ist zum Teilen da.** Was du in eine Tabelle schreibst, liegt auf `scoverlay.it-en.ch` und ist für die Mitglieder deiner Orga sichtbar. Beim Koppeln gehen ein Einmalcode und der Name deines PCs an den Server. Der Server speichert Tabellen, Mitgliedschaften und gekoppelte Geräte. Schreib nichts hinein, was die anderen nicht sehen sollen. Löschst du eine Tabelle, wird sie auf dem Server derzeit nur als gelöscht markiert und niemandem mehr gezeigt. Willst du die Daten endgültig entfernt haben, melde dich über einen Weg in Abschnitt 7.
+- **Bilder in Omnia und Workbench** kommen von Seiten der Community. Diese Seiten sehen dabei deine IP-Adresse und welches Bild geladen wird. Ein Eintrag aus deinen Live-Daten lädt in Omnia nie von selbst etwas nach, erst wenn du „Einzelheiten laden" anklickst.
+- **Grid-Planer** lädt immer die ganze öffentliche Schiffsliste. Welches Schiff du fliegst und wo du bist, wird nicht gesendet.
+- **Wingman** arbeitet nur, solange es eingeschaltet ist, und startet bei jedem Start ausgeschaltet. Ist das Diagnoseprotokoll eingeschaltet, steht darin auch die Spieler-Nummer dessen, der einen Auftrag geteilt hat.
+- **MouseMover** liest den *Zustand* von Tastatur, Maus und Joystick, um Untätigkeit zu erkennen; nichts wird aufgezeichnet.
+- **Risiko für dein Spielkonto:** Wingman und MouseMover senden Eingaben ohne einen Tastendruck von dir. Cloud Imperium Games kann das als unerlaubte Automatik ansehen. Ob du sie benutzt, entscheidest du.
+- **BetterPicture** zeigt seinen Editor mit Microsoft WebView2 an. Das Addon selbst ruft keine Internetadresse auf. Ob WebView2 von sich aus mit Microsoft spricht, habe ich nicht geprüft.
 
 Die `Game.log` von Star Citizen enthält deinen Charakternamen und die Namen von Spielern in deiner Nähe. Addons, die sie lesen, tun das lokal; keines der Addons oben lädt sie hoch.
 
-## 6. Eine Sicherheitslücke melden
+## 7. Kontakt
 
-Bitte öffne ein Issue in diesem Repository mit **„Security"** im Titel und **ohne technische Details** im öffentlichen Text. Ich antworte mit einem privaten Kanal. Meldungen zu Addons sind hier ebenfalls willkommen.
+| Worum es geht | Weg |
+|---|---|
+| Fehler und Ideen | [Issue in diesem Repository](https://github.com/BlugDeg/SCOverlay-Updates/issues). Öffentlich, also bitte keine Passwörter und keine persönlichen Daten. |
+| Sicherheitslücke, Datenschutz, Löschung, Lizenzfragen | [Private Meldung](https://github.com/BlugDeg/SCOverlay-Updates/security/advisories/new). Nur du und ich sehen sie. Du brauchst dafür ein GitHub-Konto. |
+| Hilfe ohne GitHub-Konto | [Discord](https://discord.com/invite/fAqJaKkaUV). Der Server ist öffentlich. Für Vertrauliches frag dort nach einem privaten Gespräch, ohne Einzelheiten zu nennen. |
 
-## 7. Änderungen an diesem Dokument
+Meldungen zu Addons sind überall ebenfalls willkommen. SCOverlay ist ein Projekt in der Freizeit; eine feste Antwortzeit kann ich nicht versprechen.
 
+## 8. Änderungen an diesem Dokument
+
+- 27. Dezember 2026: Live-Daten aus Star Citizen, Speicherung und Löschung, private Kontaktwege und fünf neue Addons ergänzt (Abholbereit, Crew-Kasse, Flugbuch, Grid-Planer, Lebenszeichen). Dazu Angaben berichtigt, die in der ersten Fassung fehlten oder falsch waren: Vorschaubilder kommen von `raw.githubusercontent.com`; der Kern klickt bei jedem Öffnen und Schliessen des Overlays; CitizenHauler kann Preismeldungen an UEXCorp senden; Bilder in Omnia und Workbench kommen auch von `cdn.star-citizen.wiki`; Workbench liest `global.ini` nicht.
 - 09.09.2026: erste Fassung.
