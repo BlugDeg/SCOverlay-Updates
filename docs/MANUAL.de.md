@@ -136,6 +136,7 @@ Die Tasten sind die Vorgaben. Du änderst sie beim Zahnrad des Addons.
 | **RepTracker** | Misst den Rufbalken am Bildschirm und zeigt, wie viele Aufträge bis zum nächsten Rang fehlen. | <kbd>Shift</kbd> + <kbd>PageUp</kbd> |
 | **CitizenHauler** | Handelsrouten für deinen Laderaum und dein Geld, vom Kauf bis zum Verkauf. Preise von UEXCorp. | <kbd>Shift</kbd> + <kbd>F9</kbd> |
 | **Grid-Planer (neu)** | Wo jede Kiste im Laderaum hingehört, geordnet nach Halten. | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>K</kbd> |
+| **Schiffswerkstatt (neu)** | Vergleicht Waffen, Schilde und Antriebe für dein Schiff und zeigt, was ein Umbau kostet. | über die Leiste |
 | **Flugbuch (neu)** | Schreibt deine Sitzung mit: Verdienst, Schiffe, Orte und Aufträge. Braucht die Live-Daten. | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>F</kbd> |
 | **Crew-Kasse (neu)** | Teilt den Verdienst eurer Gruppe auf und sagt, wer wem wie viel überweist. | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>U</kbd> |
 | **Abholbereit (neu)** | Meldet sich, wenn Herstellung, Schiff oder Raffinerie fertig sind. Du tippst die Restzeit ein. | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>T</kbd> |

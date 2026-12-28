@@ -173,6 +173,7 @@ All add-ons below are in the Gallery as of the review date. Table 1 shows what a
 | QuickSheets | – | – | Location | – | – |
 | Ready Timer | – | – | Location, tracked contract | – | – |
 | RepTracker | – | `Game.log`, `global.ini` | Tracked contract | – | Yes, when you measure a reputation bar |
+| Ship Workshop | `api.star-citizen.wiki`, only when you search, pick a result or press "My ship" | – | Vehicle | – | – |
 | Wingman | – | `Game.log` | – | Yes: presses the accept key and can bring the game to the foreground | – |
 | Workbench | `scoverlay.it-en.ch`; images on demand from `media.starcitizen.tools`, `cstone.space`, `cdn.star-citizen.wiki` | `Game.log` (incl. backups) | – | – | – |
 
@@ -196,6 +197,7 @@ Paths without a drive are below `%AppData%\SCOverlay\`. Unless stated otherwise,
 | QuickSheets | Settings only. Your maps are images you put in its `sheets` folder. |
 | Ready Timer | Your pickup slips: type, time, what and where, in `ReadyTimer\`. |
 | RepTracker | Contracts, contractors and reputation, plus the images of the last measurement, in `RepTracker\`. One of them can show your whole screen. |
+| Ship Workshop | Upgrades you save, per ship, in `settings.json`. |
 | Wingman | Settings only. |
 | Workbench | Which blueprints you own, derived from your logs, and images. |
 
@@ -205,6 +207,7 @@ Paths without a drive are below `%AppData%\SCOverlay\`. Unless stated otherwise,
 - **OrgaStorage is made for sharing.** What you write into a table is stored on `scoverlay.it-en.ch` and visible to the members of your org. Pairing sends a one-time code and the name of your PC to the server. The server stores tables, memberships and paired devices. Do not write anything the others should not see. If you delete a table, the server currently only marks it as deleted and stops showing it. If you want the data removed for good, use one of the contacts in section 7.
 - **Images in Omnia and Workbench** come from community sites. Those sites see your IP address and which image is loaded. An entry from your live data or your storage only loads by itself in Omnia if you switched on "Load details and images automatically". Omnia asks you once; until then, and if you say no, it only loads when you click.
 - **Grid Planner** always loads the whole public ship list. Which ship you fly and where you are is not sent.
+- **Ship Workshop** asks `api.star-citizen.wiki` for the ship you search. That server sees the name of the ship and your IP address. "My ship" loads the whole public ship list, finds your ship on your PC and writes its name into the search box. It is sent to the server only when you press "Search" yourself.
 - **Wingman** works only while it is enabled and starts disabled on every launch. If the diagnostic log is on, it also contains the player ID of whoever shared a contract.
 - **MouseMover** reads keyboard, mouse and joystick *state* to detect idleness; nothing is recorded.
 - **Risk for your game account:** Wingman and MouseMover send input without a key press from you. Cloud Imperium Games may regard that as prohibited automation. Whether you use them is your decision.
@@ -225,5 +228,6 @@ Reports about add-ons are welcome in all of these places too. SCOverlay is a spa
 ## 8. History of this document
 
 - 28 December 2026: version 0.1.1.0. Game texts in English and German including writing to the game folder, names of the donors in the launcher, more live data on vehicle and flight, storage in Omnia.
+- 28 December 2026: added Ship Workshop.
 - 27 December 2026: added live data from Star Citizen, storage and deletion, private contact and five new add-ons (Crew Split, Flight Log, Grid Planner, Life Signs, Ready Timer). Also corrected statements that were missing or wrong in the first version: thumbnails come from `raw.githubusercontent.com`; the core clicks every time the overlay opens and closes; CitizenHauler can send price reports to UEXCorp; images in Omnia and Workbench also come from `cdn.star-citizen.wiki`; Workbench does not read `global.ini`.
 - 2026-09-09: first version.
