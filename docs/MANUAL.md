@@ -111,7 +111,7 @@ If a change needs a restart of SCOverlay, the launcher says so and offers **Rest
 
 ## 6. Live data from the game
 
-Since Alpha 5.0, Star Citizen can share data with programs on your PC. Addons then know your place, your ship, your balance and the mission you track. **This is optional.** Flight Log and Life Signs need it, all others work without it.
+Since Alpha 5.0, Star Citizen can share data with programs on your PC. Addons then know your place, your ship, your balance and the mission you track. **This is optional.** Flight Log, Life Signs and Ship Voices need it, all others work without it.
 
 1. In SCOverlay, open **Settings → Connect to the game → Set up**. The guide is there.
 2. In the game, open the options, tab **"Comms, FOIP, VR & Head Tracking"**.
@@ -137,6 +137,7 @@ These are the default hotkeys. You change them with the gear of the addon.
 | **CitizenHauler** | Trade routes for your cargo space and your money, from buying to selling. Prices from UEXCorp. | <kbd>Shift</kbd> + <kbd>F9</kbd> |
 | **Grid-Planer / Grid Planner (new)** | Where every box goes in your cargo hold, sorted by stop. | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>K</kbd> |
 | **Schiffswerkstatt / Ship Workshop (new)** | Compares weapons, shields and drives for your ship and shows what an upgrade costs. | from the bar |
+| **Ship Voices (new)** | Gives each ship its own voice that warns you. 20 personalities. Needs the live data. | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>V</kbd> |
 | **Flugbuch / Flight Log (new)** | Keeps a record of your session: earnings, ships, places and missions. Needs the live data. | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>F</kbd> |
 | **Crew-Kasse / Crew Split (new)** | Splits your group's earnings and tells you who sends how much to whom. | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>U</kbd> |
 | **Abholbereit / Ready Timer (new)** | Tells you when crafting, ship or refinery are done. You type in the remaining time. | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>T</kbd> |

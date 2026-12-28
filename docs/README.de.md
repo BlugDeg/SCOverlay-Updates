@@ -62,7 +62,7 @@ SCOverlay und alle Addons sind gratis. Es gibt keinen Lizenzschlüssel und kein 
 
 ## Was es kann
 
-- **17 Addons** in der Gallery, mit einem Klick hinzugefügt.
+- **18 Addons** in der Gallery, mit einem Klick hinzugefügt.
 - **Live-Daten aus dem Spiel**, wenn du willst: Addons kennen dann deinen Ort, dein Schiff und deinen Kontostand. Du schaltest es selbst ein, und die Daten bleiben auf deinem PC. SCOverlay liest nur.
 - **Updates** für SCOverlay und jedes Addon. Jeder Download wird vor dem Einspielen anhand seiner Prüfsumme (SHA-256) kontrolliert.
 - **Tasten**, die im Spiel funktionieren und sich ändern lassen.
