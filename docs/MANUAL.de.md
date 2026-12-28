@@ -111,7 +111,7 @@ Braucht eine Änderung einen Neustart von SCOverlay, sagt es der Launcher und bi
 
 ## 6. Live-Daten aus dem Spiel
 
-Star Citizen kann seit Alpha 5.0 Daten an Programme auf deinem PC geben. Addons kennen dann deinen Ort, dein Schiff, deinen Kontostand und den verfolgten Auftrag. **Das ist freiwillig.** Flugbuch und Lebenszeichen brauchen es, alle anderen gehen auch ohne.
+Star Citizen kann seit Alpha 5.0 Daten an Programme auf deinem PC geben. Addons kennen dann deinen Ort, dein Schiff, deinen Kontostand und den verfolgten Auftrag. **Das ist freiwillig.** Flugbuch, Lebenszeichen und Ship Voices brauchen es, alle anderen gehen auch ohne.
 
 1. Öffne in SCOverlay **Einstellungen → Mit dem Spiel verbinden → Einrichten**. Dort steht die Anleitung.
 2. Öffne im Spiel die Optionen, Reiter **«Comms, FOIP, VR & Head Tracking»**.
@@ -137,6 +137,7 @@ Die Tasten sind die Vorgaben. Du änderst sie beim Zahnrad des Addons.
 | **CitizenHauler** | Handelsrouten für deinen Laderaum und dein Geld, vom Kauf bis zum Verkauf. Preise von UEXCorp. | <kbd>Shift</kbd> + <kbd>F9</kbd> |
 | **Grid-Planer (neu)** | Wo jede Kiste im Laderaum hingehört, geordnet nach Halten. | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>K</kbd> |
 | **Schiffswerkstatt (neu)** | Vergleicht Waffen, Schilde und Antriebe für dein Schiff und zeigt, was ein Umbau kostet. | über die Leiste |
+| **Ship Voices (neu)** | Gibt jedem Schiff eine eigene Stimme, die dich warnt. 20 Persönlichkeiten. Braucht die Live-Daten. | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>V</kbd> |
 | **Flugbuch (neu)** | Schreibt deine Sitzung mit: Verdienst, Schiffe, Orte und Aufträge. Braucht die Live-Daten. | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>F</kbd> |
 | **Crew-Kasse (neu)** | Teilt den Verdienst eurer Gruppe auf und sagt, wer wem wie viel überweist. | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>U</kbd> |
 | **Abholbereit (neu)** | Meldet sich, wenn Herstellung, Schiff oder Raffinerie fertig sind. Du tippst die Restzeit ein. | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>T</kbd> |

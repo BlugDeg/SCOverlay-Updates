@@ -62,7 +62,7 @@ SCOverlay and all addons are free. There is no licence key and no subscription, 
 
 ## What it can do
 
-- **17 addons** in the Gallery, added with one click.
+- **18 addons** in the Gallery, added with one click.
 - **Live data from the game**, if you like: addons then know your place, ship and balance. You switch it on yourself, and the data stays on your PC. SCOverlay only reads.
 - **Updates** for SCOverlay and every addon. Every download is checked against its checksum (SHA-256) before it is installed.
 - **Hotkeys** that work in the game and can be changed.

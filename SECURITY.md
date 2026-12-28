@@ -125,7 +125,7 @@ Since Alpha 5.0 the game can share selected data with programs on your own PC. S
 
 **Who receives it.** Only SCOverlay and the add-ons on your PC. Neither the core nor any add-on in section 6 sends live data to the internet or pools it across players. The connection to the game never leaves your PC. It is unencrypted because that is how the game offers it.
 
-**How long.** The core keeps only the current state in memory. Three add-ons store some of it on your PC to do their job: Flight Log, Ready Timer and Grid Planner. Section 6 says what exactly and how to delete it.
+**How long.** The core keeps only the current state in memory. Four add-ons store some of it on your PC to do their job: Flight Log, Ready Timer, Grid Planner and Ship Voices. Section 6 says what exactly and how to delete it.
 
 **What SCOverlay does not do with it.** It only reads. It never triggers an action in the game through this interface, although the interface offers that. Leave "Game Telemetry Actions" off in the game; SCOverlay does not need it.
 
@@ -173,6 +173,7 @@ All add-ons below are in the Gallery as of the review date. Table 1 shows what a
 | QuickSheets | – | – | Location | – | – |
 | Ready Timer | – | – | Location, tracked contract | – | – |
 | RepTracker | – | `Game.log`, `global.ini` | Tracked contract | – | Yes, when you measure a reputation bar |
+| Ship Voices | – | – | Vehicle with its condition, shields, fuel, flight values, warning lights and quantum travel; armistice; health | – | – |
 | Ship Workshop | `api.star-citizen.wiki`, only when you search, pick a result or press "My ship" | – | Vehicle | – | – |
 | Wingman | – | `Game.log` | – | Yes: presses the accept key and can bring the game to the foreground | – |
 | Workbench | `scoverlay.it-en.ch`; images on demand from `media.starcitizen.tools`, `cstone.space`, `cdn.star-citizen.wiki` | `Game.log` (incl. backups) | – | – | – |
@@ -197,6 +198,7 @@ Paths without a drive are below `%AppData%\SCOverlay\`. Unless stated otherwise,
 | QuickSheets | Settings only. Your maps are images you put in its `sheets` folder. |
 | Ready Timer | Your pickup slips: type, time, what and where, in `ReadyTimer\`. |
 | RepTracker | Contracts, contractors and reputation, plus the images of the last measurement, in `RepTracker\`. One of them can show your whole screen. |
+| Ship Voices | The ships you have flown, with voice, volume and switched-off messages, in `settings.json`. You can remove any ship from the list in the add-on. |
 | Ship Workshop | Upgrades you save, per ship, in `settings.json`. |
 | Wingman | Settings only. |
 | Workbench | Which blueprints you own, derived from your logs, and images. |
@@ -208,6 +210,7 @@ Paths without a drive are below `%AppData%\SCOverlay\`. Unless stated otherwise,
 - **Images in Omnia and Workbench** come from community sites. Those sites see your IP address and which image is loaded. An entry from your live data or your storage only loads by itself in Omnia if you switched on "Load details and images automatically". Omnia asks you once; until then, and if you say no, it only loads when you click.
 - **Grid Planner** always loads the whole public ship list. Which ship you fly and where you are is not sent.
 - **Ship Workshop** asks `api.star-citizen.wiki` for the ship you search. That server sees the name of the ship and your IP address. "My ship" loads the whole public ship list, finds your ship on your PC and writes its name into the search box. It is sent to the server only when you press "Search" yourself.
+- **Ship Voices** plays ready-made recordings that come with the add-on. The voices are computer-generated, no real person was imitated. It does not listen and needs no microphone. If the diagnostic log is on, it records for each message what the ship showed at that moment, such as speed and hull condition, but not your name or location.
 - **Wingman** works only while it is enabled and starts disabled on every launch. If the diagnostic log is on, it also contains the player ID of whoever shared a contract.
 - **MouseMover** reads keyboard, mouse and joystick *state* to detect idleness; nothing is recorded.
 - **Risk for your game account:** Wingman and MouseMover send input without a key press from you. Cloud Imperium Games may regard that as prohibited automation. Whether you use them is your decision.
@@ -227,6 +230,7 @@ Reports about add-ons are welcome in all of these places too. SCOverlay is a spa
 
 ## 8. History of this document
 
+- 28 December 2026: added Ship Voices.
 - 28 December 2026: version 0.1.1.0. Game texts in English and German including writing to the game folder, names of the donors in the launcher, more live data on vehicle and flight, storage in Omnia.
 - 28 December 2026: added Ship Workshop.
 - 27 December 2026: added live data from Star Citizen, storage and deletion, private contact and five new add-ons (Crew Split, Flight Log, Grid Planner, Life Signs, Ready Timer). Also corrected statements that were missing or wrong in the first version: thumbnails come from `raw.githubusercontent.com`; the core clicks every time the overlay opens and closes; CitizenHauler can send price reports to UEXCorp; images in Omnia and Workbench also come from `cdn.star-citizen.wiki`; Workbench does not read `global.ini`.
