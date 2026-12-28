@@ -1,18 +1,18 @@
 <p align="center">
 <!-- Readme Links -->
-<a href="https://github.com/BlugDeg/SCOverlay-Updates/blob/main/docs/README.md"><img src="https://img.shields.io/badge/Readme-555?style=for-the-badge" alt="Readme"></a><!--
---><a href="https://github.com/BlugDeg/SCOverlay-Updates/blob/main/docs/README.md"><img src="https://img.shields.io/badge/EN-555?style=for-the-badge" alt="English"></a><!--
---><a href="https://github.com/BlugDeg/SCOverlay-Updates/blob/main/docs/README.de.md"><img src="https://img.shields.io/badge/DE-555?style=for-the-badge" alt="Deutsch"></a>
+<a href="https://github.com/BlugDeg/SCOverlay-Updates/blob/main/docs/README.md"><img src="../assets/badges/readme-555.svg" alt="Readme"></a><!--
+--><a href="https://github.com/BlugDeg/SCOverlay-Updates/blob/main/docs/README.md"><img src="../assets/badges/en-555.svg" alt="English"></a><!--
+--><a href="https://github.com/BlugDeg/SCOverlay-Updates/blob/main/docs/README.de.md"><img src="../assets/badges/de-555.svg" alt="Deutsch"></a>
 &nbsp;&nbsp;|&nbsp;&nbsp;
 <!-- Manual Links -->
-<a href="https://github.com/BlugDeg/SCOverlay-Updates/blob/main/docs/MANUAL.md"><img src="https://img.shields.io/badge/Manual-555?style=for-the-badge" alt="Manual"></a><!--
---><a href="https://github.com/BlugDeg/SCOverlay-Updates/blob/main/docs/MANUAL.md"><img src="https://img.shields.io/badge/EN-555?style=for-the-badge" alt="English"></a><!--
---><a href="https://github.com/BlugDeg/SCOverlay-Updates/blob/main/docs/MANUAL.de.md"><img src="https://img.shields.io/badge/DE-555?style=for-the-badge" alt="Deutsch"></a>
+<a href="https://github.com/BlugDeg/SCOverlay-Updates/blob/main/docs/MANUAL.md"><img src="../assets/badges/manual-555.svg" alt="Manual"></a><!--
+--><a href="https://github.com/BlugDeg/SCOverlay-Updates/blob/main/docs/MANUAL.md"><img src="../assets/badges/en-555.svg" alt="English"></a><!--
+--><a href="https://github.com/BlugDeg/SCOverlay-Updates/blob/main/docs/MANUAL.de.md"><img src="../assets/badges/de-555.svg" alt="Deutsch"></a>
 &nbsp;&nbsp;|&nbsp;&nbsp;
 <!-- Developer/SDK Links -->
-<a href="https://github.com/BlugDeg/SCOverlay-Updates/blob/main/docs/SDK_MANUAL.md"><img src="https://img.shields.io/badge/Developer-007bff?style=for-the-badge" alt="Developer"></a><!--
---><a href="https://github.com/BlugDeg/SCOverlay-Updates/blob/main/docs/SDK_MANUAL.md"><img src="https://img.shields.io/badge/EN-555?style=for-the-badge" alt="English"></a><!--
---><a href="https://github.com/BlugDeg/SCOverlay-Updates/blob/main/docs/SDK_MANUAL.de.md"><img src="https://img.shields.io/badge/DE-ff6f00?style=for-the-badge" alt="Deutsch"></a>
+<a href="https://github.com/BlugDeg/SCOverlay-Updates/blob/main/docs/SDK_MANUAL.md"><img src="../assets/badges/developer-007bff.svg" alt="Developer"></a><!--
+--><a href="https://github.com/BlugDeg/SCOverlay-Updates/blob/main/docs/SDK_MANUAL.md"><img src="../assets/badges/en-555.svg" alt="English"></a><!--
+--><a href="https://github.com/BlugDeg/SCOverlay-Updates/blob/main/docs/SDK_MANUAL.de.md"><img src="../assets/badges/de-ff6f00.svg" alt="Deutsch"></a>
 </p>
 
 <h1 align="center">SCOverlay Addon SDK (SCOverlay 0.1)</h1>
@@ -25,9 +25,9 @@
 
 <!-- Badges -->
 <p align="center">
-  <a href="https://github.com/BlugDeg/SCOverlay-Updates/blob/main/LICENSE.md"><img src="https://img.shields.io/github/license/BlugDeg/SCOverlay-Updates" alt="License"></a>
-  <a href="https://scoverlay.it-en.ch/donate"><img src="https://img.shields.io/badge/Donate-support%20the%20project-orange" alt="Donate"></a>
-  <a href="https://github.com/BlugDeg/SCOverlay-Updates/issues"><img src="https://img.shields.io/badge/Issue%20Council-Active-brightgreen" alt="Status"></a>
+  <a href="https://github.com/BlugDeg/SCOverlay-Updates/blob/main/LICENSE.md"><img src="../assets/badges/license.svg" alt="License"></a>
+  <a href="https://scoverlay.it-en.ch/donate"><img src="../assets/badges/donate.svg" alt="Donate"></a>
+  <a href="https://github.com/BlugDeg/SCOverlay-Updates/issues"><img src="../assets/badges/issue-council.svg" alt="Status"></a>
 </p>
 
 ## Inhaltsverzeichnis

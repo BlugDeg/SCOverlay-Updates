@@ -1,18 +1,18 @@
 <p align="center">
 <!-- Readme Links -->
-<a href="README.de.md"><img src="https://img.shields.io/badge/Liesmich-555?style=for-the-badge" alt="Liesmich"></a><!--
---><a href="README.md"><img src="https://img.shields.io/badge/EN-555?style=for-the-badge" alt="English"></a><!--
---><a href="README.de.md"><img src="https://img.shields.io/badge/DE-555?style=for-the-badge" alt="Deutsch"></a>
+<a href="README.de.md"><img src="../assets/badges/liesmich-555.svg" alt="Liesmich"></a><!--
+--><a href="README.md"><img src="../assets/badges/en-555.svg" alt="English"></a><!--
+--><a href="README.de.md"><img src="../assets/badges/de-555.svg" alt="Deutsch"></a>
 &nbsp;&nbsp;|&nbsp;&nbsp;
 <!-- Manual Links -->
-<a href="MANUAL.de.md"><img src="https://img.shields.io/badge/Anleitung-007bff?style=for-the-badge" alt="Anleitung"></a><!--
---><a href="MANUAL.md"><img src="https://img.shields.io/badge/EN-555?style=for-the-badge" alt="English"></a><!--
---><a href="MANUAL.de.md"><img src="https://img.shields.io/badge/DE-ff6f00?style=for-the-badge" alt="Deutsch"></a>
+<a href="MANUAL.de.md"><img src="../assets/badges/anleitung-007bff.svg" alt="Anleitung"></a><!--
+--><a href="MANUAL.md"><img src="../assets/badges/en-555.svg" alt="English"></a><!--
+--><a href="MANUAL.de.md"><img src="../assets/badges/de-ff6f00.svg" alt="Deutsch"></a>
 &nbsp;&nbsp;|&nbsp;&nbsp;
 <!-- Developer/SDK Links -->
-<a href="SDK_MANUAL.de.md"><img src="https://img.shields.io/badge/Entwickler-555?style=for-the-badge" alt="Entwickler"></a><!--
---><a href="SDK_MANUAL.md"><img src="https://img.shields.io/badge/EN-555?style=for-the-badge" alt="English"></a><!--
---><a href="SDK_MANUAL.de.md"><img src="https://img.shields.io/badge/DE-555?style=for-the-badge" alt="Deutsch"></a>
+<a href="SDK_MANUAL.de.md"><img src="../assets/badges/entwickler-555.svg" alt="Entwickler"></a><!--
+--><a href="SDK_MANUAL.md"><img src="../assets/badges/en-555.svg" alt="English"></a><!--
+--><a href="SDK_MANUAL.de.md"><img src="../assets/badges/de-555.svg" alt="Deutsch"></a>
 </p>
 
 <h1 align="center">SCOverlay Benutzerhandbuch</h1>

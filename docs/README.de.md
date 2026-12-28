@@ -1,18 +1,18 @@
 <p align="center">
   <!-- Readme Links -->
-  <a href="README.de.md"><img src="https://img.shields.io/badge/Liesmich-007bff?style=for-the-badge" alt="Liesmich"></a><!--
-  --><a href="README.md"><img src="https://img.shields.io/badge/EN-555?style=for-the-badge" alt="English"></a><!--
-  --><a href="README.de.md"><img src="https://img.shields.io/badge/DE-ff6f00?style=for-the-badge" alt="Deutsch"></a>
+  <a href="README.de.md"><img src="../assets/badges/liesmich-007bff.svg" alt="Liesmich"></a><!--
+  --><a href="README.md"><img src="../assets/badges/en-555.svg" alt="English"></a><!--
+  --><a href="README.de.md"><img src="../assets/badges/de-ff6f00.svg" alt="Deutsch"></a>
   &nbsp;&nbsp;|&nbsp;&nbsp;
   <!-- Manual Links -->
-  <a href="MANUAL.de.md"><img src="https://img.shields.io/badge/Anleitung-555?style=for-the-badge" alt="Anleitung"></a><!--
-  --><a href="MANUAL.md"><img src="https://img.shields.io/badge/EN-555?style=for-the-badge" alt="English"></a><!--
-  --><a href="MANUAL.de.md"><img src="https://img.shields.io/badge/DE-555?style=for-the-badge" alt="Deutsch"></a>
+  <a href="MANUAL.de.md"><img src="../assets/badges/anleitung-555.svg" alt="Anleitung"></a><!--
+  --><a href="MANUAL.md"><img src="../assets/badges/en-555.svg" alt="English"></a><!--
+  --><a href="MANUAL.de.md"><img src="../assets/badges/de-555.svg" alt="Deutsch"></a>
   &nbsp;&nbsp;|&nbsp;&nbsp;
   <!-- Developer/SDK Links -->
-  <a href="SDK_MANUAL.de.md"><img src="https://img.shields.io/badge/Entwickler-555?style=for-the-badge" alt="Entwickler"></a><!--
-  --><a href="SDK_MANUAL.md"><img src="https://img.shields.io/badge/EN-555?style=for-the-badge" alt="English"></a><!--
-  --><a href="SDK_MANUAL.de.md"><img src="https://img.shields.io/badge/DE-555?style=for-the-badge" alt="Deutsch"></a>
+  <a href="SDK_MANUAL.de.md"><img src="../assets/badges/entwickler-555.svg" alt="Entwickler"></a><!--
+  --><a href="SDK_MANUAL.md"><img src="../assets/badges/en-555.svg" alt="English"></a><!--
+  --><a href="SDK_MANUAL.de.md"><img src="../assets/badges/de-555.svg" alt="Deutsch"></a>
 </p>
 
 <!-- Kopf: Logo, Titel, Untertitel -->
@@ -35,11 +35,11 @@
 
 <!-- Badges -->
 <p align="center">
-  <a href="https://scoverlay.it-en.ch/"><img src="https://img.shields.io/badge/Website-scoverlay.it--en.ch-007bff" alt="Website"></a>
-  <a href="https://scoverlay.it-en.ch/download/core"><img src="https://img.shields.io/badge/Download-neuester%20Installer-brightgreen" alt="Download"></a>
-  <a href="https://scoverlay.it-en.ch/donate"><img src="https://img.shields.io/badge/Spenden-Projekt%20unterst%C3%BCtzen-orange" alt="Spenden"></a>
-  <a href="../SECURITY.de.md"><img src="https://img.shields.io/badge/Sicherheit-was%20es%20auf%20deinem%20PC%20tut-555" alt="Sicherheit"></a>
-  <a href="../LICENSE.md"><img src="https://img.shields.io/badge/Lizenz-kostenlos-555" alt="Lizenz"></a>
+  <a href="https://scoverlay.it-en.ch/"><img src="../assets/badges/website.svg" alt="Website"></a>
+  <a href="https://scoverlay.it-en.ch/download/core"><img src="../assets/badges/download-de.svg" alt="Download"></a>
+  <a href="https://scoverlay.it-en.ch/donate"><img src="../assets/badges/spenden.svg" alt="Spenden"></a>
+  <a href="../SECURITY.de.md"><img src="../assets/badges/sicherheit.svg" alt="Sicherheit"></a>
+  <a href="../LICENSE.md"><img src="../assets/badges/lizenz.svg" alt="Lizenz"></a>
 </p>
 
 ---
