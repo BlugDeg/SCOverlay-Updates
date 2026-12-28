@@ -1,6 +1,6 @@
 # Sicherheit und Datenschutz
 
-*Stand: 27. Dezember 2026, geprüft gegen SCOverlay 0.1.0.0. English version: [SECURITY.md](SECURITY.md).*
+*Stand: 28. Dezember 2026, geprüft gegen SCOverlay 0.1.1.0. English version: [SECURITY.md](SECURITY.md).*
 
 SCOverlay ist ein kostenloses, spendenfinanziertes Desktop-Overlay für Star Citizen, geschrieben von einer Person. Der Kern ist nicht quelloffen. Dieses Dokument richtet sich an Leute, die vernünftigerweise wissen wollen, was ein Programm ohne einsehbaren Quellcode auf ihrem Rechner tut, bevor sie es starten. Alles hier ist so formuliert, dass du es **selbst nachprüfen** kannst, mit einem Firewall-Protokoll, Process Monitor oder Wireshark; nichts hier verlangt, mir zu glauben.
 
@@ -39,7 +39,7 @@ Get-FileHash .\SCOverlay-Setup-0.1.0.0.exe -Algorithm SHA256
 
 Ersetze `core` durch den Produktschlüssel eines Addons (zum Beispiel `wingman`, `orescout`, `omnia`), um ein Addon-Paket zu prüfen.
 
-**Wann die App mit dem Server spricht.** Beim Start (Update-Prüfung, danach die Abfrage der Rundnachricht), danach alle zwei Stunden für Updates und einmal pro Minute für die Rundnachricht (eine winzige Anfrage mit ETag, fast immer beantwortet mit „nichts Neues"), und wenn der Launcher oder die Gallery die Liste der Addons zeigt. Alles sind reine HTTPS-`GET`-Anfragen; der Kern sendet nie ein `POST`. **Ein Download beginnt erst, wenn du ihn auslöst oder bestätigst.** Updates, die während des Spielens gefunden werden, werden nur gemeldet.
+**Wann die App mit dem Server spricht.** Beim Start (Update-Prüfung, danach die Abfrage der Rundnachricht), danach alle zwei Stunden für Updates und einmal pro Minute für die Rundnachricht (eine winzige Anfrage mit ETag, fast immer beantwortet mit „nichts Neues"), und wenn der Launcher oder die Gallery die Liste der Addons zeigt. Öffnest du die Spendenseite im Launcher, lädt er die Namen der Spender. Hast du unter *Sprache & Infos* „English" oder „Deutsch" gewählt, fragt er beim Start und alle sechs Stunden nach neuen Texten und Missionswerten (Abschnitt 3). Alles sind reine HTTPS-`GET`-Anfragen; der Kern sendet nie ein `POST`. **Ein Download beginnt erst, wenn du ihn auslöst oder bestätigst.** Updates, die während des Spielens gefunden werden, werden nur gemeldet.
 
 **Was ein Server dabei sieht.** Wie bei jeder Website sieht die Gegenstelle deine IP-Adresse und die Uhrzeit der Anfrage. Der Kern schickt dazu nur den Namen des Programmteils (zum Beispiel `SCOverlay-Updater/2.0`), keine Kennung von dir oder deinem PC. `scoverlay.it-en.ch` liegt hinter Cloudflare, das die Anfragen durchleitet.
 
@@ -49,15 +49,16 @@ Ersetze `core` durch den Produktschlüssel eines Addons (zum Beispiel `wingman`,
 
 ## 3. Was die Anwendung auf deinem System tut
 
-Geprüft gegen den Quellcode von 0.1.0.0. Wenn du ein Verhalten findest, das hier nicht steht, ist das ein Fehler in der Software oder in diesem Dokument, und ich will davon wissen.
+Geprüft gegen den Quellcode von 0.1.1.0. Wenn du ein Verhalten findest, das hier nicht steht, ist das ein Fehler in der Software oder in diesem Dokument, und ich will davon wissen.
 
 ### Netzwerk
 
 | Host | Zweck | Wann |
 |---|---|---|
-| `scoverlay.it-en.ch` | Update-Prüfung, Gallery-Liste, Rundnachricht | Siehe Abschnitt 2 |
+| `scoverlay.it-en.ch` | Update-Prüfung, Gallery-Liste, Rundnachricht, Namen der Spender, Missionswerte für die Spieltexte | Siehe Abschnitt 2 |
 | `release-assets.githubusercontent.com` | Der eigentliche Download eines Updates oder Addon-Pakets | Nur nachdem du eine Installation ausgelöst oder bestätigt hast |
 | `raw.githubusercontent.com` | Vorschaubilder der Addons | Wenn Gallery, Launcher oder Rundgang ein Bild zeigen, das noch nicht auf deinem PC liegt |
+| `raw.githubusercontent.com` | Die deutsche Übersetzung des Spiels von SC Deutsch | Nur wenn du unter *Sprache & Infos* „Deutsch" wählst, danach beim Start und alle sechs Stunden |
 | `127.0.0.1:2942` (dein eigener PC) | Live-Daten aus dem laufenden Star Citizen | Nur wenn du sie einschaltest; siehe Abschnitt 4 |
 
 Das ist die vollständige Liste für den Kern. Was einzelne Addons kontaktieren, steht in Abschnitt 6. Links, die sich in deinem Browser öffnen (Spenden bei `donate.stripe.com`, GitHub), sind keine Verbindungen, die die Anwendung selbst aufbaut. Fassungen vor 0.0.4.0 haben die GitHub-API direkt für ihre Update-Prüfung angesprochen; aktuelle Fassungen tun das nicht.
@@ -74,11 +75,14 @@ Das ist die vollständige Liste für den Kern. Was einzelne Addons kontaktieren,
 | `%AppData%\SCOverlay\addons-vorher\` | Addons, die das grosse Update beiseitegelegt hat. Du kannst den Ordner löschen, wenn du sie nicht mehr brauchst. |
 | `%AppData%\SCOverlay\AddonData\` und Ordner mit dem Namen eines Addons | Daten einzelner Addons; siehe Abschnitt 6. |
 | `%AppData%\SCOverlay\Resources\` | Töne, Symbole und Schriften des Programms. |
+| `%AppData%\SCOverlay\spieltexte\` | Nur mit eingerichteten Spieltexten: die geladenen Texte und Missionswerte, deine Auswahl, eine Sicherung der vorherigen Spieltexte und welche Baupläne laut deinen Spielprotokollen dir gehören. |
 | `%AppData%\SCOverlay\cache\gallery\` | Vorschaubilder für die Gallery. |
 | `%LocalAppData%\SCOverlay\fonts\` | Die eingebetteten UI-Schriften, entpackt, damit Windows sie von der Platte laden kann. |
 | `%TEMP%` | Heruntergeladene Pakete während einer Installation. |
 | `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` | **Nur**, wenn „Mit Windows starten" eingeschaltet ist. Bei der ersten Installation ist das Kästchen dafür schon angekreuzt; nimm das Häkchen weg, wenn du es nicht willst. Beim Ausschalten im Launcher wird der Eintrag wieder entfernt. |
-| Dein Star-Citizen-Ordner | Nur lesend. Der Kern fragt, wo das Spiel installiert ist, damit Addons `Game.log` und die Lokalisierungsdateien lesen können. Dort wird nichts geschrieben. |
+| Dein Star-Citizen-Ordner | Der Kern fragt, wo das Spiel installiert ist, damit Addons `Game.log` und die Lokalisierungsdateien lesen können. Für „English" liest er zudem die englischen Texte aus `Data.p4k`. **Geschrieben wird dort nur, wenn du unter *Sprache & Infos* „English" oder „Deutsch" wählst;** siehe unten. |
+
+**Spieltexte (*Sprache & Infos*).** Das ist anfangs aus. Wählst du „English" oder „Deutsch", schreibt SCOverlay zwei Dateien in deinen Spielordner: `global.ini` unter `data\Localization\english\` oder `data\Localization\german_(germany)\` mit den Texten samt deinen Infos und die Einträge `g_language` und `g_languageAudio` in `user.cfg`. Andere Zeilen in `user.cfg` bleiben unverändert. Es schreibt nie, solange das Spiel läuft, und ändert keine Programmdatei des Spiels. Die englischen Texte liest es aus `Data.p4k` auf deinem PC; diese Datei wird nur gelesen, und nichts davon wird gesendet. Nach einem Patch des Spiels liest es sie neu; bis dahin können neue Texte im Spiel fehlen, darum lass SCOverlay nach einem Patch einmal laufen, bevor du spielst. Hat ein anderes Programm diese Texte eingerichtet, fragt SCOverlay zuerst. Sollen deine Baupläne markiert werden, liest es dafür `Game.log` und ihre Sicherungen, nur auf deinem PC. „Original" stellt den Zustand von vorher wieder her. **Wähle „Original", bevor du SCOverlay deinstallierst,** sonst bleiben die geänderten Texte im Spiel und die Sicherung ist weg. Die deutsche Übersetzung stammt von der Community SC Deutsch, nicht von Cloud Imperium Games.
 
 **Löschen.** Die Deinstallation löscht `%AppData%\SCOverlay` vollständig, also auch Einstellungen, das Passwort für die Live-Daten und alle Addon-Daten, die darin liegen. **Willst du etwas behalten, kopiere es vorher.** Übrig bleiben die Schriften unter `%LocalAppData%\SCOverlay` und Bilder, die du mit BetterPicture gemacht hast. Tabellen in OrgaStorage liegen auf dem Server und werden durch eine Deinstallation nicht gelöscht.
 
@@ -111,6 +115,9 @@ Seit Alpha 5.0 kann das Spiel ausgewählte Daten an Programme auf deinem eigenen
 - Gesundheit, Sauerstoff, Hunger, Durst und Körpertemperatur
 - Ort, Rechtszone und Waffenruhe
 - dein Fahrzeug und dein Sitzmodus
+- Zustand, Schilde, Strom, Türen, Fahrwerk, Betriebsart, Warnlampen und Täuschkörper deines Fahrzeugs
+- Treibstoff, Tempo, Höhe, Belastung (G) und Luftdichte im Flug
+- Quantensprung: Phase, Ziel und Zeit bis zur Ankunft
 - der Auftrag, den du gerade verfolgst
 - Ereignisse: erschienen, gestorben, wiederbelebt, bewusstlos, Sitz betreten oder verlassen
 
@@ -161,7 +168,7 @@ Alle Addons unten stehen zum Prüfdatum in der Gallery. Tabelle 1 zeigt, worauf 
 | Grid-Planer | `api.star-citizen.wiki`, nur wenn du „Schiffe laden" drückst | – | Fahrzeug, Ort | – | – |
 | Lebenszeichen | – | – | Vitalwerte, Ereignisse | – | – |
 | MouseMover | – | – | – | Ja: bewegt die Maus, wenn du untätig bist | – |
-| Omnia | `scoverlay.it-en.ch`; Bilder bei Bedarf von `media.starcitizen.tools`, `cstone.space`, `cdn.star-citizen.wiki` | `global.ini` | Ort, Fahrzeug | – | – |
+| Omnia | `scoverlay.it-en.ch`; Bilder bei Bedarf von `media.starcitizen.tools`, `cstone.space`, `cdn.star-citizen.wiki` | `global.ini`, `Game.log` (inkl. Backups) | Ort, Fahrzeug | – | – |
 | OreScout | `scoverlay.it-en.ch` | – | Ort, Sitzmodus | – | – |
 | OrgaStorage | `scoverlay.it-en.ch` (liest **und sendet**) | – | – | – | – |
 | QuickSheets | – | – | Ort | – | – |
@@ -184,7 +191,7 @@ Pfade ohne Laufwerk liegen unter `%AppData%\SCOverlay\`. Wo nichts anderes steht
 | Grid-Planer | Schiffsliste und dein Ladeplan samt Schiff in `AddonData\GridPlanr\`. |
 | Lebenszeichen | Nur Einstellungen und zwei Warntöne. Deine Vitalwerte werden nicht gespeichert. |
 | MouseMover | Nur Einstellungen. |
-| Omnia | Suchindex, Einzelheiten und Bilder in `Omnia\`. |
+| Omnia | Suchindex, Einzelheiten und Bilder in `Omnia\`. Dazu, was du laut Spielprotokoll in Stationslager und Kisten gelegt oder herausgenommen hast. Die Liste bleibt auf deinem PC und lässt sich im Launcher abschalten. |
 | OreScout | Zwischenspeicher der Bergbaudaten. |
 | OrgaStorage | Das Geräte-Token in `OrgaStorage\`, DPAPI-verschlüsselt unter deinem Windows-Benutzer, nie in `settings.json`. |
 | QuickSheets | Nur Einstellungen. Deine Karten sind Bilder, die du in seinen Ordner `sheets` legst. |
@@ -196,7 +203,7 @@ Pfade ohne Laufwerk liegen unter `%AppData%\SCOverlay\`. Wo nichts anderes steht
 
 - **CitizenHauler sendet nur, wenn du eine Preismeldung abschickst.** Dann gehen Terminal, Ware, Preise und Bestand an UEXCorp, zusammen mit deinem UEXCorp-Token und Secret Key und, wenn du eines gemacht hast, einem Foto. Das Foto zeigt den **ganzen Bildschirm**, nicht nur das Terminal; das Overlay wird vorher ausgeblendet. Prüfe, was sonst sichtbar ist. Live-Daten gehen nicht an UEXCorp. Für diese Daten gelten die Regeln von UEXCorp.
 - **OrgaStorage ist zum Teilen da.** Was du in eine Tabelle schreibst, liegt auf `scoverlay.it-en.ch` und ist für die Mitglieder deiner Orga sichtbar. Beim Koppeln gehen ein Einmalcode und der Name deines PCs an den Server. Der Server speichert Tabellen, Mitgliedschaften und gekoppelte Geräte. Schreib nichts hinein, was die anderen nicht sehen sollen. Löschst du eine Tabelle, wird sie auf dem Server derzeit nur als gelöscht markiert und niemandem mehr gezeigt. Willst du die Daten endgültig entfernt haben, melde dich über einen Weg in Abschnitt 7.
-- **Bilder in Omnia und Workbench** kommen von Seiten der Community. Diese Seiten sehen dabei deine IP-Adresse und welches Bild geladen wird. Ein Eintrag aus deinen Live-Daten lädt in Omnia nie von selbst etwas nach, erst wenn du „Einzelheiten laden" anklickst.
+- **Bilder in Omnia und Workbench** kommen von Seiten der Community. Diese Seiten sehen dabei deine IP-Adresse und welches Bild geladen wird. Ein Eintrag aus deinen Live-Daten oder deinem Lager lädt in Omnia nur dann von selbst etwas nach, wenn du „Einzelheiten und Bilder automatisch laden" eingeschaltet hast. Omnia fragt dich einmal danach; vorher und bei Nein lädt es erst auf Klick.
 - **Grid-Planer** lädt immer die ganze öffentliche Schiffsliste. Welches Schiff du fliegst und wo du bist, wird nicht gesendet.
 - **Wingman** arbeitet nur, solange es eingeschaltet ist, und startet bei jedem Start ausgeschaltet. Ist das Diagnoseprotokoll eingeschaltet, steht darin auch die Spieler-Nummer dessen, der einen Auftrag geteilt hat.
 - **MouseMover** liest den *Zustand* von Tastatur, Maus und Joystick, um Untätigkeit zu erkennen; nichts wird aufgezeichnet.
@@ -217,5 +224,6 @@ Meldungen zu Addons sind überall ebenfalls willkommen. SCOverlay ist ein Projek
 
 ## 8. Änderungen an diesem Dokument
 
+- 28. Dezember 2026: Fassung 0.1.1.0. Spieltexte auf Englisch und Deutsch samt Schreiben in den Spielordner, Namen der Spender im Launcher, weitere Live-Daten zu Fahrzeug und Flug, Lager in Omnia.
 - 27. Dezember 2026: Live-Daten aus Star Citizen, Speicherung und Löschung, private Kontaktwege und fünf neue Addons ergänzt (Abholbereit, Crew-Kasse, Flugbuch, Grid-Planer, Lebenszeichen). Dazu Angaben berichtigt, die in der ersten Fassung fehlten oder falsch waren: Vorschaubilder kommen von `raw.githubusercontent.com`; der Kern klickt bei jedem Öffnen und Schliessen des Overlays; CitizenHauler kann Preismeldungen an UEXCorp senden; Bilder in Omnia und Workbench kommen auch von `cdn.star-citizen.wiki`; Workbench liest `global.ini` nicht.
 - 09.09.2026: erste Fassung.
