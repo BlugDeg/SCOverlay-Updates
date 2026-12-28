@@ -136,6 +136,7 @@ These are the default hotkeys. You change them with the gear of the addon.
 | **RepTracker** | Measures the reputation bar on the screen and shows how many missions are missing for the next rank. | <kbd>Shift</kbd> + <kbd>PageUp</kbd> |
 | **CitizenHauler** | Trade routes for your cargo space and your money, from buying to selling. Prices from UEXCorp. | <kbd>Shift</kbd> + <kbd>F9</kbd> |
 | **Grid-Planer / Grid Planner (new)** | Where every box goes in your cargo hold, sorted by stop. | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>K</kbd> |
+| **Schiffswerkstatt / Ship Workshop (new)** | Compares weapons, shields and drives for your ship and shows what an upgrade costs. | from the bar |
 | **Flugbuch / Flight Log (new)** | Keeps a record of your session: earnings, ships, places and missions. Needs the live data. | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>F</kbd> |
 | **Crew-Kasse / Crew Split (new)** | Splits your group's earnings and tells you who sends how much to whom. | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>U</kbd> |
 | **Abholbereit / Ready Timer (new)** | Tells you when crafting, ship or refinery are done. You type in the remaining time. | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>T</kbd> |

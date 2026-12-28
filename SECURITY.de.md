@@ -173,6 +173,7 @@ Alle Addons unten stehen zum Prüfdatum in der Gallery. Tabelle 1 zeigt, worauf 
 | OrgaStorage | `scoverlay.it-en.ch` (liest **und sendet**) | – | – | – | – |
 | QuickSheets | – | – | Ort | – | – |
 | RepTracker | – | `Game.log`, `global.ini` | verfolgter Auftrag | – | Ja, wenn du einen Rufbalken misst |
+| Schiffswerkstatt | `api.star-citizen.wiki`, nur wenn du suchst, einen Treffer wählst oder „Mein Schiff" drückst | – | Fahrzeug | – | – |
 | Wingman | – | `Game.log` | – | Ja: drückt die Annahmetaste und kann das Spiel nach vorn holen | – |
 | Workbench | `scoverlay.it-en.ch`; Bilder bei Bedarf von `media.starcitizen.tools`, `cstone.space`, `cdn.star-citizen.wiki` | `Game.log` (inkl. Backups) | – | – | – |
 
@@ -196,6 +197,7 @@ Pfade ohne Laufwerk liegen unter `%AppData%\SCOverlay\`. Wo nichts anderes steht
 | OrgaStorage | Das Geräte-Token in `OrgaStorage\`, DPAPI-verschlüsselt unter deinem Windows-Benutzer, nie in `settings.json`. |
 | QuickSheets | Nur Einstellungen. Deine Karten sind Bilder, die du in seinen Ordner `sheets` legst. |
 | RepTracker | Aufträge, Auftraggeber und Ruf sowie die Bilder der letzten Messung in `RepTracker\`. Eines davon kann deinen ganzen Bildschirm zeigen. |
+| Schiffswerkstatt | Umbauten, die du speicherst, je Schiff in `settings.json`. |
 | Wingman | Nur Einstellungen. |
 | Workbench | Welche Baupläne du besitzt, abgeleitet aus deinen Logs, und Bilder. |
 
@@ -205,6 +207,7 @@ Pfade ohne Laufwerk liegen unter `%AppData%\SCOverlay\`. Wo nichts anderes steht
 - **OrgaStorage ist zum Teilen da.** Was du in eine Tabelle schreibst, liegt auf `scoverlay.it-en.ch` und ist für die Mitglieder deiner Orga sichtbar. Beim Koppeln gehen ein Einmalcode und der Name deines PCs an den Server. Der Server speichert Tabellen, Mitgliedschaften und gekoppelte Geräte. Schreib nichts hinein, was die anderen nicht sehen sollen. Löschst du eine Tabelle, wird sie auf dem Server derzeit nur als gelöscht markiert und niemandem mehr gezeigt. Willst du die Daten endgültig entfernt haben, melde dich über einen Weg in Abschnitt 7.
 - **Bilder in Omnia und Workbench** kommen von Seiten der Community. Diese Seiten sehen dabei deine IP-Adresse und welches Bild geladen wird. Ein Eintrag aus deinen Live-Daten oder deinem Lager lädt in Omnia nur dann von selbst etwas nach, wenn du „Einzelheiten und Bilder automatisch laden" eingeschaltet hast. Omnia fragt dich einmal danach; vorher und bei Nein lädt es erst auf Klick.
 - **Grid-Planer** lädt immer die ganze öffentliche Schiffsliste. Welches Schiff du fliegst und wo du bist, wird nicht gesendet.
+- **Schiffswerkstatt** fragt `api.star-citizen.wiki` nach dem Schiff, das du suchst. Dieser Server sieht dabei den Namen des Schiffs und deine IP-Adresse. „Mein Schiff" lädt die ganze öffentliche Schiffsliste, sucht dein Schiff auf deinem PC heraus und schreibt den Namen ins Suchfeld. An den Server geht er erst, wenn du selbst auf „Suchen" drückst.
 - **Wingman** arbeitet nur, solange es eingeschaltet ist, und startet bei jedem Start ausgeschaltet. Ist das Diagnoseprotokoll eingeschaltet, steht darin auch die Spieler-Nummer dessen, der einen Auftrag geteilt hat.
 - **MouseMover** liest den *Zustand* von Tastatur, Maus und Joystick, um Untätigkeit zu erkennen; nichts wird aufgezeichnet.
 - **Risiko für dein Spielkonto:** Wingman und MouseMover senden Eingaben ohne einen Tastendruck von dir. Cloud Imperium Games kann das als unerlaubte Automatik ansehen. Ob du sie benutzt, entscheidest du.
@@ -225,5 +228,6 @@ Meldungen zu Addons sind überall ebenfalls willkommen. SCOverlay ist ein Projek
 ## 8. Änderungen an diesem Dokument
 
 - 28. Dezember 2026: Fassung 0.1.1.0. Spieltexte auf Englisch und Deutsch samt Schreiben in den Spielordner, Namen der Spender im Launcher, weitere Live-Daten zu Fahrzeug und Flug, Lager in Omnia.
+- 28. Dezember 2026: Schiffswerkstatt ergänzt.
 - 27. Dezember 2026: Live-Daten aus Star Citizen, Speicherung und Löschung, private Kontaktwege und fünf neue Addons ergänzt (Abholbereit, Crew-Kasse, Flugbuch, Grid-Planer, Lebenszeichen). Dazu Angaben berichtigt, die in der ersten Fassung fehlten oder falsch waren: Vorschaubilder kommen von `raw.githubusercontent.com`; der Kern klickt bei jedem Öffnen und Schliessen des Overlays; CitizenHauler kann Preismeldungen an UEXCorp senden; Bilder in Omnia und Workbench kommen auch von `cdn.star-citizen.wiki`; Workbench liest `global.ini` nicht.
 - 09.09.2026: erste Fassung.
