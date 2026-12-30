@@ -16,8 +16,8 @@ SCOverlay ist ein unabhängiges Fanprojekt. Es wird von Roberts Space Industries
 | Werden Prüfsummen veröffentlicht? | **Ja.** Jede Fassung des Kerns und jedes Addons wird mit ihrer SHA-256 über die Update-API veröffentlicht, und der Client prüft diese Summe, bevor er etwas entpackt. |
 | Sendet SCOverlay Nutzungsdaten, Absturzberichte oder Analytik? | **Nein.** Die Anwendung sendet keine Nutzungsdaten, keine Kennungen und keine Hardware-Informationen. Wenn sie nach Updates und Neuigkeiten fragt, sieht und protokolliert der Server aber die IP-Adresse; siehe Abschnitt 2. |
 | Liest SCOverlay Live-Daten aus dem Spiel? | **Nur wenn du es einschaltest.** Sie bleiben auf deinem PC. Siehe Abschnitt 4. |
-| Kann ein Addon etwas ins Internet senden, das ich eingebe? | **Zwei können es, beide nur, wenn du sie dafür benutzt:** OrgaStorage (gemeinsame Tabellen) und CitizenHauler (Preismeldung an UEXCorp, Frachtaufträge an unsere Website). Siehe Abschnitt 6. |
-| Braucht es ein Konto? | **Nein.** OrgaStorage kann mit einem Website-Konto gekoppelt werden, und für Preismeldungen in CitizenHauler brauchst du ein Konto bei UEXCorp. Willst du Frachtaufträge senden, meldest du dich mit deinem SCOverlay-Konto an. Alles davon ist freiwillig. |
+| Kann ein Addon etwas ins Internet senden, das ich eingebe? | **Drei können es, alle nur, wenn du sie dafür benutzt:** OrgaStorage (gemeinsame Tabellen), CitizenHauler (Preismeldung an UEXCorp, Frachtaufträge an unsere Website) und Workbench (Baupläne an unsere Website). Siehe Abschnitt 6. |
+| Braucht es ein Konto? | **Nein.** OrgaStorage kann mit einem Website-Konto gekoppelt werden, und für Preismeldungen in CitizenHauler brauchst du ein Konto bei UEXCorp. Willst du Frachtaufträge oder Baupläne senden, meldest du dich mit deinem SCOverlay-Konto an. Alles davon ist freiwillig. |
 | Wurde der Code unabhängig geprüft (Audit)? | **Nein**, und es ist keines geplant. Ein spendenfinanziertes Hobbyprojekt kann das nicht bezahlen. |
 | Sind Addons in einer Sandbox oder mit Berechtigungen versehen? | **Nein.** Siehe Abschnitt 5. Das ist die wichtigste Einschränkung in diesem Dokument. |
 
@@ -199,7 +199,7 @@ Alle Addons unten stehen zum Prüfdatum in der Gallery. Tabelle 1 zeigt, worauf 
 | Ship Voices | – | – | Fahrzeug samt Zustand, Schilden, Treibstoff, Flugwerten, Warnlampen und Quantensprung; Waffenruhe; Gesundheit | – | – |
 | Ship Workshop | `api.star-citizen.wiki`, nur wenn du suchst, einen Treffer wählst oder „Mein Schiff" drückst | – | Fahrzeug | – | – |
 | Wingman | – | `Game.log` | – | Ja: drückt die Annahmetaste und kann das Spiel nach vorn holen | – |
-| Workbench | `scoverlay.it-en.ch`; Bilder bei Bedarf von `media.starcitizen.tools`, `cstone.space`, `cdn.star-citizen.wiki` | `Game.log` (inkl. Backups), `global.ini`, `build_manifest.id` | – | – | – |
+| Workbench | `scoverlay.it-en.ch`; zum Anmelden öffnet sich `scoverlay.com` im Browser; Bilder bei Bedarf von `media.starcitizen.tools`, `cstone.space`, `cdn.star-citizen.wiki` | `Game.log` (inkl. Backups), `global.ini`, `build_manifest.id` | – | – | – |
 
 ### Tabelle 2: Was auf deinem PC gespeichert wird
 
@@ -225,7 +225,7 @@ Pfade ohne Laufwerk liegen unter `%AppData%\SCOverlay\`. Wo nichts anderes steht
 | Ship Voices | Die Schiffe, die du geflogen bist, mit Stimme, Lautstärke und abgeschalteten Meldungen, in `settings.json`. Du kannst jedes Schiff im Addon aus der Liste nehmen. |
 | Ship Workshop | Umbauten, die du speicherst, je Schiff in `settings.json`. |
 | Wingman | Nur Einstellungen. |
-| Workbench | Welche Baupläne du besitzt, abgeleitet aus deinen Logs, und Bilder. |
+| Workbench | Welche Baupläne du besitzt, abgeleitet aus deinen Logs, und Bilder. Dazu deine Stückliste, der Materialvorrat, den du einträgst, deine eigenen Baupläne und die freigegebenen anderer Spieler. Deine Anmeldung bei der Website liegt verschlüsselt in `Konto\geraet.dat`. |
 
 ### Was du dazu wissen solltest
 
@@ -233,6 +233,7 @@ Pfade ohne Laufwerk liegen unter `%AppData%\SCOverlay\`. Wo nichts anderes steht
 - **CitizenHauler liest Frachtaufträge vom Bildschirm, wenn du die Taste drückst.** Es nimmt den Bildschirm mit dem Spiel auf und liest den Text darauf. Das Bild bleibt auf deinem PC und wird nicht gespeichert, nur der gelesene Auftrag. Deinen Rang und den gemessenen Ruf liest es aus den Dateien von RepTracker auf demselben PC.
 - **Frachtaufträge gehen nur an die Website, wenn du auf „Senden" klickst.** Dann gehen Name, Firma, Rang, Orte, SCU, Lohn, Waren, mögliche Baupläne und gemessener Ruf der Aufträge sowie dein SCOverlay-Konto an `scoverlay.it-en.ch`. Bilder und Live-Daten werden nicht gesendet. Ich prüfe jeden Auftrag, bevor andere ihn sehen, und sehe dabei deinen Kontonamen, auch in einer Nachricht in Discord. Andere Nutzer sehen ihn nicht. Abgelehnte Aufträge werden nach 90 Tagen gelöscht. Öffnest du den Reiter „Aufträge", lädt CitizenHauler höchstens einmal am Tag die freigegebenen Aufträge anderer Spieler und, wenn du schon gesendet hast, den Stand deiner eigenen.
 - **Woher die Liste der Frachtaufträge stammt.** Sie liegt dem Addon bei und wird nicht aus dem Internet geladen. Angaben von `star-citizen.wiki`, Löhne von SCMDB (`scmdb.net`, Lizenz CC BY-NC-ND 4.0).
+- **Workbench sendet nur, wenn du einen Bauplan einreichst.** Dann gehen die Angaben aus dem Formular, dein SCOverlay-Konto und die Angabe, ob der Name in deinem Spielprotokoll steht, an `scoverlay.it-en.ch`. Das Protokoll selbst und Live-Daten werden nicht gesendet. Ich prüfe jeden Bauplan, bevor andere ihn sehen, und sehe dabei deinen Kontonamen, auch in einer Nachricht in Discord. Andere Nutzer sehen ihn nicht. Abgelehnte Baupläne werden nach 90 Tagen gelöscht. Beim Öffnen lädt Workbench die freigegebenen Baupläne anderer Spieler und, wenn du schon gesendet hast, den Stand deiner eigenen.
 - **OrgaStorage ist zum Teilen da.** Was du in eine Tabelle schreibst, liegt auf `scoverlay.it-en.ch` und ist für die Mitglieder deiner Orga sichtbar. Beim Koppeln gehen ein Einmalcode und der Name deines PCs an den Server. Der Server speichert Tabellen, Mitgliedschaften und gekoppelte Geräte. Schreib nichts hinein, was die anderen nicht sehen sollen. Löschst du eine Tabelle, wird sie auf dem Server derzeit nur als gelöscht markiert und niemandem mehr gezeigt. Willst du die Daten endgültig entfernt haben, melde dich über einen Weg in Abschnitt 7.
 - **Bilder in Omnia und Workbench** kommen von Seiten der Community. Diese Seiten sehen dabei deine IP-Adresse und welches Bild geladen wird. Ein Eintrag aus deinen Live-Daten oder deinem Lager lädt in Omnia nur dann von selbst etwas nach, wenn du „Einzelheiten und Bilder automatisch laden" eingeschaltet hast. Omnia fragt dich einmal danach; vorher und bei Nein lädt es erst auf Klick.
 - **Grid Planner** lädt immer die ganze öffentliche Schiffsliste. Welches Schiff du fliegst und wo du bist, wird nicht gesendet.
@@ -262,6 +263,7 @@ Meldungen zu Addons sind überall ebenfalls willkommen. SCOverlay ist ein Projek
 ## 8. Änderungen an diesem Dokument
 
 - 30. Dezember 2026: Sprache und Spieltexte in Omnia ergänzt.
+- 31. Dezember 2026: Workbench 0.1.4.0. Du kannst Baupläne eintragen und einreichen, und es speichert eine Stückliste mit deinem Vorrat.
 - 30. Dezember 2026: Fassung 0.1.2.0. Sicherung von Einstellungen und Addon-Daten, Kopien der Tastenbelegung im Spiel, Einstellungen und Figuren, wöchentliches Sichern auf Wunsch, Löschen alter Shader, Start des RSI Launchers, Warnung bei fehlenden Joysticks, Auslastung und letzter Kontostand in der Übersicht. Neu: Cinematic Arrival. Die Deinstallation fragt, ob deine Daten weg sollen. Eigene Karten von QuickSheets liegen im Datenordner. Workbench liest zusätzlich `global.ini` und `build_manifest.id`. Sechs Addons heissen jetzt in beiden Sprachen gleich (Abholbereit: Ready Timer, Crew-Kasse: Crew Split, Flugbuch: Flight Log, Grid-Planer: Grid Planner, Lebenszeichen: Life Signs, Schiffswerkstatt: Ship Workshop). Die Website heisst neu `scoverlay.com`, die Addons benutzen vorerst weiter `scoverlay.it-en.ch`.
 - 28. Dezember 2026: Ship Voices ergänzt.
 - 28. Dezember 2026: Fassung 0.1.1.0. Spieltexte auf Englisch und Deutsch samt Schreiben in den Spielordner, Namen der Spender im Launcher, weitere Live-Daten zu Fahrzeug und Flug, Lager in Omnia.
