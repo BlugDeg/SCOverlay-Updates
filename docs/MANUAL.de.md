@@ -41,7 +41,7 @@
 
 ## 1. Installieren und erster Start
 
-1. Lade die Installationsdatei: **https://scoverlay.it-en.ch/download/core**
+1. Lade die Installationsdatei: **https://scoverlay.com/download/core**
 2. Führe sie aus. Windows warnt, weil sie nicht signiert ist: *Weitere Informationen → Trotzdem ausführen*. Wer sie vorher prüfen will, findet die Schritte in [Sicherheit und Datenschutz](../SECURITY.de.md).
 3. Starte SCOverlay. Beim ersten Mal zeigt ein **Rundgang**, was es gibt. Er dauert etwa eine Minute. Auf der ersten Seite wählst du die Sprache, auf der letzten deine Addons.
 4. Findet SCOverlay den Ordner von Star Citizen nicht, steht in der Übersicht «Spielordner fehlt». Klicke auf **Spielordner wählen** und wähle den Ordner `LIVE`. Einige Addons brauchen ihn, um dein Spiel zu lesen.
@@ -66,12 +66,17 @@ Der Launcher öffnet sich, wenn du SCOverlay startest. Schliesst du ihn, läuft 
 
 | Seite | Was du dort findest |
 |---|---|
-| **Übersicht** | Ob alles bereit ist, Fragen und Hinweise der Addons, Updates, wichtige Tasten |
+| **Übersicht** | Was bereit ist und was fehlt, mit Knopf daneben. Dazu Fragen und Hinweise der Addons, Updates, wichtige Tasten |
 | **Meine Addons** | Ein- und ausschalten, einstellen (Zahnrad), entfernen |
 | **Gallery** | Neue Addons |
 | **Neuigkeiten** | Was sich geändert hat |
+| **Sprache & Infos** | XP, Baupläne und Angaben zu Komponenten in den Texten des Spiels |
+| **Spiel einrichten** | Spielordner, RSI Launcher, Live-Daten, Tastenbelegung im Spiel zurückholen, alte Shader löschen |
 | **Tasten** | Alle Tasten auf einen Blick |
-| **Einstellungen** | Alle Einstellungen von SCOverlay |
+| **Sicherung** | Einstellungen und Daten der Addons in einer Datei sichern und zurückholen. Passwörter kommen nicht hinein |
+| **Einstellungen** | Aussehen, Sprache und Start von SCOverlay |
+
+Unten links startet **RSI Launcher** den Launcher von Star Citizen.
 
 <kbd>Ctrl</kbd> + <kbd>K</kbd> sucht nach Addons, Einstellungen und Tasten.
 
@@ -79,12 +84,11 @@ Der Launcher öffnet sich, wenn du SCOverlay startest. Schliesst du ihn, läuft 
 
 <p align="center"><img src="../assets/manual/settings-de.png" alt="Einstellungen im Launcher" width="720"></p>
 
-- **Star Citizen:** Spielordner und Live-Daten (siehe [Abschnitt 6](#6-live-daten-aus-dem-spiel)).
 - **Overlay:** Farben, Grösse der Leiste und der Fenster. **Overlay zeigen** holt das echte Overlay nach vorne, damit du beim Einstellen siehst, was passiert.
 - **SCOverlay:** Sprache, mit Windows starten, was sich beim Start öffnet, Lautsprecher für die Töne.
 - **Hilfe:** Rundgang, Fehler melden, Protokoll, Datenordner, SCOverlay beenden.
 
-Alles gilt sofort.
+Alles gilt sofort. Spielordner und Live-Daten (siehe [Abschnitt 6](#6-live-daten-aus-dem-spiel)) stehen unter **Spiel einrichten**.
 
 ## 4. Das Overlay
 
@@ -111,9 +115,9 @@ Braucht eine Änderung einen Neustart von SCOverlay, sagt es der Launcher und bi
 
 ## 6. Live-Daten aus dem Spiel
 
-Star Citizen kann seit Alpha 5.0 Daten an Programme auf deinem PC geben. Addons kennen dann deinen Ort, dein Schiff, deinen Kontostand und den verfolgten Auftrag. **Das ist freiwillig.** Flugbuch, Lebenszeichen und Ship Voices brauchen es, alle anderen gehen auch ohne.
+Star Citizen kann seit Alpha 5.0 Daten an Programme auf deinem PC geben. Addons kennen dann deinen Ort, dein Schiff, deinen Kontostand und den verfolgten Auftrag. **Das ist freiwillig.** Flight Log, Life Signs, Ship Voices und Cinematic Arrival brauchen es, alle anderen gehen auch ohne.
 
-1. Öffne in SCOverlay **Einstellungen → Mit dem Spiel verbinden → Einrichten**. Dort steht die Anleitung.
+1. Öffne in SCOverlay **Spiel einrichten → Mit dem Spiel verbinden → Einrichten**. Dort steht die Anleitung.
 2. Öffne im Spiel die Optionen, Reiter **«Comms, FOIP, VR & Head Tracking»**.
 3. Stelle **Local Services Access** auf **Local Only** und **Game Telemetry** auf **Yes**.
 4. Lass **Game Telemetry Actions** aus. SCOverlay liest nur.
@@ -129,19 +133,20 @@ Die Tasten sind die Vorgaben. Du änderst sie beim Zahnrad des Addons.
 
 | Addon | Was es tut | Taste |
 |---|---|---|
-| **Omnia** | Ein Suchfeld für ganz Star Citizen: Orte, Schiffe, Waren, Ausrüstung, Baupläne, Aufträge und Preise. Geht auch ohne Internet. | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>L</kbd>, <kbd>Shift</kbd> + <kbd>F5</kbd> |
+| **Omnia** | Ein Suchfeld für ganz Star Citizen: Orte, Schiffe, Waren, Ausrüstung, Baupläne, Aufträge und Preise. Geht auch ohne Internet. Auf Wunsch fragst du per Taste oder mit „Hey Omnia" und lässt dir die Antwort vorlesen; einschalten und Anleitung: Launcher, *Meine Addons*, Zahnrad bei Omnia. | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>L</kbd>, <kbd>Shift</kbd> + <kbd>F5</kbd>, fragen: <kbd>Shift</kbd> + <kbd>F6</kbd> |
 | **OreScout** | Welches Erz es wo gibt und was der Wert auf deinem Scanner bedeutet. Gemerkte Erze klein im Spiel. | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>O</kbd> |
 | **Workbench** | Alle Baupläne: was du brauchst, was du beim Zerlegen zurückbekommst, welche du schon hast. | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>B</kbd> |
 | **ExecTimer** | Wann der Executive Hangar in Pyro offen ist und wie lange noch, mit Vorwarnung. | über die Leiste |
 | **RepTracker** | Misst den Rufbalken am Bildschirm und zeigt, wie viele Aufträge bis zum nächsten Rang fehlen. | <kbd>Shift</kbd> + <kbd>PageUp</kbd> |
 | **CitizenHauler** | Handelsrouten für deinen Laderaum und dein Geld, vom Kauf bis zum Verkauf. Preise von UEXCorp. | <kbd>Shift</kbd> + <kbd>F9</kbd> |
-| **Grid-Planer (neu)** | Wo jede Kiste im Laderaum hingehört, geordnet nach Halten. | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>K</kbd> |
-| **Schiffswerkstatt (neu)** | Vergleicht Waffen, Schilde und Antriebe für dein Schiff und zeigt, was ein Umbau kostet. | über die Leiste |
+| **Grid Planner (neu)** | Wo jede Kiste im Laderaum hingehört, geordnet nach Halten. | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>K</kbd> |
+| **Ship Workshop (neu)** | Vergleicht Waffen, Schilde und Antriebe für dein Schiff und zeigt, was ein Umbau kostet. | über die Leiste |
+| **Cinematic Arrival (neu)** | Zeigt den Namen gross wie im Film, wenn du an einer Station oder in einer Stadt ankommst, mit Melodie. Braucht die Live-Daten. | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>A</kbd> |
 | **Ship Voices (neu)** | Gibt jedem Schiff eine eigene Stimme, die dich warnt. 20 Persönlichkeiten. Braucht die Live-Daten. | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>V</kbd> |
-| **Flugbuch (neu)** | Schreibt deine Sitzung mit: Verdienst, Schiffe, Orte und Aufträge. Braucht die Live-Daten. | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>F</kbd> |
-| **Crew-Kasse (neu)** | Teilt den Verdienst eurer Gruppe auf und sagt, wer wem wie viel überweist. | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>U</kbd> |
-| **Abholbereit (neu)** | Meldet sich, wenn Herstellung, Schiff oder Raffinerie fertig sind. Du tippst die Restzeit ein. | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>T</kbd> |
-| **Lebenszeichen (neu)** | Warnt, bevor Sauerstoff, Gesundheit, Temperatur, Trinken oder Essen knapp werden. Braucht die Live-Daten. | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>H</kbd> |
+| **Flight Log (neu)** | Schreibt deine Sitzung mit: Verdienst, Schiffe, Orte und Aufträge. Braucht die Live-Daten. | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>F</kbd> |
+| **Crew Split (neu)** | Teilt den Verdienst eurer Gruppe auf und sagt, wer wem wie viel überweist. | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>U</kbd> |
+| **Ready Timer (neu)** | Meldet sich, wenn Herstellung, Schiff oder Raffinerie fertig sind. Du tippst die Restzeit ein. | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>T</kbd> |
+| **Life Signs (neu)** | Warnt, bevor Sauerstoff, Gesundheit, Temperatur, Trinken oder Essen knapp werden. Braucht die Live-Daten. | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>H</kbd> |
 | **QuickSheets** | Deine eigenen Karten und Anleitungen über dem Spiel, sortiert wie in einem Karteikasten. | über die Leiste |
 | **OrgaStorage** | Gemeinsame Tabellen für deine Organisation. Braucht ein Konto auf der Website, dort liegen die Tabellen. | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>G</kbd> |
 | **Wingman** | Nimmt Aufträge an, die deine Gruppe teilt. Drückt dafür eine Taste im Spiel. | <kbd>Shift</kbd> + <kbd>Ü</kbd> |
@@ -152,9 +157,9 @@ Die Tasten sind die Vorgaben. Du änderst sie beim Zahnrad des Addons.
 
 - **QuickSheets:** Lege eigene Bilder (`.png`, `.jpg`) in den Ordner für Karten, ein Klick im Addon öffnet ihn. Jeder Unterordner wird ein Register. Heisst ein Bild wie ein Ort, zum Beispiel `Lorville.png`, erscheint es mit Live-Daten dort zuvorderst.
 - **ExecTimer:** Der Zyklus verschiebt sich mit Patches und Neustarts der Server. Das Addon gleicht ihn über das Internet ab.
-- **OrgaStorage:** Verbinde das Addon einmal mit deinem Konto auf der Website. Den Code gibst du auf https://scoverlay.it-en.ch/verbinden ein.
+- **OrgaStorage:** Verbinde das Addon einmal mit deinem Konto auf der Website. Den Code gibst du auf https://scoverlay.com/verbinden ein.
 - **Workbench:** Welche Baupläne du hast, liest es aus dem Protokoll des Spiels auf deinem PC. Die Liste kann darum unvollständig sein.
-- **Abholbereit:** Das Spiel verrät nicht, wann etwas fertig ist. Du tippst die Zeit vom Terminal ab, zum Beispiel «2h 15m».
+- **Ready Timer:** Das Spiel verrät nicht, wann etwas fertig ist. Du tippst die Zeit vom Terminal ab, zum Beispiel «2h 15m».
 - **Wingman und MouseMover:** Beide senden Eingaben. Cloud Imperium Games kann das als unerlaubte Automatik ansehen. Ob du sie benutzt, entscheidest du. Wingman ist nach jedem Start ausgeschaltet.
 
 ## 8. Updates
@@ -176,10 +181,13 @@ Schalte unter **Tasten** die Rollen-Taste ein und drücke zweimal <kbd>Rollen</k
 Beim Umstieg auf 0.1 ist das Absicht, siehe [Abschnitt 2](#2-von-einer-älteren-version-kommen). Später: Ein Addon, das nicht startet, steht in der Übersicht. Entferne es und füge es aus der Gallery neu hinzu.
 
 **Ich spiele auf dem PTU oder habe das Spiel verschoben.**
-**Einstellungen → Ordner von Star Citizen → Ändern.**
+**Spiel einrichten → Ordner von Star Citizen → Ändern.**
 
 **Die Live-Daten kommen nicht an.**
-Unter **Einstellungen → Live-Daten lesen** steht, woran es liegt.
+Unter **Spiel einrichten → Live-Daten lesen** steht, woran es liegt.
+
+**Meine Tasten im Spiel sind nach einem Patch weg.**
+Der Launcher merkt es und fragt. Ein Klick auf **Zurückholen** schreibt deine letzte Belegung zurück, Star Citizen muss dafür beendet sein.
 
 **Wo liegen meine Daten?**
 **Einstellungen → Datenordner → Öffnen.** Es ist `%appdata%\SCOverlay`.

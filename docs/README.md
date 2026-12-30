@@ -35,9 +35,9 @@
 
 <!-- Badges -->
 <p align="center">
-  <a href="https://scoverlay.it-en.ch/"><img src="../assets/badges/website.svg" alt="Website"></a>
-  <a href="https://scoverlay.it-en.ch/download/core"><img src="../assets/badges/download.svg" alt="Download"></a>
-  <a href="https://scoverlay.it-en.ch/donate"><img src="../assets/badges/donate.svg" alt="Donate"></a>
+  <a href="https://scoverlay.com/"><img src="../assets/badges/website.svg" alt="Website"></a>
+  <a href="https://scoverlay.com/download/core"><img src="../assets/badges/download.svg" alt="Download"></a>
+  <a href="https://scoverlay.com/donate"><img src="../assets/badges/donate.svg" alt="Donate"></a>
   <a href="../SECURITY.md"><img src="../assets/badges/security.svg" alt="Security"></a>
   <a href="../LICENSE.md"><img src="../assets/badges/license.svg" alt="License"></a>
 </p>
@@ -58,11 +58,11 @@ Everything you use is an **addon**. You choose the ones you want.
 
 ## Free, funded by donations
 
-SCOverlay and all addons are free. There is no licence key and no subscription, and you do not need an account (exception: OrgaStorage). If SCOverlay is useful to you, you can make a voluntary donation: **https://scoverlay.it-en.ch/donate**
+SCOverlay and all addons are free. There is no licence key and no subscription, and you do not need an account (exception: OrgaStorage). If SCOverlay is useful to you, you can make a voluntary donation: **https://scoverlay.com/donate**
 
 ## What it can do
 
-- **18 addons** in the Gallery, added with one click.
+- **19 addons** in the Gallery, added with one click.
 - **Live data from the game**, if you like: addons then know your place, ship and balance. You switch it on yourself, and the data stays on your PC. SCOverlay only reads.
 - **Updates** for SCOverlay and every addon. Every download is checked against its checksum (SHA-256) before it is installed.
 - **Hotkeys** that work in the game and can be changed.
@@ -73,7 +73,7 @@ SCOverlay and all addons are free. There is no licence key and no subscription, 
 
 ## Download and install
 
-1. **Download the installer:** https://scoverlay.it-en.ch/download/core
+1. **Download the installer:** https://scoverlay.com/download/core
    The website is the source of truth. The releases on this GitHub page are old.
 2. **Run the file.** Windows warns you because it is not signed. Choose *More info → Run anyway*. Why that is and how to check the file first is explained in [Security and privacy](../SECURITY.md).
 3. **Start SCOverlay.** A short tour shows you everything. At the end you choose your addons.
@@ -85,7 +85,7 @@ More in the [user manual](MANUAL.md).
 
 ## Addons
 
-You find all of them in the Gallery in the launcher and on the [website](https://scoverlay.it-en.ch/gallery).
+You find all of them in the Gallery in the launcher and on the [website](https://scoverlay.com/gallery).
 
 | Addon | What it does |
 |---|---|
@@ -95,11 +95,11 @@ You find all of them in the Gallery in the launcher and on the [website](https:/
 | **ExecTimer** | When the Executive Hangar in Pyro is open and for how long, with an alert beforehand. |
 | **RepTracker** | Measures the reputation bar on the screen and shows how many missions are missing for the next rank. |
 | **CitizenHauler** | Trade routes for your cargo space and your money, from buying to selling. Prices from UEXCorp. |
-| **Grid-Planer / Grid Planner (new)** | Where every box goes in your cargo hold, sorted by stop. |
-| **Flugbuch / Flight Log (new)** | Keeps a record of your session: earnings, ships, places and missions. Needs the live data. |
-| **Crew-Kasse / Crew Split (new)** | Splits your group's earnings and tells you who sends how much to whom. |
-| **Abholbereit / Ready Timer (new)** | Tells you when crafting, ship or refinery are done. You type in the remaining time. |
-| **Lebenszeichen / Life Signs (new)** | Warns you before oxygen, health, temperature, drink or food run low. Needs the live data. |
+| **Grid Planner (new)** | Where every box goes in your cargo hold, sorted by stop. |
+| **Flight Log (new)** | Keeps a record of your session: earnings, ships, places and missions. Needs the live data. |
+| **Crew Split (new)** | Splits your group's earnings and tells you who sends how much to whom. |
+| **Ready Timer (new)** | Tells you when crafting, ship or refinery are done. You type in the remaining time. |
+| **Life Signs (new)** | Warns you before oxygen, health, temperature, drink or food run low. Needs the live data. |
 | **QuickSheets** | Your own maps and guides over the game, sorted like a card index. |
 | **OrgaStorage** | Shared tables for your organisation. Needs an account on the website, where the tables are stored. |
 | **Wingman** | Accepts missions your party shares. Presses a key in the game to do so. |
@@ -117,7 +117,7 @@ The core is closed source. So that you do not have to take that on faith, [SECUR
 - [User manual](MANUAL.md) (English) · [Benutzerhandbuch](MANUAL.de.md) (Deutsch)
 - [SDK manual](SDK_MANUAL.md) for addon developers (English) · [SDK-Handbuch](SDK_MANUAL.de.md) (Deutsch)
 - [Security and privacy](../SECURITY.md) (English) · [Sicherheit und Datenschutz](../SECURITY.de.md) (Deutsch)
-- [Patch notes](https://scoverlay.it-en.ch/patchnotes) on the website
+- [Patch notes](https://scoverlay.com/patchnotes) on the website
 
 ## Get involved
 
