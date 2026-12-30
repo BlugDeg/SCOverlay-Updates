@@ -35,9 +35,9 @@
 
 <!-- Badges -->
 <p align="center">
-  <a href="https://scoverlay.it-en.ch/"><img src="../assets/badges/website.svg" alt="Website"></a>
-  <a href="https://scoverlay.it-en.ch/download/core"><img src="../assets/badges/download-de.svg" alt="Download"></a>
-  <a href="https://scoverlay.it-en.ch/donate"><img src="../assets/badges/spenden.svg" alt="Spenden"></a>
+  <a href="https://scoverlay.com/"><img src="../assets/badges/website.svg" alt="Website"></a>
+  <a href="https://scoverlay.com/download/core"><img src="../assets/badges/download-de.svg" alt="Download"></a>
+  <a href="https://scoverlay.com/donate"><img src="../assets/badges/spenden.svg" alt="Spenden"></a>
   <a href="../SECURITY.de.md"><img src="../assets/badges/sicherheit.svg" alt="Sicherheit"></a>
   <a href="../LICENSE.md"><img src="../assets/badges/lizenz.svg" alt="Lizenz"></a>
 </p>
@@ -58,11 +58,11 @@ Alles, was du benutzt, ist ein **Addon**. Du wählst selbst, welche du möchtest
 
 ## Gratis, getragen von Spenden
 
-SCOverlay und alle Addons sind gratis. Es gibt keinen Lizenzschlüssel und kein Abo, und du brauchst kein Konto (Ausnahme: OrgaStorage). Wenn dir SCOverlay etwas bringt, kannst du freiwillig spenden: **https://scoverlay.it-en.ch/donate**
+SCOverlay und alle Addons sind gratis. Es gibt keinen Lizenzschlüssel und kein Abo, und du brauchst kein Konto (Ausnahme: OrgaStorage). Wenn dir SCOverlay etwas bringt, kannst du freiwillig spenden: **https://scoverlay.com/donate**
 
 ## Was es kann
 
-- **18 Addons** in der Gallery, mit einem Klick hinzugefügt.
+- **19 Addons** in der Gallery, mit einem Klick hinzugefügt.
 - **Live-Daten aus dem Spiel**, wenn du willst: Addons kennen dann deinen Ort, dein Schiff und deinen Kontostand. Du schaltest es selbst ein, und die Daten bleiben auf deinem PC. SCOverlay liest nur.
 - **Updates** für SCOverlay und jedes Addon. Jeder Download wird vor dem Einspielen anhand seiner Prüfsumme (SHA-256) kontrolliert.
 - **Tasten**, die im Spiel funktionieren und sich ändern lassen.
@@ -73,7 +73,7 @@ SCOverlay und alle Addons sind gratis. Es gibt keinen Lizenzschlüssel und kein 
 
 ## Herunterladen und installieren
 
-1. **Installationsdatei laden:** https://scoverlay.it-en.ch/download/core
+1. **Installationsdatei laden:** https://scoverlay.com/download/core
    Die Website ist die massgebliche Quelle. Die Releases auf dieser GitHub-Seite sind alt.
 2. **Datei ausführen.** Windows warnt, weil sie nicht signiert ist. Wähle *Weitere Informationen → Trotzdem ausführen*. Warum das so ist und wie du die Datei vorher prüfst, steht in [Sicherheit und Datenschutz](../SECURITY.de.md).
 3. **SCOverlay starten.** Ein kurzer Rundgang zeigt dir alles. Am Ende wählst du deine Addons.
@@ -85,7 +85,7 @@ Mehr dazu in der [Anleitung](MANUAL.de.md).
 
 ## Addons
 
-Alle findest du in der Gallery im Launcher und auf der [Website](https://scoverlay.it-en.ch/gallery).
+Alle findest du in der Gallery im Launcher und auf der [Website](https://scoverlay.com/gallery).
 
 | Addon | Was es tut |
 |---|---|
@@ -95,11 +95,11 @@ Alle findest du in der Gallery im Launcher und auf der [Website](https://scoverl
 | **ExecTimer** | Wann der Executive Hangar in Pyro offen ist und wie lange noch, mit Vorwarnung. |
 | **RepTracker** | Misst den Rufbalken am Bildschirm und zeigt, wie viele Aufträge bis zum nächsten Rang fehlen. |
 | **CitizenHauler** | Handelsrouten für deinen Laderaum und dein Geld, vom Kauf bis zum Verkauf. Preise von UEXCorp. |
-| **Grid-Planer (neu)** | Wo jede Kiste im Laderaum hingehört, geordnet nach Halten. |
-| **Flugbuch (neu)** | Schreibt deine Sitzung mit: Verdienst, Schiffe, Orte und Aufträge. Braucht die Live-Daten. |
-| **Crew-Kasse (neu)** | Teilt den Verdienst eurer Gruppe auf und sagt, wer wem wie viel überweist. |
-| **Abholbereit (neu)** | Meldet sich, wenn Herstellung, Schiff oder Raffinerie fertig sind. Du tippst die Restzeit ein. |
-| **Lebenszeichen (neu)** | Warnt, bevor Sauerstoff, Gesundheit, Temperatur, Trinken oder Essen knapp werden. Braucht die Live-Daten. |
+| **Grid Planner (neu)** | Wo jede Kiste im Laderaum hingehört, geordnet nach Halten. |
+| **Flight Log (neu)** | Schreibt deine Sitzung mit: Verdienst, Schiffe, Orte und Aufträge. Braucht die Live-Daten. |
+| **Crew Split (neu)** | Teilt den Verdienst eurer Gruppe auf und sagt, wer wem wie viel überweist. |
+| **Ready Timer (neu)** | Meldet sich, wenn Herstellung, Schiff oder Raffinerie fertig sind. Du tippst die Restzeit ein. |
+| **Life Signs (neu)** | Warnt, bevor Sauerstoff, Gesundheit, Temperatur, Trinken oder Essen knapp werden. Braucht die Live-Daten. |
 | **QuickSheets** | Deine eigenen Karten und Anleitungen über dem Spiel, sortiert wie in einem Karteikasten. |
 | **OrgaStorage** | Gemeinsame Tabellen für deine Organisation. Braucht ein Konto auf der Website, dort liegen die Tabellen. |
 | **Wingman** | Nimmt Aufträge an, die deine Gruppe teilt. Drückt dafür eine Taste im Spiel. |
@@ -117,7 +117,7 @@ Der Kern ist nicht quelloffen. Damit du das nicht einfach glauben musst, listet 
 - [Benutzerhandbuch](MANUAL.de.md) (Deutsch) · [User manual](MANUAL.md) (English)
 - [SDK-Handbuch](SDK_MANUAL.de.md) für Addon-Entwickler (Deutsch) · [SDK manual](SDK_MANUAL.md) (English)
 - [Sicherheit und Datenschutz](../SECURITY.de.md) (Deutsch) · [Security and privacy](../SECURITY.md) (English)
-- [Patchnotes](https://scoverlay.it-en.ch/patchnotes) auf der Website
+- [Patchnotes](https://scoverlay.com/patchnotes) auf der Website
 
 ## Mach mit
 

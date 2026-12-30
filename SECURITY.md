@@ -1,6 +1,6 @@
 # Security and Privacy
 
-*Last reviewed: 28 December 2026, against SCOverlay 0.1.1.0. Deutsche Fassung: [SECURITY.de.md](SECURITY.de.md).*
+*Last reviewed: 30 December 2026, against SCOverlay 0.1.2.0. Deutsche Fassung: [SECURITY.de.md](SECURITY.de.md).*
 
 SCOverlay is a free, donation-funded desktop overlay for Star Citizen, written by one person. Its core is closed source. This document is meant for people who, quite reasonably, want to know what a closed-source program does on their machine before they run it. Everything below is stated so that you can **verify it yourself** with a firewall log, Process Monitor or Wireshark; nothing here asks you to take my word for it.
 
@@ -16,14 +16,14 @@ SCOverlay is an independent fan project. It is neither endorsed nor supported by
 | Are release hashes published? | **Yes.** Every release of the core and of every add-on is published with its SHA-256 through the update API, and the client verifies that hash before it extracts anything. |
 | Does SCOverlay send usage data, crash reports or analytics? | **No.** The application sends no usage data, no identifiers and no hardware information. When it asks for updates and news, however, the server sees and logs the IP address; see section 2. |
 | Does SCOverlay read live data from the game? | **Only if you turn it on.** It stays on your PC. See section 4. |
-| Can an add-on send something I enter to the internet? | **Two can, both only when you use them for that:** OrgaStorage (shared tables) and CitizenHauler (price reports to UEXCorp). See section 6. |
-| Is an account required? | **No.** OrgaStorage can be paired with a website account, and price reports in CitizenHauler need an account at UEXCorp. Both are optional. |
+| Can an add-on send something I enter to the internet? | **Two can, both only when you use them for that:** OrgaStorage (shared tables) and CitizenHauler (price reports to UEXCorp, cargo contracts to our website). See section 6. |
+| Is an account required? | **No.** OrgaStorage can be paired with a website account, and price reports in CitizenHauler need an account at UEXCorp. To send cargo contracts you sign in with your SCOverlay account. All of this is optional. |
 | Has the code been independently audited? | **No**, and there are no plans for one. A donation-funded hobby project cannot pay for it. |
 | Are add-ons sandboxed or permission-gated? | **No.** See section 5. This is the most important limitation in this document. |
 
 ## 2. Downloads and updates
 
-**Where files come from.** The website `scoverlay.it-en.ch` is the control plane. When the application checks for updates it asks `https://scoverlay.it-en.ch/api/updates` (all products in one request) or `https://scoverlay.it-en.ch/api/updates/<product>`. The answer contains the version, the file size, the **SHA-256** of the file and a short-lived download link on `release-assets.githubusercontent.com`. The actual binaries are stored as GitHub release assets in private repositories; the website fetches a fresh signed link per request, so the client never holds any GitHub credential.
+**Where files come from.** The website `scoverlay.com` is the control plane. If it does not answer, the application asks at the previous address `scoverlay.it-en.ch`; both point to the same server. When the application checks for updates it asks `https://scoverlay.com/api/updates` (all products in one request) or `https://scoverlay.com/api/updates/<product>`. The answer contains the version, the file size, the **SHA-256** of the file and a short-lived download link on `release-assets.githubusercontent.com`. The actual binaries are stored as GitHub release assets in private repositories; the website fetches a fresh signed link per request, so the client never holds any GitHub credential.
 
 **How the client verifies.** The downloaded file is hashed and compared to the SHA-256 from the API answer. On a mismatch the file is deleted and the update aborted. This protects against a corrupted or altered download. It does **not** protect against a compromised website that lies about both the file and the hash, and it says nothing about what the software does.
 
@@ -31,7 +31,7 @@ SCOverlay is an independent fan project. It is neither endorsed nor supported by
 
 ```powershell
 # 1. Ask the API what it currently publishes (version, sha256)
-Invoke-RestMethod https://scoverlay.it-en.ch/api/updates/core | Select-Object version, @{n='sha256';e={$_.asset.sha256}}
+Invoke-RestMethod https://scoverlay.com/api/updates/core | Select-Object version, @{n='sha256';e={$_.asset.sha256}}
 
 # 2. Hash the file you downloaded and compare
 Get-FileHash .\SCOverlay-Setup-0.1.0.0.exe -Algorithm SHA256
@@ -41,7 +41,7 @@ Replace `core` with an add-on's product key (for example `wingman`, `orescout`, 
 
 **When the app talks to the server.** At start (update check, then the broadcast message check), afterwards every two hours for updates and once a minute for the broadcast message (a tiny request with an ETag, answered with "nothing new" almost every time), and whenever the launcher or the Gallery shows the list of add-ons. If you open the donation page in the launcher, it loads the names of the donors. If you have chosen "English" or "Deutsch" under *Language & info*, it checks for new texts and mission values at start and every six hours (section 3). Everything is plain HTTPS `GET`; the core never sends a `POST`. **A download only starts after you trigger or confirm it.** Updates found while you are playing are only announced.
 
-**What a server sees.** As with any website, the other side sees your IP address and the time of the request. The core adds only the name of the program part (for example `SCOverlay-Updater/2.0`), no identifier of you or your PC. `scoverlay.it-en.ch` sits behind Cloudflare, which passes the requests on.
+**What a server sees.** As with any website, the other side sees your IP address and the time of the request. The core adds only the name of the program part (for example `SCOverlay-Updater/2.0`), no identifier of you or your PC. Both addresses sit behind Cloudflare, which passes the requests on.
 
 **What is stored of that.** My server logs every request: time, IP address, requested address and name of the program part. The log is overwritten after about five weeks. Because SCOverlay asks for the broadcast message every minute, the log could show when it was running on an internet connection. If you load details in Omnia, it also shows which entry it was. I use the log to find errors, fend off abuse and count how many people use SCOverlay. So that each connection is counted only once, the server turns the IP address into a check value using a random key. Both are deleted at the end of the day, week and month. Only the totals remain. I do not build profiles of individual people. For visits to the website with a browser, see the page [Legal](https://scoverlay.it-en.ch/legal).
 
@@ -49,13 +49,13 @@ Replace `core` with an add-on's product key (for example `wingman`, `orescout`, 
 
 ## 3. What the application does on your system
 
-Verified against the source of 0.1.1.0. If you find behaviour that is not listed here, that is a bug in either the software or this document and I want to know about it.
+Verified against the source of 0.1.2.0. If you find behaviour that is not listed here, that is a bug in either the software or this document and I want to know about it.
 
 ### Network
 
 | Host | Purpose | When |
 |---|---|---|
-| `scoverlay.it-en.ch` | Update check, gallery listing, broadcast message, names of the donors, mission values for the game texts | See section 2 |
+| `scoverlay.com`, or `scoverlay.it-en.ch` if the first does not answer | Update check, gallery listing, broadcast message, names of the donors, mission values for the game texts | See section 2 |
 | `release-assets.githubusercontent.com` | The actual download of an update or add-on package | Only after you trigger or confirm an install |
 | `raw.githubusercontent.com` | Thumbnails of the add-ons | When the Gallery, launcher or tour shows an image that is not on your PC yet |
 | `raw.githubusercontent.com` | The German translation of the game by SC Deutsch | Only if you choose "Deutsch" under *Language & info*, then at start and every six hours |
@@ -67,7 +67,7 @@ That is the complete list for the core. What individual add-ons contact is liste
 
 | Location | Content |
 |---|---|
-| `%AppData%\SCOverlay\settings.json` | All settings, including hotkeys and add-on settings stored through the host API. **Plain text.** |
+| `%AppData%\SCOverlay\settings.json` | All settings, including hotkeys and add-on settings stored through the host API. **Plain text.** Next to it the previous version (`.alt`) and, if the file was ever damaged, that one as `.defekt-…`. |
 | `%AppData%\SCOverlay\telemetrie.dat` | The passphrase for the game's live data, DPAPI-encrypted under your Windows user. It is not your RSI account password. |
 | `%AppData%\SCOverlay\debug.log` | Diagnostic log, **only if you turn it on**. It records events and the **names** of hotkeys that fired, never raw keystrokes. The core writes no live data into it. |
 | `%AppData%\SCOverlay\log\` | Update log. CitizenHauler keeps a log of its requests here, which is deleted after 7 days. |
@@ -76,15 +76,37 @@ That is the complete list for the core. What individual add-ons contact is liste
 | `%AppData%\SCOverlay\AddonData\` and folders named after an add-on | Data of individual add-ons; see section 6. |
 | `%AppData%\SCOverlay\Resources\` | Sounds, icons and fonts of the program. |
 | `%AppData%\SCOverlay\spieltexte\` | Only with the game texts set up: the downloaded texts and mission values, your choices, a backup of the previous game texts, and which blueprints you own according to your game logs. |
+| `%AppData%\SCOverlay\spieltasten\` | Up to 20 copies of your in-game key bindings, so you can restore them after a patch. |
+| `%AppData%\SCOverlay\spielprofil\` | Copies of key bindings, settings, saved control profiles and characters from the game, at most ten earlier states. Without the live data password. |
+| `%AppData%\SCOverlay\spielstand.json` | For the overview: average load of processor and graphics card in the last session, frames per second, the names of both parts and the graphics settings. With live data turned on, also your last balance in the game. |
+| `%AppData%\SCOverlay\sicherungen\` | Your previous state before a backup was restored. The last three at most. |
+| A file you choose | Only if you click "Save" or turn on the weekly backup: settings and add-on data as a zip. With "Export": keys, settings and characters from the game. |
 | `%AppData%\SCOverlay\cache\gallery\` | Thumbnails for the Gallery. |
 | `%LocalAppData%\SCOverlay\fonts\` | The embedded UI fonts, extracted so Windows can load them from disk. |
 | `%TEMP%` | Downloaded packages during an installation. |
 | `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` | **Only** if "Start with Windows" is on. The box for it is already ticked on the first installation; untick it if you do not want it. The entry is removed again when you turn it off in the launcher. |
-| Your Star Citizen folder | The core asks where the game is installed so add-ons can read `Game.log` and the localization files. For "English" it also reads the English texts from `Data.p4k`. **It writes there only if you choose "English" or "Deutsch" under *Language & info*;** see below. |
+| `HKLM` and `HKCU`, `…\CurrentVersion\Uninstall` | Only read, to find the RSI Launcher on your PC. |
+| Your Star Citizen folder | The core asks where the game is installed so add-ons can read `Game.log` and the localization files. For "English" it also reads the English texts from `Data.p4k`. **It writes there only when you click: if you choose "English" or "Deutsch" under *Language & info*, or restore keys, settings or characters;** see below. |
 
-**Game texts (*Language & info*).** This is off at first. If you choose "English" or "Deutsch", SCOverlay writes two files in your game folder: `global.ini` under `data\Localization\english\` or `data\Localization\german_(germany)\` with the texts and your info, and the entries `g_language` and `g_languageAudio` in `user.cfg`. Other lines in `user.cfg` stay unchanged. It never writes while the game is running and changes no program file of the game. It reads the English texts from `Data.p4k` on your PC; that file is only read, and nothing from it is sent. After a game patch it reads them again; until then new texts can be missing in the game, so let SCOverlay run once after a patch before you play. If another program has set up these texts, SCOverlay asks first. If you want your blueprints marked, it reads `Game.log` and its backups for that, only on your PC. "Original" restores what was there before. **Choose "Original" before you uninstall SCOverlay,** otherwise the changed texts stay in the game and the backup is gone. The German translation is made by the community SC Deutsch, not by Cloud Imperium Games.
+**Game texts (*Language & info*).** This is off at first. If you choose "English" or "Deutsch", SCOverlay writes two files in your game folder: `global.ini` under `data\Localization\english\` or `data\Localization\german_(germany)\` with the texts and your info, and the entries `g_language` and `g_languageAudio` in `user.cfg`. Other lines in `user.cfg` stay unchanged. It never writes while the game is running and changes no program file of the game. It reads the English texts from `Data.p4k` on your PC; that file is only read, and nothing from it is sent. After a game patch it reads them again; until then new texts can be missing in the game, so let SCOverlay run once after a patch before you play. If another program has set up these texts, SCOverlay asks first. If you want your blueprints marked, it reads `Game.log` and its backups for that, only on your PC. "Original" restores what was there before. **Choose "Original" before you uninstall SCOverlay,** otherwise the changed texts stay in the game. The German translation is made by the community SC Deutsch, not by Cloud Imperium Games.
 
-**Deleting.** Uninstalling removes `%AppData%\SCOverlay` completely, including settings, the live data passphrase and all add-on data stored there. **If you want to keep something, copy it first.** What remains are the fonts under `%LocalAppData%\SCOverlay` and pictures you took with BetterPicture. Tables in OrgaStorage are stored on the server and are not deleted by uninstalling.
+**In-game key bindings.** At start and after each play session, SCOverlay reads `user\client\0\Profiles\default\actionmaps.xml` in your game folder and keeps a copy if it changed. It is written back only when you click "Restore", and never while the game is running. The replaced state is kept as a copy as well. None of this is sent anywhere.
+
+**Settings and characters in the game.** At start and after each session SCOverlay also copies your settings, saved control profiles and characters from `user\client\0` to its data folder. You can turn this off under *Backup*. It removes the live data password, which is stored in the same file. It writes to the game folder only when you click "Bring back the old", "Restore" or "Use this", and never while the game is running. Exported files contain the file names of your characters; you decide who gets them.
+
+**Joysticks.** SCOverlay asks Windows which joysticks are connected and reads in `Game.log` and `logbackups` in which order the game last saw them. If one is missing or they are swapped, it warns you. It reads no input for this. With "Stop warning me" it remembers the name on your PC.
+
+**Load while playing.** While Star Citizen is running, SCOverlay asks Windows how busy the processor and graphics card are, and reads the frames per second from the game's log. Nothing touches the game and nothing is sent.
+
+**Clipboard.** Only when you click "Copy", SCOverlay puts the joystick command or the report for help there. The report lists versions, screens, game folder, free space, the names of your joysticks and your add-ons, no account name and no password.
+
+**Old shaders.** Under `%LocalAppData%\star citizen\` the game creates one shader folder per version. If you click "Delete", SCOverlay removes only folders of earlier game versions; the newest always stays. They are deleted for good, not moved to the recycle bin. If the game needs one again, it creates it anew.
+
+**Backup.** The file stays where you save it and is sent nowhere. Passwords, API keys and sign-ins are left out as far as SCOverlay recognises them; for add-ons by others it cannot guarantee that. The file holds your data in plain text, for example from Flight Log and Omnia's storage list, so share it only if that is fine with you. When restoring, no program files and no addresses are taken from the file. "Save automatically every week" is off at first. If you turn it on, you choose a folder, and once a week SCOverlay puts the same backup there; the last four are kept. If the folder belongs to a cloud service such as OneDrive, that service transfers the file under its own terms.
+
+**RSI Launcher.** The button starts the program on your PC. If you want, SCOverlay starts it along with itself; that is off at first. SCOverlay passes nothing to it and reads nothing from it.
+
+**Deleting.** Uninstalling asks whether your data should go as well. If you choose Yes, it removes `%AppData%\SCOverlay` completely, including settings, the live data passphrase and all add-on data stored there. If you choose No, the default, the folder stays; you can delete it yourself at any time. A silent uninstall keeps it. What remains in any case are the fonts under `%LocalAppData%\SCOverlay`, pictures you took with BetterPicture, and backups you saved elsewhere. Tables in OrgaStorage are stored on the server and are not deleted by uninstalling.
 
 ### Input
 
@@ -125,13 +147,13 @@ Since Alpha 5.0 the game can share selected data with programs on your own PC. S
 
 **Who receives it.** Only SCOverlay and the add-ons on your PC. Neither the core nor any add-on in section 6 sends live data to the internet or pools it across players. The connection to the game never leaves your PC. It is unencrypted because that is how the game offers it.
 
-**How long.** The core keeps only the current state in memory. Four add-ons store some of it on your PC to do their job: Flight Log, Ready Timer, Grid Planner and Ship Voices. Section 6 says what exactly and how to delete it.
+**How long.** The core keeps only the current state in memory, except your last balance, which it keeps in `spielstand.json` on your PC for the overview. Five add-ons store some of it on your PC to do their job: Flight Log, Ready Timer, Grid Planner, Ship Voices and Cinematic Arrival. Section 6 says what exactly and how to delete it.
 
 **What SCOverlay does not do with it.** It only reads. It never triggers an action in the game through this interface, although the interface offers that. Leave "Game Telemetry Actions" off in the game; SCOverlay does not need it.
 
 **The passphrase.** The game gives you a separate passphrase for this connection. Never enter your RSI account password in SCOverlay; it will never ask for it. The passphrase is stored encrypted in `telemetrie.dat`. Add-ons do not receive it through the host API. Because add-ons run in the same process, a malicious add-on could technically read it anyway; see section 5.
 
-**Turning off and deleting.** Turn live data off in the launcher under *Settings*. To remove the stored passphrase, delete `telemetrie.dat`. "Regenerate" in the game invalidates the old passphrase.
+**Turning off and deleting.** Turn live data off in the launcher under *Game setup*. To remove the stored passphrase, delete `telemetrie.dat`. "Regenerate" in the game invalidates the old passphrase.
 
 **Limits.** Values can be missing, late or wrong, and a game update can change the interface. In a critical situation, rely on the display in the game.
 
@@ -160,14 +182,15 @@ All add-ons below are in the Gallery as of the review date. Table 1 shows what a
 | Add-on | Contacts | Game files | Live data | Sends input | Screenshots |
 |---|---|---|---|---|---|
 | BetterPicture | – (see below) | – | – | Yes, one click to focus its own window | Yes, that is its purpose |
-| CitizenHauler | `api.uexcorp.space` | – | Location, balance, tracked contract | – | Yes, only when you press the photo button |
+| Cinematic Arrival | – | – | Location, jurisdiction, armistice, CrimeStat | – | – |
+| CitizenHauler | `api.uexcorp.space`, `scoverlay.it-en.ch`; to sign in, `scoverlay.com` opens in your browser | – | Location, balance, tracked contract | – | Yes, only when you press the photo button or the key that reads a contract (Insert by default) |
 | Crew Split | – | – | – | – | – |
 | ExecTimer | `scoverlay.it-en.ch` | – | Location (star system only) | – | – |
 | Flight Log | – | – | Balance, vehicle, location, tracked contract, death and incapacitation; character name in memory only | – | – |
 | Grid Planner | `api.star-citizen.wiki`, only when you press "Load ships" | – | Vehicle, location | – | – |
 | Life Signs | – | – | Vital signs, events | – | – |
 | MouseMover | – | – | – | Yes: moves the mouse when you are idle | – |
-| Omnia | `scoverlay.it-en.ch`; images on demand from `media.starcitizen.tools`, `cstone.space`, `cdn.star-citizen.wiki` | `global.ini`, `Game.log` (incl. backups) | Location, vehicle | – | – |
+| Omnia | `scoverlay.it-en.ch`; images on demand from `media.starcitizen.tools`, `cstone.space`, `cdn.star-citizen.wiki`; the speech package from `huggingface.co` and its download servers, only if you press "Load now" | `global.ini`, `Data.p4k`, `Game.log` (incl. backups) | Location, vehicle | – | – |
 | OreScout | `scoverlay.it-en.ch` | – | Location, seat mode | – | – |
 | OrgaStorage | `scoverlay.it-en.ch` (reads **and sends**) | – | – | – | – |
 | QuickSheets | – | – | Location | – | – |
@@ -176,26 +199,27 @@ All add-ons below are in the Gallery as of the review date. Table 1 shows what a
 | Ship Voices | – | – | Vehicle with its condition, shields, fuel, flight values, warning lights and quantum travel; armistice; health | – | – |
 | Ship Workshop | `api.star-citizen.wiki`, only when you search, pick a result or press "My ship" | – | Vehicle | – | – |
 | Wingman | – | `Game.log` | – | Yes: presses the accept key and can bring the game to the foreground | – |
-| Workbench | `scoverlay.it-en.ch`; images on demand from `media.starcitizen.tools`, `cstone.space`, `cdn.star-citizen.wiki` | `Game.log` (incl. backups) | – | – | – |
+| Workbench | `scoverlay.it-en.ch`; images on demand from `media.starcitizen.tools`, `cstone.space`, `cdn.star-citizen.wiki` | `Game.log` (incl. backups), `global.ini`, `build_manifest.id` | – | – | – |
 
 ### Table 2: what is stored on your PC
 
-Paths without a drive are below `%AppData%\SCOverlay\`. Unless stated otherwise, the data stays until you delete it or uninstall SCOverlay.
+Paths without a drive are below `%AppData%\SCOverlay\`. Unless stated otherwise, the data stays until you delete it. Next to the lists of some add-ons is the previous version (`.bak`) and, if a file was damaged, that one as `.defekt-…`.
 
 | Add-on | Stored |
 |---|---|
 | BetterPicture | Your pictures in the Windows *Pictures* folder under `BetterPicture`; settings and editor data under `AddonData\`. |
-| CitizenHauler | History and favourites in `AddonData\CitizenHauler\`; prices and terminal photos in the add-on's folder. **The UEXCorp token and secret key are stored as plain text in `settings.json`.** |
+| Cinematic Arrival | The time of your last visit to each station or city, at most 400 places, in plain text in `settings.json`. This is on at first. You can turn it off and delete the places in the launcher. |
+| CitizenHauler | History, favourites, cargo contracts it has read and the approved contracts of other players in `AddonData\CitizenHauler\`; your website sign-in, encrypted, in `Konto\geraet.dat`; prices and terminal photos in the add-on's folder. **The UEXCorp token and secret key are stored as plain text in `settings.json`.** |
 | Crew Split | The names and amounts you type in, in `CrewSplit\`. |
 | ExecTimer | Cache of the hangar cycle. |
 | Flight Log | One file per play session in `FlightLog\`, plain text: times, ships, places, tracked contracts, deaths and balance changes. Your character name is not stored. It asks you before the first recording. You can delete single sessions or all of them in the add-on. |
 | Grid Planner | Ship list and your cargo plan including the ship, in `AddonData\GridPlanr\`. |
 | Life Signs | Only settings and two warning tones. Your vital signs are not stored. |
 | MouseMover | Settings only. |
-| Omnia | Search index, details and images in `Omnia\`. Also what you put into or took out of station storage and crates, according to the game log. The list stays on your PC and can be switched off in the launcher. |
+| Omnia | Search index, details and images in `Omnia\`, plus the English texts of the game and the speech package if you load it (can be deleted in the same window). Also what you put into or took out of station storage and crates, according to the game log. The list stays on your PC and can be switched off in the launcher. |
 | OreScout | Cache of the mining data. |
 | OrgaStorage | The device token in `OrgaStorage\`, DPAPI-encrypted under your Windows user, never in `settings.json`. |
-| QuickSheets | Settings only. Your maps are images you put in its `sheets` folder. |
+| QuickSheets | Settings only. Your maps are images you put in `QuickSheets\Karten\`. Maps from the add-on's old `sheets` folder are copied there. |
 | Ready Timer | Your pickup slips: type, time, what and where, in `ReadyTimer\`. |
 | RepTracker | Contracts, contractors and reputation, plus the images of the last measurement, in `RepTracker\`. One of them can show your whole screen. |
 | Ship Voices | The ships you have flown, with voice, volume and switched-off messages, in `settings.json`. You can remove any ship from the list in the add-on. |
@@ -205,12 +229,19 @@ Paths without a drive are below `%AppData%\SCOverlay\`. Unless stated otherwise,
 
 ### What else you should know
 
-- **CitizenHauler sends only when you submit a price report.** Terminal, commodity, prices and stock then go to UEXCorp, together with your UEXCorp token and secret key and, if you took one, a photo. The photo shows the **whole screen**, not just the terminal; the overlay is hidden first. Check what else is visible. Live data is not sent to UEXCorp. UEXCorp's own terms apply to what you submit.
+- **CitizenHauler sends only when you submit a price report or cargo contracts.** With a price report, terminal, commodity, prices and stock go to UEXCorp, together with your UEXCorp token and secret key and, if you took one, a photo. The photo shows the **whole screen**, not just the terminal; the overlay is hidden first. Check what else is visible. Live data is not sent to UEXCorp. UEXCorp's own terms apply to what you submit.
+- **CitizenHauler reads cargo contracts from the screen when you press the key.** It captures the screen with the game and reads the text on it. The picture stays on your PC and is not saved, only the contract it read. It reads your rank and the measured reputation from the files of RepTracker on the same PC.
+- **Cargo contracts go to the website only when you click "Send".** It then sends the name, company, rank, places, SCU, pay, goods, possible blueprints and measured reputation of the contracts and your SCOverlay account to `scoverlay.it-en.ch`. Pictures and live data are not sent. I check every contract before others see it, and I see your account name when I do, including in a Discord message. Other users do not. Rejected contracts are deleted after 90 days. When you open the "Contracts" tab, CitizenHauler loads the approved contracts of other players at most once a day and, if you have sent any, the status of your own.
+- **Where the list of cargo contracts comes from.** It is included with the add-on and is not loaded from the internet. Details from `star-citizen.wiki`, pay from SCMDB (`scmdb.net`, licence CC BY-NC-ND 4.0).
 - **OrgaStorage is made for sharing.** What you write into a table is stored on `scoverlay.it-en.ch` and visible to the members of your org. Pairing sends a one-time code and the name of your PC to the server. The server stores tables, memberships and paired devices. Do not write anything the others should not see. If you delete a table, the server currently only marks it as deleted and stops showing it. If you want the data removed for good, use one of the contacts in section 7.
 - **Images in Omnia and Workbench** come from community sites. Those sites see your IP address and which image is loaded. An entry from your live data or your storage only loads by itself in Omnia if you switched on "Load details and images automatically". Omnia asks you once; until then, and if you say no, it only loads when you click.
 - **Grid Planner** always loads the whole public ship list. Which ship you fly and where you are is not sent.
 - **Ship Workshop** asks `api.star-citizen.wiki` for the ship you search. That server sees the name of the ship and your IP address. "My ship" loads the whole public ship list, finds your ship on your PC and writes its name into the search box. It is sent to the server only when you press "Search" yourself.
 - **Ship Voices** plays ready-made recordings that come with the add-on. The voices are computer-generated, no real person was imitated. It does not listen and needs no microphone. If the diagnostic log is on, it records for each message what the ship showed at that moment, such as speed and hull condition, but not your name or location.
+- **Omnia and your microphone.** Voice search is off by default. If you switch it on, Omnia opens your microphone after you press the key and right after it asks you something, until you pause. If you also switch on "Hey Omnia", the microphone stays open while Star Citizen is running or Omnia is on screen. The sound is processed on your PC, is not stored and is not sent anywhere. Omnia loads the entry it found from my website, as it does when you click one.
+- **Omnia's speech package.** Listening and reading aloud need a speech package (about 350 MB in total). Omnia only downloads it when you click "Load now", straight from Hugging Face. Hugging Face sees your IP address when you do. Omnia checks every file against a fixed checksum. Reading aloud happens on your PC with a computer voice, the text is not sent anywhere.
+- **Game texts in Omnia** appear in the language of SCOverlay. If the English ones are missing, Omnia reads them once per game version from `Data.p4k`. The file is only read, and none of it is sent anywhere.
+- **Cinematic Arrival** remembers when you were last at a station or in a city, so it can show "last visit 3 days ago". It makes no internet connection. The melodies are computer-generated and come with the add-on.
 - **Wingman** works only while it is enabled and starts disabled on every launch. If the diagnostic log is on, it also contains the player ID of whoever shared a contract.
 - **MouseMover** reads keyboard, mouse and joystick *state* to detect idleness; nothing is recorded.
 - **Risk for your game account:** Wingman and MouseMover send input without a key press from you. Cloud Imperium Games may regard that as prohibited automation. Whether you use them is your decision.
@@ -230,6 +261,8 @@ Reports about add-ons are welcome in all of these places too. SCOverlay is a spa
 
 ## 8. History of this document
 
+- 30 December 2026: added speech and game texts in Omnia.
+- 30 December 2026: version 0.1.2.0. Backup of settings and add-on data, copies of the in-game key bindings, settings and characters, weekly backup if you want it, deleting old shaders, starting the RSI Launcher, a warning about missing joysticks, load and last balance in the overview. New: Cinematic Arrival. Uninstalling asks whether your data should go. Your own QuickSheets maps are kept in the data folder. Workbench also reads `global.ini` and `build_manifest.id`. Six add-ons now have the same English name in both languages. The website is now `scoverlay.com`; the add-ons keep using `scoverlay.it-en.ch` for now.
 - 28 December 2026: added Ship Voices.
 - 28 December 2026: version 0.1.1.0. Game texts in English and German including writing to the game folder, names of the donors in the launcher, more live data on vehicle and flight, storage in Omnia.
 - 28 December 2026: added Ship Workshop.

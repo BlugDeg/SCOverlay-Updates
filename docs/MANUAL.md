@@ -41,7 +41,7 @@
 
 ## 1. Install and first start
 
-1. Download the installer: **https://scoverlay.it-en.ch/download/core**
+1. Download the installer: **https://scoverlay.com/download/core**
 2. Run it. Windows warns you because it is not signed: *More info → Run anyway*. If you want to check the file first, the steps are in [Security and privacy](../SECURITY.md).
 3. Start SCOverlay. The first time, a **tour** shows what there is. It takes about a minute. You choose the language on the first page and your addons on the last one.
 4. If SCOverlay does not find the Star Citizen folder, the overview says "Game folder missing". Click **Set game folder** and choose the folder `LIVE`. Some addons need it to read your game.
@@ -66,12 +66,17 @@ The launcher opens when you start SCOverlay. When you close it, SCOverlay keeps 
 
 | Page | What you find there |
 |---|---|
-| **Overview** | Whether everything is ready, questions and notes from addons, updates, important hotkeys |
+| **Overview** | What is ready and what is missing, with a button next to it. Also questions and notes from addons, updates, important hotkeys |
 | **My addons** | Switch on and off, set up (gear), remove |
 | **Gallery** | New addons |
 | **News** | What changed |
+| **Language & info** | XP, blueprints and component details in the texts of the game |
+| **Game setup** | Game folder, RSI Launcher, live data, restore your in-game key bindings, delete old shaders |
 | **Hotkeys** | All hotkeys at a glance |
-| **Settings** | All settings of SCOverlay |
+| **Backup** | Save settings and addon data to one file and restore them. Passwords are left out |
+| **Settings** | Look, language and start of SCOverlay |
+
+At the bottom left, **RSI Launcher** starts the launcher of Star Citizen.
 
 <kbd>Ctrl</kbd> + <kbd>K</kbd> searches addons, settings and hotkeys.
 
@@ -79,12 +84,11 @@ The launcher opens when you start SCOverlay. When you close it, SCOverlay keeps 
 
 <p align="center"><img src="../assets/manual/settings-en.png" alt="Settings in the launcher" width="720"></p>
 
-- **Star Citizen:** game folder and live data (see [section 6](#6-live-data-from-the-game)).
 - **Overlay:** colours, size of the bar and the windows. **Show overlay** brings the real overlay to the front, so you see what happens while you adjust it.
 - **SCOverlay:** language, start with Windows, what opens on start, speaker for sounds.
 - **Help:** tour, report a problem, log, data folder, exit SCOverlay.
 
-Everything applies immediately.
+Everything applies immediately. Game folder and live data (see [section 6](#6-live-data-from-the-game)) are under **Game setup**.
 
 ## 4. The overlay
 
@@ -111,9 +115,9 @@ If a change needs a restart of SCOverlay, the launcher says so and offers **Rest
 
 ## 6. Live data from the game
 
-Since Alpha 5.0, Star Citizen can share data with programs on your PC. Addons then know your place, your ship, your balance and the mission you track. **This is optional.** Flight Log, Life Signs and Ship Voices need it, all others work without it.
+Since Alpha 5.0, Star Citizen can share data with programs on your PC. Addons then know your place, your ship, your balance and the mission you track. **This is optional.** Flight Log, Life Signs, Ship Voices and Cinematic Arrival need it, all others work without it.
 
-1. In SCOverlay, open **Settings → Connect to the game → Set up**. The guide is there.
+1. In SCOverlay, open **Game setup → Connect to the game → Set up**. The guide is there.
 2. In the game, open the options, tab **"Comms, FOIP, VR & Head Tracking"**.
 3. Set **Local Services Access** to **Local Only** and **Game Telemetry** to **Yes**.
 4. Leave **Game Telemetry Actions** off. SCOverlay only reads.
@@ -129,19 +133,20 @@ These are the default hotkeys. You change them with the gear of the addon.
 
 | Addon | What it does | Hotkey |
 |---|---|---|
-| **Omnia** | One search box for all of Star Citizen: places, ships, goods, gear, blueprints, missions and prices. Works offline too. | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>L</kbd>, <kbd>Shift</kbd> + <kbd>F5</kbd> |
+| **Omnia** | One search box for all of Star Citizen: places, ships, goods, gear, blueprints, missions and prices. Works offline too. If you like, ask with a key or "Hey Omnia" and have the answer read to you; to switch it on and for the guide: launcher, *My addons*, gear next to Omnia. | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>L</kbd>, <kbd>Shift</kbd> + <kbd>F5</kbd>, ask: <kbd>Shift</kbd> + <kbd>F6</kbd> |
 | **OreScout** | Which ore is found where, and what the number on your scanner means. Marked ores in a small in-game display. | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>O</kbd> |
 | **Workbench** | All blueprints: what you need, what you get back when dismantling, which ones you own. | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>B</kbd> |
 | **ExecTimer** | When the Executive Hangar in Pyro is open and for how long, with an alert beforehand. | from the bar |
 | **RepTracker** | Measures the reputation bar on the screen and shows how many missions are missing for the next rank. | <kbd>Shift</kbd> + <kbd>PageUp</kbd> |
 | **CitizenHauler** | Trade routes for your cargo space and your money, from buying to selling. Prices from UEXCorp. | <kbd>Shift</kbd> + <kbd>F9</kbd> |
-| **Grid-Planer / Grid Planner (new)** | Where every box goes in your cargo hold, sorted by stop. | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>K</kbd> |
-| **Schiffswerkstatt / Ship Workshop (new)** | Compares weapons, shields and drives for your ship and shows what an upgrade costs. | from the bar |
+| **Grid Planner (new)** | Where every box goes in your cargo hold, sorted by stop. | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>K</kbd> |
+| **Ship Workshop (new)** | Compares weapons, shields and drives for your ship and shows what an upgrade costs. | from the bar |
+| **Cinematic Arrival (new)** | Shows the name big like in a movie when you arrive at a station or in a city, with a melody. Needs the live data. | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>A</kbd> |
 | **Ship Voices (new)** | Gives each ship its own voice that warns you. 20 personalities. Needs the live data. | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>V</kbd> |
-| **Flugbuch / Flight Log (new)** | Keeps a record of your session: earnings, ships, places and missions. Needs the live data. | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>F</kbd> |
-| **Crew-Kasse / Crew Split (new)** | Splits your group's earnings and tells you who sends how much to whom. | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>U</kbd> |
-| **Abholbereit / Ready Timer (new)** | Tells you when crafting, ship or refinery are done. You type in the remaining time. | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>T</kbd> |
-| **Lebenszeichen / Life Signs (new)** | Warns you before oxygen, health, temperature, drink or food run low. Needs the live data. | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>H</kbd> |
+| **Flight Log (new)** | Keeps a record of your session: earnings, ships, places and missions. Needs the live data. | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>F</kbd> |
+| **Crew Split (new)** | Splits your group's earnings and tells you who sends how much to whom. | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>U</kbd> |
+| **Ready Timer (new)** | Tells you when crafting, ship or refinery are done. You type in the remaining time. | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>T</kbd> |
+| **Life Signs (new)** | Warns you before oxygen, health, temperature, drink or food run low. Needs the live data. | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>H</kbd> |
 | **QuickSheets** | Your own maps and guides over the game, sorted like a card index. | from the bar |
 | **OrgaStorage** | Shared tables for your organisation. Needs an account on the website, where the tables are stored. | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>G</kbd> |
 | **Wingman** | Accepts missions your party shares. Presses a key in the game to do so. | <kbd>Shift</kbd> + <kbd>Ü</kbd> |
@@ -154,7 +159,7 @@ These are the default hotkeys. You change them with the gear of the addon.
 
 - **QuickSheets:** put your own pictures (`.png`, `.jpg`) into the folder for sheets, one click in the addon opens it. Each subfolder becomes a tab. If a picture is named like a place, for example `Lorville.png`, it comes first there with live data.
 - **ExecTimer:** the cycle shifts with patches and server restarts. The addon syncs it over the internet.
-- **OrgaStorage:** connect the addon once with your account on the website. You enter the code at https://scoverlay.it-en.ch/verbinden.
+- **OrgaStorage:** connect the addon once with your account on the website. You enter the code at https://scoverlay.com/verbinden.
 - **Workbench:** it reads which blueprints you own from the game log on your PC, so the list may be incomplete.
 - **Ready Timer:** the game does not tell when something is done. You type in the time from the terminal, for example "2h 15m".
 - **Wingman and MouseMover:** both send input. Cloud Imperium Games may regard that as forbidden automation. Whether you use them is up to you. Wingman is switched off after every start.
@@ -178,10 +183,13 @@ Switch on the Scroll Lock key under **Hotkeys** and press <kbd>Scroll Lock</kbd>
 When moving to 0.1 this is on purpose, see [section 2](#2-coming-from-an-older-version). Later: an addon that does not start is listed in the overview. Remove it and add it again from the Gallery.
 
 **I play on the PTU or moved the game.**
-**Settings → Star Citizen folder → Change.**
+**Game setup → Star Citizen folder → Change.**
 
 **No live data arrives.**
-**Settings → Read live data** says why.
+**Game setup → Read live data** says why.
+
+**My in-game keys are gone after a patch.**
+The launcher notices and asks. A click on **Restore** writes your last bindings back; Star Citizen has to be closed for that.
 
 **Where is my data?**
 **Settings → Data folder → Open.** It is `%appdata%\SCOverlay`.
