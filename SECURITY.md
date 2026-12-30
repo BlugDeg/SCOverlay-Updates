@@ -16,8 +16,8 @@ SCOverlay is an independent fan project. It is neither endorsed nor supported by
 | Are release hashes published? | **Yes.** Every release of the core and of every add-on is published with its SHA-256 through the update API, and the client verifies that hash before it extracts anything. |
 | Does SCOverlay send usage data, crash reports or analytics? | **No.** The application sends no usage data, no identifiers and no hardware information. When it asks for updates and news, however, the server sees and logs the IP address; see section 2. |
 | Does SCOverlay read live data from the game? | **Only if you turn it on.** It stays on your PC. See section 4. |
-| Can an add-on send something I enter to the internet? | **Two can, both only when you use them for that:** OrgaStorage (shared tables) and CitizenHauler (price reports to UEXCorp, cargo contracts to our website). See section 6. |
-| Is an account required? | **No.** OrgaStorage can be paired with a website account, and price reports in CitizenHauler need an account at UEXCorp. To send cargo contracts you sign in with your SCOverlay account. All of this is optional. |
+| Can an add-on send something I enter to the internet? | **Three can, all only when you use them for that:** OrgaStorage (shared tables), CitizenHauler (price reports to UEXCorp, cargo contracts to our website) and Workbench (blueprints to our website). See section 6. |
+| Is an account required? | **No.** OrgaStorage can be paired with a website account, and price reports in CitizenHauler need an account at UEXCorp. To send cargo contracts or blueprints you sign in with your SCOverlay account. All of this is optional. |
 | Has the code been independently audited? | **No**, and there are no plans for one. A donation-funded hobby project cannot pay for it. |
 | Are add-ons sandboxed or permission-gated? | **No.** See section 5. This is the most important limitation in this document. |
 
@@ -199,7 +199,7 @@ All add-ons below are in the Gallery as of the review date. Table 1 shows what a
 | Ship Voices | – | – | Vehicle with its condition, shields, fuel, flight values, warning lights and quantum travel; armistice; health | – | – |
 | Ship Workshop | `api.star-citizen.wiki`, only when you search, pick a result or press "My ship" | – | Vehicle | – | – |
 | Wingman | – | `Game.log` | – | Yes: presses the accept key and can bring the game to the foreground | – |
-| Workbench | `scoverlay.it-en.ch`; images on demand from `media.starcitizen.tools`, `cstone.space`, `cdn.star-citizen.wiki` | `Game.log` (incl. backups), `global.ini`, `build_manifest.id` | – | – | – |
+| Workbench | `scoverlay.it-en.ch`; to sign in, `scoverlay.com` opens in your browser; images on demand from `media.starcitizen.tools`, `cstone.space`, `cdn.star-citizen.wiki` | `Game.log` (incl. backups), `global.ini`, `build_manifest.id` | – | – | – |
 
 ### Table 2: what is stored on your PC
 
@@ -225,7 +225,7 @@ Paths without a drive are below `%AppData%\SCOverlay\`. Unless stated otherwise,
 | Ship Voices | The ships you have flown, with voice, volume and switched-off messages, in `settings.json`. You can remove any ship from the list in the add-on. |
 | Ship Workshop | Upgrades you save, per ship, in `settings.json`. |
 | Wingman | Settings only. |
-| Workbench | Which blueprints you own, derived from your logs, and images. |
+| Workbench | Which blueprints you own, derived from your logs, and images. Also your parts list, the material stock you enter, your own blueprints and the approved ones of other players. Your website sign-in is stored encrypted in `Konto\geraet.dat`. |
 
 ### What else you should know
 
@@ -233,6 +233,7 @@ Paths without a drive are below `%AppData%\SCOverlay\`. Unless stated otherwise,
 - **CitizenHauler reads cargo contracts from the screen when you press the key.** It captures the screen with the game and reads the text on it. The picture stays on your PC and is not saved, only the contract it read. It reads your rank and the measured reputation from the files of RepTracker on the same PC.
 - **Cargo contracts go to the website only when you click "Send".** It then sends the name, company, rank, places, SCU, pay, goods, possible blueprints and measured reputation of the contracts and your SCOverlay account to `scoverlay.it-en.ch`. Pictures and live data are not sent. I check every contract before others see it, and I see your account name when I do, including in a Discord message. Other users do not. Rejected contracts are deleted after 90 days. When you open the "Contracts" tab, CitizenHauler loads the approved contracts of other players at most once a day and, if you have sent any, the status of your own.
 - **Where the list of cargo contracts comes from.** It is included with the add-on and is not loaded from the internet. Details from `star-citizen.wiki`, pay from SCMDB (`scmdb.net`, licence CC BY-NC-ND 4.0).
+- **Workbench sends only when you submit a blueprint.** It then sends what you entered in the form, your SCOverlay account and whether the name appears in your game log to `scoverlay.it-en.ch`. The log itself and live data are not sent. I check every blueprint before others see it, and I see your account name when I do, including in a Discord message. Other users do not. Rejected blueprints are deleted after 90 days. When you open it, Workbench loads the approved blueprints of other players and, if you have sent any, the status of your own.
 - **OrgaStorage is made for sharing.** What you write into a table is stored on `scoverlay.it-en.ch` and visible to the members of your org. Pairing sends a one-time code and the name of your PC to the server. The server stores tables, memberships and paired devices. Do not write anything the others should not see. If you delete a table, the server currently only marks it as deleted and stops showing it. If you want the data removed for good, use one of the contacts in section 7.
 - **Images in Omnia and Workbench** come from community sites. Those sites see your IP address and which image is loaded. An entry from your live data or your storage only loads by itself in Omnia if you switched on "Load details and images automatically". Omnia asks you once; until then, and if you say no, it only loads when you click.
 - **Grid Planner** always loads the whole public ship list. Which ship you fly and where you are is not sent.
@@ -262,6 +263,7 @@ Reports about add-ons are welcome in all of these places too. SCOverlay is a spa
 ## 8. History of this document
 
 - 30 December 2026: added speech and game texts in Omnia.
+- 31 December 2026: Workbench 0.1.4.0. You can add and submit blueprints, and it stores a parts list with your stock.
 - 30 December 2026: version 0.1.2.0. Backup of settings and add-on data, copies of the in-game key bindings, settings and characters, weekly backup if you want it, deleting old shaders, starting the RSI Launcher, a warning about missing joysticks, load and last balance in the overview. New: Cinematic Arrival. Uninstalling asks whether your data should go. Your own QuickSheets maps are kept in the data folder. Workbench also reads `global.ini` and `build_manifest.id`. Six add-ons now have the same English name in both languages. The website is now `scoverlay.com`; the add-ons keep using `scoverlay.it-en.ch` for now.
 - 28 December 2026: added Ship Voices.
 - 28 December 2026: version 0.1.1.0. Game texts in English and German including writing to the game folder, names of the donors in the launcher, more live data on vehicle and flight, storage in Omnia.
