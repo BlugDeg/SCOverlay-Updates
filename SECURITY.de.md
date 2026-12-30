@@ -210,8 +210,8 @@ Pfade ohne Laufwerk liegen unter `%AppData%\SCOverlay\`. Wo nichts anderes steht
 | BetterPicture | Deine Bilder im Windows-Ordner *Bilder* unter `BetterPicture`; Einstellungen und Daten des Editors unter `AddonData\`. |
 | Cinematic Arrival | Den Zeitpunkt deines letzten Besuchs je Station oder Stadt, höchstens 400 Orte, im Klartext in `settings.json`. Das ist anfangs eingeschaltet. Im Launcher kannst du es ausschalten und die Orte löschen. |
 | CitizenHauler | Verlauf, Favoriten, gelesene Frachtaufträge und die freigegebenen Aufträge anderer Spieler in `AddonData\CitizenHauler\`; deine Anmeldung bei der Website verschlüsselt in `Konto\geraet.dat`; Preise und Terminalfotos im Ordner des Addons. **UEXCorp-Token und Secret Key liegen im Klartext in `settings.json`.** |
-| Crew Split | Die Namen und Beträge, die du eintippst, in `CrewSplit\`. |
-| ExecTimer | Zwischenspeicher des Hangar-Zyklus. |
+| Crew Split | Die Namen und Beträge, die du eintippst, in `CrewSplit\`. Teilst du nach Zeit, auch wie lange jede Person dabei war. |
+| ExecTimer | Zwischenspeicher des Hangar-Zyklus; in `settings.json`, welche Boards du abgehakt und welche Uhren du gestartet hast. |
 | Flight Log | Eine Datei je Spielsitzung in `FlightLog\`, Klartext: Zeiten, Schiffe, Orte, verfolgte Aufträge, Tode und Änderungen am Kontostand. Dein Charaktername wird nicht gespeichert. Es fragt dich vor der ersten Aufzeichnung. Du kannst einzelne oder alle Sitzungen im Addon löschen. |
 | Grid Planner | Schiffsliste und dein Ladeplan samt Schiff in `AddonData\GridPlanr\`. |
 | Life Signs | Nur Einstellungen und zwei Warntöne. Deine Vitalwerte werden nicht gespeichert. |
@@ -262,6 +262,7 @@ Meldungen zu Addons sind überall ebenfalls willkommen. SCOverlay ist ein Projek
 
 ## 8. Änderungen an diesem Dokument
 
+- 31. Dezember 2026: Crew Split speichert beim Teilen nach Zeit die Dauer je Person, ExecTimer die abgehakten Boards und laufenden Uhren.
 - 30. Dezember 2026: Sprache und Spieltexte in Omnia ergänzt.
 - 31. Dezember 2026: Workbench 0.1.4.0. Du kannst Baupläne eintragen und einreichen, und es speichert eine Stückliste mit deinem Vorrat.
 - 30. Dezember 2026: Fassung 0.1.2.0. Sicherung von Einstellungen und Addon-Daten, Kopien der Tastenbelegung im Spiel, Einstellungen und Figuren, wöchentliches Sichern auf Wunsch, Löschen alter Shader, Start des RSI Launchers, Warnung bei fehlenden Joysticks, Auslastung und letzter Kontostand in der Übersicht. Neu: Cinematic Arrival. Die Deinstallation fragt, ob deine Daten weg sollen. Eigene Karten von QuickSheets liegen im Datenordner. Workbench liest zusätzlich `global.ini` und `build_manifest.id`. Sechs Addons heissen jetzt in beiden Sprachen gleich (Abholbereit: Ready Timer, Crew-Kasse: Crew Split, Flugbuch: Flight Log, Grid-Planer: Grid Planner, Lebenszeichen: Life Signs, Schiffswerkstatt: Ship Workshop). Die Website heisst neu `scoverlay.com`, die Addons benutzen vorerst weiter `scoverlay.it-en.ch`.

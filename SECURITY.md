@@ -210,8 +210,8 @@ Paths without a drive are below `%AppData%\SCOverlay\`. Unless stated otherwise,
 | BetterPicture | Your pictures in the Windows *Pictures* folder under `BetterPicture`; settings and editor data under `AddonData\`. |
 | Cinematic Arrival | The time of your last visit to each station or city, at most 400 places, in plain text in `settings.json`. This is on at first. You can turn it off and delete the places in the launcher. |
 | CitizenHauler | History, favourites, cargo contracts it has read and the approved contracts of other players in `AddonData\CitizenHauler\`; your website sign-in, encrypted, in `Konto\geraet.dat`; prices and terminal photos in the add-on's folder. **The UEXCorp token and secret key are stored as plain text in `settings.json`.** |
-| Crew Split | The names and amounts you type in, in `CrewSplit\`. |
-| ExecTimer | Cache of the hangar cycle. |
+| Crew Split | The names and amounts you type in, in `CrewSplit\`. If you split by time, also how long each person was there. |
+| ExecTimer | Cache of the hangar cycle; in `settings.json`, which boards you ticked and which clocks you started. |
 | Flight Log | One file per play session in `FlightLog\`, plain text: times, ships, places, tracked contracts, deaths and balance changes. Your character name is not stored. It asks you before the first recording. You can delete single sessions or all of them in the add-on. |
 | Grid Planner | Ship list and your cargo plan including the ship, in `AddonData\GridPlanr\`. |
 | Life Signs | Only settings and two warning tones. Your vital signs are not stored. |
@@ -262,6 +262,7 @@ Reports about add-ons are welcome in all of these places too. SCOverlay is a spa
 
 ## 8. History of this document
 
+- 31 December 2026: when you split by time, Crew Split stores the duration per person; ExecTimer stores the ticked boards and running clocks.
 - 30 December 2026: added speech and game texts in Omnia.
 - 31 December 2026: Workbench 0.1.4.0. You can add and submit blueprints, and it stores a parts list with your stock.
 - 30 December 2026: version 0.1.2.0. Backup of settings and add-on data, copies of the in-game key bindings, settings and characters, weekly backup if you want it, deleting old shaders, starting the RSI Launcher, a warning about missing joysticks, load and last balance in the overview. New: Cinematic Arrival. Uninstalling asks whether your data should go. Your own QuickSheets maps are kept in the data folder. Workbench also reads `global.ini` and `build_manifest.id`. Six add-ons now have the same English name in both languages. The website is now `scoverlay.com`; the add-ons keep using `scoverlay.it-en.ch` for now.
