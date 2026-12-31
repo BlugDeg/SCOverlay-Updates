@@ -187,7 +187,7 @@ All add-ons below are in the Gallery as of the review date. Table 1 shows what a
 | Crew Split | – | – | – | – | – |
 | ExecTimer | `scoverlay.it-en.ch` | – | Location (star system only) | – | – |
 | Flight Log | – | – | Balance, vehicle, location, tracked contract, death and incapacitation; character name in memory only | – | – |
-| Grid Planner | `api.star-citizen.wiki`, only when you press "Load ships" | – | Vehicle, location | – | – |
+| Grid Planner | `scoverlay.com`, only when you press "Load ships" | – | Vehicle, location | – | – |
 | Life Signs | – | – | Vital signs, events | – | – |
 | MouseMover | – | – | – | Yes: moves the mouse when you are idle | – |
 | Omnia | `scoverlay.it-en.ch`; images on demand from `media.starcitizen.tools`, `cstone.space`, `cdn.star-citizen.wiki`; the speech package from `huggingface.co` and its download servers, only if you press "Load now" | `global.ini`, `Data.p4k`, `Game.log` (incl. backups) | Location, vehicle | – | – |
@@ -197,7 +197,7 @@ All add-ons below are in the Gallery as of the review date. Table 1 shows what a
 | Ready Timer | – | – | Location, tracked contract | – | – |
 | RepTracker | – | `Game.log`, `global.ini` | Tracked contract | – | Yes, when you measure a reputation bar |
 | Ship Voices | – | – | Vehicle with its condition, shields, fuel, flight values, warning lights and quantum travel; armistice; health | – | – |
-| Ship Workshop | `api.star-citizen.wiki`, only when you search, pick a result or press "My ship" | – | Vehicle | – | – |
+| Ship Workshop | `scoverlay.com`, only when you search, press "My ship" or open "Opponent" | – | Vehicle | – | – |
 | Wingman | – | `Game.log` | – | Yes: presses the accept key and can bring the game to the foreground | – |
 | Workbench | `scoverlay.it-en.ch`; to sign in, `scoverlay.com` opens in your browser; images on demand from `media.starcitizen.tools`, `cstone.space`, `cdn.star-citizen.wiki` | `Game.log` (incl. backups), `global.ini`, `build_manifest.id` | – | – | – |
 
@@ -223,7 +223,7 @@ Paths without a drive are below `%AppData%\SCOverlay\`. Unless stated otherwise,
 | Ready Timer | Your pickup slips: type, time, what and where, in `ReadyTimer\`. |
 | RepTracker | Contracts, contractors and reputation, plus the images of the last measurement, in `RepTracker\`. One of them can show your whole screen. |
 | Ship Voices | The ships you have flown, with voice, volume and switched-off messages, in `settings.json`. You can remove any ship from the list in the add-on. |
-| Ship Workshop | Upgrades you save, per ship, in `settings.json`. |
+| Ship Workshop | Upgrades you save, per ship, in `settings.json`. The public lists of ships and parts in `AddonData\ShipWorkshop\`. |
 | Wingman | Settings only. |
 | Workbench | Which blueprints you own, derived from your logs, and images. Also your parts list, the material stock you enter, your own blueprints and the approved ones of other players. Your website sign-in is stored encrypted in `Konto\geraet.dat`. |
 
@@ -236,8 +236,8 @@ Paths without a drive are below `%AppData%\SCOverlay\`. Unless stated otherwise,
 - **Workbench sends only when you submit a blueprint.** It then sends what you entered in the form, your SCOverlay account and whether the name appears in your game log to `scoverlay.it-en.ch`. The log itself and live data are not sent. I check every blueprint before others see it, and I see your account name when I do, including in a Discord message. Other users do not. Rejected blueprints are deleted after 90 days. When you open it, Workbench loads the approved blueprints of other players and, if you have sent any, the status of your own.
 - **OrgaStorage is made for sharing.** What you write into a table is stored on `scoverlay.it-en.ch` and visible to the members of your org. Pairing sends a one-time code and the name of your PC to the server. The server stores tables, memberships and paired devices. Do not write anything the others should not see. If you delete a table, the server currently only marks it as deleted and stops showing it. If you want the data removed for good, use one of the contacts in section 7.
 - **Images in Omnia and Workbench** come from community sites. Those sites see your IP address and which image is loaded. An entry from your live data or your storage only loads by itself in Omnia if you switched on "Load details and images automatically". Omnia asks you once; until then, and if you say no, it only loads when you click.
-- **Grid Planner** always loads the whole public ship list. Which ship you fly and where you are is not sent.
-- **Ship Workshop** asks `api.star-citizen.wiki` for the ship you search. That server sees the name of the ship and your IP address. "My ship" loads the whole public ship list, finds your ship on your PC and writes its name into the search box. It is sent to the server only when you press "Search" yourself.
+- **Grid Planner** always loads the whole public list of cargo bays from my website. Which ship you fly and where you are is not sent.
+- **Ship Workshop** loads the whole public lists of ships and parts from my website, at most every two hours, and searches them on your PC. Neither the ship you search for nor the one you fly is sent. The values originally come from star-citizen.wiki; your PC no longer contacts that server.
 - **Ship Voices** plays ready-made recordings that come with the add-on. The voices are computer-generated, no real person was imitated. It does not listen and needs no microphone. If the diagnostic log is on, it records for each message what the ship showed at that moment, such as speed and hull condition, but not your name or location.
 - **Omnia and your microphone.** Voice search is off by default. If you switch it on, Omnia opens your microphone after you press the key and right after it asks you something, until you pause. If you also switch on "Hey Omnia", the microphone stays open while Star Citizen is running or Omnia is on screen. The sound is processed on your PC, is not stored and is not sent anywhere. Omnia loads the entry it found from my website, as it does when you click one.
 - **Omnia's speech package.** Listening and reading aloud need a speech package (about 350 MB in total). Omnia only downloads it when you click "Load now", straight from Hugging Face. Hugging Face sees your IP address when you do. Omnia checks every file against a fixed checksum. Reading aloud happens on your PC with a computer voice, the text is not sent anywhere.
@@ -262,6 +262,7 @@ Reports about add-ons are welcome in all of these places too. SCOverlay is a spa
 
 ## 8. History of this document
 
+- 31 December 2026: Ship Workshop 0.2.1.0 and Grid Planner 0.1.1.0 load their lists from `scoverlay.com` instead of `api.star-citizen.wiki`. Ship Workshop searches on your PC, keeps the lists there and also loads them when you open "Opponent".
 - 31 December 2026: when you split by time, Crew Split stores the duration per person; ExecTimer stores the ticked boards and running clocks.
 - 30 December 2026: added speech and game texts in Omnia.
 - 31 December 2026: Workbench 0.1.4.0. You can add and submit blueprints, and it stores a parts list with your stock.
