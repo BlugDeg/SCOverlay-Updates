@@ -1,6 +1,6 @@
 # Sicherheit und Datenschutz
 
-*Stand: 30. Dezember 2026, geprüft gegen SCOverlay 0.1.2.0. English version: [SECURITY.md](SECURITY.md).*
+*Stand: 31. Dezember 2026, geprüft gegen SCOverlay 0.1.2.0. English version: [SECURITY.md](SECURITY.md).*
 
 SCOverlay ist ein kostenloses, spendenfinanziertes Desktop-Overlay für Star Citizen, geschrieben von einer Person. Der Kern ist nicht quelloffen. Dieses Dokument richtet sich an Leute, die vernünftigerweise wissen wollen, was ein Programm ohne einsehbaren Quellcode auf ihrem Rechner tut, bevor sie es starten. Alles hier ist so formuliert, dass du es **selbst nachprüfen** kannst, mit einem Firewall-Protokoll, Process Monitor oder Wireshark; nichts hier verlangt, mir zu glauben.
 
@@ -187,7 +187,7 @@ Alle Addons unten stehen zum Prüfdatum in der Gallery. Tabelle 1 zeigt, worauf 
 | Crew Split | – | – | – | – | – |
 | ExecTimer | `scoverlay.it-en.ch` | – | Ort (nur das Sternsystem) | – | – |
 | Flight Log | – | – | Kontostand, Fahrzeug, Ort, verfolgter Auftrag, Tod und Bewusstlosigkeit; Charaktername nur im Arbeitsspeicher | – | – |
-| Grid Planner | `api.star-citizen.wiki`, nur wenn du „Schiffe laden" drückst | – | Fahrzeug, Ort | – | – |
+| Grid Planner | `scoverlay.com`, nur wenn du „Schiffe laden" drückst | – | Fahrzeug, Ort | – | – |
 | Life Signs | – | – | Vitalwerte, Ereignisse | – | – |
 | MouseMover | – | – | – | Ja: bewegt die Maus, wenn du untätig bist | – |
 | Omnia | `scoverlay.it-en.ch`; Bilder bei Bedarf von `media.starcitizen.tools`, `cstone.space`, `cdn.star-citizen.wiki`; das Sprachpaket von `huggingface.co` und dessen Download-Servern, nur wenn du „Jetzt laden" drückst | `global.ini`, `Data.p4k`, `Game.log` (inkl. Backups) | Ort, Fahrzeug | – | – |
@@ -197,7 +197,7 @@ Alle Addons unten stehen zum Prüfdatum in der Gallery. Tabelle 1 zeigt, worauf 
 | Ready Timer | – | – | Ort, verfolgter Auftrag | – | – |
 | RepTracker | – | `Game.log`, `global.ini` | verfolgter Auftrag | – | Ja, wenn du einen Rufbalken misst |
 | Ship Voices | – | – | Fahrzeug samt Zustand, Schilden, Treibstoff, Flugwerten, Warnlampen und Quantensprung; Waffenruhe; Gesundheit | – | – |
-| Ship Workshop | `api.star-citizen.wiki`, nur wenn du suchst, einen Treffer wählst oder „Mein Schiff" drückst | – | Fahrzeug | – | – |
+| Ship Workshop | `scoverlay.com`, nur wenn du suchst, „Mein Schiff" drückst oder „Gegner" öffnest | – | Fahrzeug | – | – |
 | Wingman | – | `Game.log` | – | Ja: drückt die Annahmetaste und kann das Spiel nach vorn holen | – |
 | Workbench | `scoverlay.it-en.ch`; zum Anmelden öffnet sich `scoverlay.com` im Browser; Bilder bei Bedarf von `media.starcitizen.tools`, `cstone.space`, `cdn.star-citizen.wiki` | `Game.log` (inkl. Backups), `global.ini`, `build_manifest.id` | – | – | – |
 
@@ -223,7 +223,7 @@ Pfade ohne Laufwerk liegen unter `%AppData%\SCOverlay\`. Wo nichts anderes steht
 | Ready Timer | Deine Abholscheine: Art, Zeit, was und wo, in `ReadyTimer\`. |
 | RepTracker | Aufträge, Auftraggeber und Ruf sowie die Bilder der letzten Messung in `RepTracker\`. Eines davon kann deinen ganzen Bildschirm zeigen. |
 | Ship Voices | Die Schiffe, die du geflogen bist, mit Stimme, Lautstärke und abgeschalteten Meldungen, in `settings.json`. Du kannst jedes Schiff im Addon aus der Liste nehmen. |
-| Ship Workshop | Umbauten, die du speicherst, je Schiff in `settings.json`. |
+| Ship Workshop | Umbauten, die du speicherst, je Schiff in `settings.json`. Die öffentlichen Listen der Schiffe und Teile in `AddonData\ShipWorkshop\`. |
 | Wingman | Nur Einstellungen. |
 | Workbench | Welche Baupläne du besitzt, abgeleitet aus deinen Logs, und Bilder. Dazu deine Stückliste, der Materialvorrat, den du einträgst, deine eigenen Baupläne und die freigegebenen anderer Spieler. Deine Anmeldung bei der Website liegt verschlüsselt in `Konto\geraet.dat`. |
 
@@ -236,8 +236,8 @@ Pfade ohne Laufwerk liegen unter `%AppData%\SCOverlay\`. Wo nichts anderes steht
 - **Workbench sendet nur, wenn du einen Bauplan einreichst.** Dann gehen die Angaben aus dem Formular, dein SCOverlay-Konto und die Angabe, ob der Name in deinem Spielprotokoll steht, an `scoverlay.it-en.ch`. Das Protokoll selbst und Live-Daten werden nicht gesendet. Ich prüfe jeden Bauplan, bevor andere ihn sehen, und sehe dabei deinen Kontonamen, auch in einer Nachricht in Discord. Andere Nutzer sehen ihn nicht. Abgelehnte Baupläne werden nach 90 Tagen gelöscht. Beim Öffnen lädt Workbench die freigegebenen Baupläne anderer Spieler und, wenn du schon gesendet hast, den Stand deiner eigenen.
 - **OrgaStorage ist zum Teilen da.** Was du in eine Tabelle schreibst, liegt auf `scoverlay.it-en.ch` und ist für die Mitglieder deiner Orga sichtbar. Beim Koppeln gehen ein Einmalcode und der Name deines PCs an den Server. Der Server speichert Tabellen, Mitgliedschaften und gekoppelte Geräte. Schreib nichts hinein, was die anderen nicht sehen sollen. Löschst du eine Tabelle, wird sie auf dem Server derzeit nur als gelöscht markiert und niemandem mehr gezeigt. Willst du die Daten endgültig entfernt haben, melde dich über einen Weg in Abschnitt 7.
 - **Bilder in Omnia und Workbench** kommen von Seiten der Community. Diese Seiten sehen dabei deine IP-Adresse und welches Bild geladen wird. Ein Eintrag aus deinen Live-Daten oder deinem Lager lädt in Omnia nur dann von selbst etwas nach, wenn du „Einzelheiten und Bilder automatisch laden" eingeschaltet hast. Omnia fragt dich einmal danach; vorher und bei Nein lädt es erst auf Klick.
-- **Grid Planner** lädt immer die ganze öffentliche Schiffsliste. Welches Schiff du fliegst und wo du bist, wird nicht gesendet.
-- **Ship Workshop** fragt `api.star-citizen.wiki` nach dem Schiff, das du suchst. Dieser Server sieht dabei den Namen des Schiffs und deine IP-Adresse. „Mein Schiff" lädt die ganze öffentliche Schiffsliste, sucht dein Schiff auf deinem PC heraus und schreibt den Namen ins Suchfeld. An den Server geht er erst, wenn du selbst auf „Suchen" drückst.
+- **Grid Planner** lädt immer die ganze öffentliche Liste der Laderäume von meiner Website. Welches Schiff du fliegst und wo du bist, wird nicht gesendet.
+- **Ship Workshop** lädt die ganzen öffentlichen Listen der Schiffe und Teile von meiner Website, höchstens alle zwei Stunden, und sucht darin auf deinem PC. Weder das gesuchte noch dein eigenes Schiff wird gesendet. Die Werte stammen ursprünglich von star-citizen.wiki, dein PC spricht diesen Server nicht mehr an.
 - **Ship Voices** spielt fertige Aufnahmen ab, die mit dem Addon kommen. Die Stimmen sind am Computer erzeugt, kein Mensch wurde nachgeahmt. Es hört nicht zu und braucht kein Mikrofon. Ist das Diagnoseprotokoll eingeschaltet, steht darin zu jeder Meldung, was das Schiff gerade anzeigte, zum Beispiel Tempo und Zustand der Hülle, aber nicht dein Name oder Ort.
 - **Omnia und dein Mikrofon.** Die Sprachsuche ist ab Werk aus. Schaltest du sie ein, öffnet Omnia dein Mikrofon nach einem Druck auf die Taste und direkt nach einer Rückfrage, bis du eine Pause machst. Schaltest du zusätzlich „Hey Omnia" ein, bleibt das Mikrofon offen, solange Star Citizen läuft oder Omnia zu sehen ist. Der Ton wird auf deinem PC verarbeitet, nicht gespeichert und nirgendwohin gesendet. Den gefundenen Eintrag lädt Omnia wie bei einem Klick von meiner Website.
 - **Sprachpaket von Omnia.** Zuhören und Vorlesen brauchen ein Sprachpaket (zusammen rund 350 MB). Omnia lädt es erst, wenn du auf „Jetzt laden" klickst, direkt von Hugging Face. Hugging Face sieht dabei deine IP-Adresse. Omnia prüft jede Datei anhand einer festen Prüfsumme. Vorgelesen wird auf deinem PC mit einer Computerstimme, der Text geht nirgendwohin.
@@ -262,6 +262,7 @@ Meldungen zu Addons sind überall ebenfalls willkommen. SCOverlay ist ein Projek
 
 ## 8. Änderungen an diesem Dokument
 
+- 31. Dezember 2026: Ship Workshop 0.2.1.0 und Grid Planner 0.1.1.0 laden ihre Listen von `scoverlay.com` statt von `api.star-citizen.wiki`. Ship Workshop sendet den Namen des gesuchten Schiffs nicht mehr und behält die Listen auf deinem PC.
 - 31. Dezember 2026: Crew Split speichert beim Teilen nach Zeit die Dauer je Person, ExecTimer die abgehakten Boards und laufenden Uhren.
 - 30. Dezember 2026: Sprache und Spieltexte in Omnia ergänzt.
 - 31. Dezember 2026: Workbench 0.1.4.0. Du kannst Baupläne eintragen und einreichen, und es speichert eine Stückliste mit deinem Vorrat.
