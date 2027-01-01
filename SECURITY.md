@@ -1,6 +1,6 @@
 # Security and Privacy
 
-*Last reviewed: 30 December 2026, against SCOverlay 0.1.2.0. Deutsche Fassung: [SECURITY.de.md](SECURITY.de.md).*
+*Last reviewed: 1 January 2027, against SCOverlay 0.1.3.0. Deutsche Fassung: [SECURITY.de.md](SECURITY.de.md).*
 
 SCOverlay is a free, donation-funded desktop overlay for Star Citizen, written by one person. Its core is closed source. This document is meant for people who, quite reasonably, want to know what a closed-source program does on their machine before they run it. Everything below is stated so that you can **verify it yourself** with a firewall log, Process Monitor or Wireshark; nothing here asks you to take my word for it.
 
@@ -39,7 +39,7 @@ Get-FileHash .\SCOverlay-Setup-0.1.0.0.exe -Algorithm SHA256
 
 Replace `core` with an add-on's product key (for example `wingman`, `orescout`, `omnia`) to check an add-on package.
 
-**When the app talks to the server.** At start (update check, then the broadcast message check), afterwards every two hours for updates and once a minute for the broadcast message (a tiny request with an ETag, answered with "nothing new" almost every time), and whenever the launcher or the Gallery shows the list of add-ons. If you open the donation page in the launcher, it loads the names of the donors. If you have chosen "English" or "Deutsch" under *Language & info*, it checks for new texts and mission values at start and every six hours (section 3). Everything is plain HTTPS `GET`; the core never sends a `POST`. **A download only starts after you trigger or confirm it.** Updates found while you are playing are only announced.
+**When the app talks to the server.** At start (update check, then the broadcast message check), afterwards every two hours for updates and once a minute for the broadcast message (a tiny request with an ETag, answered with "nothing new" almost every time), and whenever the launcher, the Gallery or an add-on needs the list of add-ons. If you open the donation page in the launcher, it loads the names of the donors. If you have chosen "English" or "Deutsch" under *Language & info*, it checks for new texts and mission values at start and every six hours (section 3). Everything is plain HTTPS `GET`; the core never sends a `POST`. **A download only starts after you trigger or confirm it.** Updates found while you are playing are only announced.
 
 **What a server sees.** As with any website, the other side sees your IP address and the time of the request. The core adds only the name of the program part (for example `SCOverlay-Updater/2.0`), no identifier of you or your PC. Both addresses sit behind Cloudflare, which passes the requests on.
 
@@ -49,7 +49,7 @@ Replace `core` with an add-on's product key (for example `wingman`, `orescout`, 
 
 ## 3. What the application does on your system
 
-Verified against the source of 0.1.2.0. If you find behaviour that is not listed here, that is a bug in either the software or this document and I want to know about it.
+Verified against the source of 0.1.3.0. If you find behaviour that is not listed here, that is a bug in either the software or this document and I want to know about it.
 
 ### Network
 
@@ -78,6 +78,7 @@ That is the complete list for the core. What individual add-ons contact is liste
 | `%AppData%\SCOverlay\spieltexte\` | Only with the game texts set up: the downloaded texts and mission values, your choices, a backup of the previous game texts, and which blueprints you own according to your game logs. |
 | `%AppData%\SCOverlay\spieltasten\` | Up to 20 copies of your in-game key bindings, so you can restore them after a patch. |
 | `%AppData%\SCOverlay\spielprofil\` | Copies of key bindings, settings, saved control profiles and characters from the game, at most ten earlier states. Without the live data password. |
+| `%AppData%\SCOverlay\usercfg\` | Only if you change something under *Graphics & FPS*: copies of your `user.cfg`, your earlier values from the game menu and your profiles. |
 | `%AppData%\SCOverlay\spielstand.json` | For the overview: average load of processor and graphics card in the last session, frames per second, the names of both parts and the graphics settings. With live data turned on, also your last balance in the game. |
 | `%AppData%\SCOverlay\sicherungen\` | Your previous state before a backup was restored. The last three at most. |
 | A file you choose | Only if you click "Save" or turn on the weekly backup: settings and add-on data as a zip. With "Export": keys, settings and characters from the game. |
@@ -86,9 +87,11 @@ That is the complete list for the core. What individual add-ons contact is liste
 | `%TEMP%` | Downloaded packages during an installation. |
 | `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` | **Only** if "Start with Windows" is on. The box for it is already ticked on the first installation; untick it if you do not want it. The entry is removed again when you turn it off in the launcher. |
 | `HKLM` and `HKCU`, `…\CurrentVersion\Uninstall` | Only read, to find the RSI Launcher on your PC. |
-| Your Star Citizen folder | The core asks where the game is installed so add-ons can read `Game.log` and the localization files. For "English" it also reads the English texts from `Data.p4k`. **It writes there only when you click: if you choose "English" or "Deutsch" under *Language & info*, or restore keys, settings or characters;** see below. |
+| Your Star Citizen folder | The core asks where the game is installed so add-ons can read `Game.log` and the localization files. For "English" it also reads the English texts from `Data.p4k`. **It writes there only when you click: if you choose "English" or "Deutsch" under *Language & info*, change something under *Graphics & FPS*, or restore keys, settings or characters;** see below. |
 
 **Game texts (*Language & info*).** This is off at first. If you choose "English" or "Deutsch", SCOverlay writes two files in your game folder: `global.ini` under `data\Localization\english\` or `data\Localization\german_(germany)\` with the texts and your info, and the entries `g_language` and `g_languageAudio` in `user.cfg`. Other lines in `user.cfg` stay unchanged. It never writes while the game is running and changes no program file of the game. It reads the English texts from `Data.p4k` on your PC; that file is only read, and nothing from it is sent. After a game patch it reads them again; until then new texts can be missing in the game, so let SCOverlay run once after a patch before you play. If another program has set up these texts, SCOverlay asks first. If you want your blueprints marked, it reads `Game.log` and its backups for that, only on your PC. "Original" restores what was there before. **Choose "Original" before you uninstall SCOverlay,** otherwise the changed texts stay in the game. The German translation is made by the community SC Deutsch, not by Cloud Imperium Games.
+
+**Graphics & FPS.** If you change something here, SCOverlay writes exactly that setting to `user.cfg` in your game folder. Settings that also exist in the game menu are changed one by one in the game's `attributes.xml`. Both happen only when you click, and never while the game is running. Before the first change it keeps the old values in its data folder; "As before SCOverlay" brings them back. It does not copy the live data password, which is stored in `attributes.xml`. It reads `Game.log` to show which lines the game rejects. None of this is sent anywhere.
 
 **In-game key bindings.** At start and after each play session, SCOverlay reads `user\client\0\Profiles\default\actionmaps.xml` in your game folder and keeps a copy if it changed. It is written back only when you click "Restore", and never while the game is running. The replaced state is kept as a copy as well. None of this is sent anywhere.
 
@@ -134,12 +137,14 @@ Since Alpha 5.0 the game can share selected data with programs on your own PC. S
 **What is read:**
 
 - character name, balance (aUEC) and CrimeStat
-- health, oxygen, hunger, thirst and body temperature
+- health, oxygen, hunger, thirst, body temperature, heart rate and intoxication
 - location, jurisdiction and armistice
-- your vehicle and seat mode
-- condition, shields, power, doors, landing gear, master mode, warning lights and countermeasures of your vehicle
-- fuel, speed, altitude, G-force and air density in flight
-- quantum travel: phase, destination and time to arrival
+- your vehicle, seat mode, role on board and whether you walk, float or sit
+- condition, shields, power, doors, landing gear, VTOL thrusters, lights, master mode, warning lights, countermeasures and weapons of your vehicle
+- fuel, speed, altitude, heading, G-force, flight assists and air density in flight
+- quantum travel: phase, preparation, destination, time and distance to arrival
+- surroundings: temperature, radiation, pressure, gravity and whether the air is breathable
+- state of the game: main menu, loading or in game, pause menu and game mode. Only if you also turn on "Game Telemetry Debug Info" in the game: frames per second, video memory, ping, packet loss, server speed and shard name
 - the contract you are currently tracking
 - events: spawned, died, revived, incapacitated, entered or left a seat
 
@@ -165,6 +170,7 @@ I would rather state that than imply a permission model that does not exist. Con
 
 - **Installing an add-on is trusting its author, fully.** The SHA-256 check only proves that you received the file the server published.
 - **What stands between a listing and your machine is the maintainer.** Every add-on in the Gallery is built and published by me from source I hold: BetterPicture was written by P-WHITE and is compiled by me from its source, all others are my own. There is no third-party add-on in the Gallery that I have not compiled myself. Add-on updates go through the same path, so a new version of an add-on does not reach anyone without passing through my hands.
+- **An add-on can suggest another one.** Through the host API, an add-on can have another add-on from the Gallery opened or installed. It is installed only after you say yes in a window of SCOverlay.
 - **Rule for the Gallery:** only add-ons whose source I can read and build get listed. If that changes, this document changes first.
 - The **Performance Watchdog** can unload an add-on that stalls the overlay. That is a performance feature, not a security boundary.
 - You can disable or remove an add-on in the launcher under *My addons*, or delete its folder under `%AppData%\SCOverlay\addons\` while SCOverlay is closed.
@@ -190,7 +196,7 @@ All add-ons below are in the Gallery as of the review date. Table 1 shows what a
 | Grid Planner | `scoverlay.com`, only when you press "Load ships" | – | Vehicle, location | – | – |
 | Life Signs | – | – | Vital signs, events | – | – |
 | MouseMover | – | – | – | Yes: moves the mouse when you are idle | – |
-| Omnia | `scoverlay.it-en.ch`; images on demand from `media.starcitizen.tools`, `cstone.space`, `cdn.star-citizen.wiki`; the speech package from `huggingface.co` and its download servers, only if you press "Load now" | `global.ini`, `Data.p4k`, `Game.log` (incl. backups) | Location, vehicle | – | – |
+| Omnia | `scoverlay.it-en.ch`, `scoverlay.com`; images on demand from `media.starcitizen.tools`, `cstone.space`, `cdn.star-citizen.wiki`; the speech package from `huggingface.co` and its download servers, only if you press "Load now" | `global.ini`, `Data.p4k`, `Game.log` (incl. backups) | Location, vehicle | – | – |
 | OreScout | `scoverlay.it-en.ch` | – | Location, seat mode | – | – |
 | OrgaStorage | `scoverlay.it-en.ch` (reads **and sends**) | – | – | – | – |
 | QuickSheets | – | – | Location | – | – |
@@ -216,7 +222,7 @@ Paths without a drive are below `%AppData%\SCOverlay\`. Unless stated otherwise,
 | Grid Planner | Ship list and your cargo plan including the ship, in `AddonData\GridPlanr\`. |
 | Life Signs | Only settings and two warning tones. Your vital signs are not stored. |
 | MouseMover | Settings only. |
-| Omnia | Search index, details and images in `Omnia\`, plus the English texts of the game and the speech package if you load it (can be deleted in the same window). Also what you put into or took out of station storage and crates, according to the game log. The list stays on your PC and can be switched off in the launcher. |
+| Omnia | Search index, lists of game data, details and images in `Omnia\`, plus the English texts of the game and the speech package if you load it (can be deleted in the same window). Also what you put into or took out of station storage and crates, according to the game log. The list stays on your PC and can be switched off in the launcher. |
 | OreScout | Cache of the mining data. |
 | OrgaStorage | The device token in `OrgaStorage\`, DPAPI-encrypted under your Windows user, never in `settings.json`. Encrypted the same way in `texte.dat`: titles and text cells of the tables you opened, so they can be searched on your PC. The file is not sent and is deleted when the PC is disconnected from the account. |
 | QuickSheets | Settings only. Your maps are images you put in `QuickSheets\Karten\`. Maps from the add-on's old `sheets` folder are copied there. |
@@ -241,6 +247,8 @@ Paths without a drive are below `%AppData%\SCOverlay\`. Unless stated otherwise,
 - **Ship Voices** plays ready-made recordings that come with the add-on. The voices are computer-generated, no real person was imitated. It does not listen and needs no microphone. If the diagnostic log is on, it records for each message what the ship showed at that moment, such as speed and hull condition, but not your name or location.
 - **Omnia and your microphone.** Voice search is off by default. If you switch it on, Omnia opens your microphone after you press the key and right after it asks you something, until you pause. If you also switch on "Hey Omnia", the microphone stays open while Star Citizen is running or Omnia is on screen. The sound is processed on your PC, is not stored and is not sent anywhere. Omnia loads the entry it found from my website, as it does when you click one.
 - **Omnia's speech package.** Listening and reading aloud need a speech package (about 350 MB in total). Omnia only downloads it when you click "Load now", straight from Hugging Face. Hugging Face sees your IP address when you do. Omnia checks every file against a fixed checksum. Reading aloud happens on your PC with a computer voice, the text is not sent anywhere.
+- **Game data in Omnia.** At start and every three hours after that, Omnia fetches whole public lists of game data from `scoverlay.com`, each at most every two hours. It only sends which list it wants and which version you already have, never anything about you, your character or your search.
+- **OrgaStorage in Omnia.** If you use both add-ons, Omnia finds titles and text cells of the tables you opened in OrgaStorage. This happens on your PC. Omnia stores none of it and sends none of it.
 - **Game texts in Omnia** appear in the language of SCOverlay. If the English ones are missing, Omnia reads them once per game version from `Data.p4k`. The file is only read, and none of it is sent anywhere.
 - **Cinematic Arrival** remembers when you were last at a station or in a city, so it can show "last visit 3 days ago". It makes no internet connection. The melodies are computer-generated and come with the add-on.
 - **Wingman** works only while it is enabled and starts disabled on every launch. If the diagnostic log is on, it also contains the player ID of whoever shared a contract.
@@ -262,6 +270,8 @@ Reports about add-ons are welcome in all of these places too. SCOverlay is a spa
 
 ## 8. History of this document
 
+- 1 January 2027: Omnia 0.4.2.0 fetches lists of game data from `scoverlay.com` and searches opened OrgaStorage tables on your PC.
+- 1 January 2027: version 0.1.3.0. *Graphics & FPS* changes single settings of the game when you click. Add-ons can open other add-ons and install them after you say yes. More live data on surroundings, state of the game, role on board and weapons.
 - 1 January 2027: OrgaStorage 0.2.0.0 keeps titles and text cells of opened tables encrypted on your PC.
 - 31 December 2026: Ship Workshop 0.2.1.0 and Grid Planner 0.1.1.0 load their lists from `scoverlay.com` instead of `api.star-citizen.wiki`. Ship Workshop searches on your PC, keeps the lists there and also loads them when you open "Opponent".
 - 31 December 2026: when you split by time, Crew Split stores the duration per person; ExecTimer stores the ticked boards and running clocks.
