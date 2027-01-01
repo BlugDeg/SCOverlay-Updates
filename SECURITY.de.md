@@ -218,7 +218,7 @@ Pfade ohne Laufwerk liegen unter `%AppData%\SCOverlay\`. Wo nichts anderes steht
 | MouseMover | Nur Einstellungen. |
 | Omnia | Suchindex, Einzelheiten und Bilder in `Omnia\`, dazu die englischen Texte des Spiels und das Sprachpaket, falls du es lädst (im selben Fenster wieder löschbar). Dazu, was du laut Spielprotokoll in Stationslager und Kisten gelegt oder herausgenommen hast. Die Liste bleibt auf deinem PC und lässt sich im Launcher abschalten. |
 | OreScout | Zwischenspeicher der Bergbaudaten. |
-| OrgaStorage | Das Geräte-Token in `OrgaStorage\`, DPAPI-verschlüsselt unter deinem Windows-Benutzer, nie in `settings.json`. |
+| OrgaStorage | Das Geräte-Token in `OrgaStorage\`, DPAPI-verschlüsselt unter deinem Windows-Benutzer, nie in `settings.json`. Ebenso verschlüsselt in `texte.dat`: Titel und Textzellen der Tabellen, die du geöffnet hast, damit sie sich auf deinem PC durchsuchen lassen. Die Datei wird nicht gesendet und beim Trennen vom Konto gelöscht. |
 | QuickSheets | Nur Einstellungen. Deine Karten sind Bilder, die du in `QuickSheets\Karten\` legst. Karten aus dem alten Ordner `sheets` des Addons werden dorthin kopiert. |
 | Ready Timer | Deine Abholscheine: Art, Zeit, was und wo, in `ReadyTimer\`. |
 | RepTracker | Aufträge, Auftraggeber und Ruf sowie die Bilder der letzten Messung in `RepTracker\`. Eines davon kann deinen ganzen Bildschirm zeigen. |
@@ -262,6 +262,7 @@ Meldungen zu Addons sind überall ebenfalls willkommen. SCOverlay ist ein Projek
 
 ## 8. Änderungen an diesem Dokument
 
+- 1. Januar 2027: OrgaStorage 0.2.0.0 behält Titel und Textzellen geöffneter Tabellen verschlüsselt auf deinem PC.
 - 31. Dezember 2026: Ship Workshop 0.2.1.0 und Grid Planner 0.1.1.0 laden ihre Listen von `scoverlay.com` statt von `api.star-citizen.wiki`. Ship Workshop sucht auf deinem PC, behält die Listen dort und lädt sie auch, wenn du „Gegner" öffnest.
 - 31. Dezember 2026: Crew Split speichert beim Teilen nach Zeit die Dauer je Person, ExecTimer die abgehakten Boards und laufenden Uhren.
 - 30. Dezember 2026: Sprache und Spieltexte in Omnia ergänzt.
