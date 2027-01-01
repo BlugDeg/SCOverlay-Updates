@@ -218,7 +218,7 @@ Paths without a drive are below `%AppData%\SCOverlay\`. Unless stated otherwise,
 | MouseMover | Settings only. |
 | Omnia | Search index, details and images in `Omnia\`, plus the English texts of the game and the speech package if you load it (can be deleted in the same window). Also what you put into or took out of station storage and crates, according to the game log. The list stays on your PC and can be switched off in the launcher. |
 | OreScout | Cache of the mining data. |
-| OrgaStorage | The device token in `OrgaStorage\`, DPAPI-encrypted under your Windows user, never in `settings.json`. |
+| OrgaStorage | The device token in `OrgaStorage\`, DPAPI-encrypted under your Windows user, never in `settings.json`. Encrypted the same way in `texte.dat`: titles and text cells of the tables you opened, so they can be searched on your PC. The file is not sent and is deleted when the PC is disconnected from the account. |
 | QuickSheets | Settings only. Your maps are images you put in `QuickSheets\Karten\`. Maps from the add-on's old `sheets` folder are copied there. |
 | Ready Timer | Your pickup slips: type, time, what and where, in `ReadyTimer\`. |
 | RepTracker | Contracts, contractors and reputation, plus the images of the last measurement, in `RepTracker\`. One of them can show your whole screen. |
@@ -262,6 +262,7 @@ Reports about add-ons are welcome in all of these places too. SCOverlay is a spa
 
 ## 8. History of this document
 
+- 1 January 2027: OrgaStorage 0.2.0.0 keeps titles and text cells of opened tables encrypted on your PC.
 - 31 December 2026: Ship Workshop 0.2.1.0 and Grid Planner 0.1.1.0 load their lists from `scoverlay.com` instead of `api.star-citizen.wiki`. Ship Workshop searches on your PC, keeps the lists there and also loads them when you open "Opponent".
 - 31 December 2026: when you split by time, Crew Split stores the duration per person; ExecTimer stores the ticked boards and running clocks.
 - 30 December 2026: added speech and game texts in Omnia.
