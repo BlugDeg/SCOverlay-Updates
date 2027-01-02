@@ -74,7 +74,7 @@ SCOverlay and all addons are free. There is no licence key and no subscription, 
 ## Download and install
 
 1. **Download the installer:** https://scoverlay.com/download/core
-   The website is the source of truth. The releases on this GitHub page are old.
+   The website is the source of truth. The releases on this GitHub page may be older.
 2. **Run the file.** Windows warns you because it is not signed. Choose *More info → Run anyway*. Why that is and how to check the file first is explained in [Security and privacy](../SECURITY.md).
 3. **Start SCOverlay.** A short tour shows you everything. At the end you choose your addons.
 4. **Launch Star Citizen** and press <kbd>Shift</kbd> + <kbd>F10</kbd>.
