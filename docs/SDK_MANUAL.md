@@ -20,7 +20,7 @@
 <p align="center">
   <strong>From an empty project to your own addon.</strong>
   <br>
-  <em>For SCOverlay 0.1.2</em>
+  <em>For SCOverlay 0.1.3</em>
 </p>
 
 <!-- Badges -->
@@ -175,6 +175,8 @@ An addon can do everything on the PC that SCOverlay can. It is best to publish t
 
 Turn on **Write a log** under **Settings** in the launcher and restart. The log `%AppData%\SCOverlay\debug.log` tells you what happened while loading. You can also watch messages live in the developer console (`Ctrl+Shift+D`).
 
+An addon that does not start is listed under **My addons** in red with "Did not start".
+
 | What you see | Cause |
 | :--- | :--- |
 | The log does not mention your addon | Folder and DLL have different names. Correct: `addons\MyAddon\MyAddon.dll`. |
@@ -246,6 +248,34 @@ _host.Sound.PlayFile(System.IO.Path.Combine(folder, "ding.wav"), 0.5f);
 
 This tells you where Star Citizen is installed: `Kanalordner` (channel folder), `Kanal` (channel), `GameLog`, `LogBackups`, `GlobalIni` and more. `Geaendert` reports a change. **Check `Bekannt` (known) first.** If it is `false`, the paths are `null`. Do not guess a path then.
 
+### Other addons (`host.Addons`), new in 0.1.3
+
+Your addon can list other addons, open them and install them from the Gallery. The `Id` is the folder name, for example `OrgaStorageAddon`:
+
+```csharp
+// using System; using System.Linq; using System.Runtime.CompilerServices;
+private void OpenOrInstall(string id)   // only after the user clicked
+{
+    try { OpenOrInstallNow(id); }
+    catch (Exception ex) when (ex is MissingMethodException or TypeLoadException)
+    { /* older SCOverlay: offer nothing */ }
+}
+
+[MethodImpl(MethodImplOptions.NoInlining)]
+private void OpenOrInstallNow(string id)
+{
+    var addons = _host!.Addons;
+    var zustand = addons?.Liste.FirstOrDefault(a => a.Id == id)?.Zustand;
+    if (zustand == AddonZustand.Bereit) addons!.Oeffne(id);
+    else if (zustand == AddonZustand.NichtInstalliert) _ = addons!.InstalliereAsync(id);
+}
+```
+
+- **`Liste`** (list) contains the installed addons and all from the Gallery, each with `Id`, `Name`, `Beschreibung` (description) and `Zustand` (state: `Bereit` = ready, `NichtInstalliert` = not installed). Call `LadeAsync()` (load) first, for example when your window opens. In `Initialize` the list is still empty.
+- **`Geaendert`** (changed) reports every change of the list. Unsubscribe in `Shutdown`.
+- **SCOverlay itself asks the user before every installation** and names your addon. Without a yes nothing happens, and `InstalliereAsync` returns `false`. The new addon only runs after SCOverlay has been restarted.
+- Wait for `InstalliereAsync` with `await`. `.Result` and `.Wait()` freeze SCOverlay.
+
 ---
 
 ## 6. Live data from the game
@@ -282,12 +312,31 @@ public void Shutdown() => _live?.Dispose();
 | `Ort` (place) | System, planet, moon, place, jurisdiction, armistice zone |
 | `Auftrag` (mission) | The mission tracked in the game with title, objective and progress |
 | `Fahrzeug` (vehicle) | Name, class, manufacturer, condition |
-| `Fahrzeug`, **new in 0.1.2** | Shields, flight values, fuel, warning lights, quantum travel, master mode, power, doors, decoys |
+| `Fahrzeug`, since 0.1.1 | Shields, flight values, fuel, warning lights, quantum travel, master mode, power, doors, decoys |
+| `Fahrzeug`, **new in 0.1.3** | Weapons of your own seat, exterior lights, heading, highest G-force, VTOL, flight assists, and for quantum travel the remaining distance, spooling and calibration |
+| `Spieler`, **new in 0.1.3** | Role on board, movement, pulse, intoxication |
+| `Umgebung` (surroundings), **new in 0.1.3** | Temperature, radiation, breathable air, pressure, gravity |
+| `Spiel` (game), **new in 0.1.3** | Main menu, loading or in game, pause menu open, game mode, performance |
 | `Ereignisse` (events) | For example died, revived, entered a seat |
 
 - **Your addon must also work without live data.** The user turns it on, and it can stop in the middle of the game. `Telemetrie.ZustandText` gives the reason in the user's language.
 - **Use `Kennung` (id) and `Klasse` (class) for lookups.** The displayed names depend on the game language.
+- **`Spiel.Leistung` (performance) is usually missing.** Frame rate, ping and server values only arrive if the user also turns on "Game Telemetry Debug Info" in the game.
 - **You can only read.** Please also read the [CIG licence](https://github.com/cig-oss/starcitizen-sdk/blob/main/LICENSE). The data may not be used for automation, for example.
+
+**Guard new values:** What is new in 0.1.3 is missing in older versions. Read it in a method of its own:
+
+```csharp
+// in your handler
+try { ReadNewValues(d); }
+catch (Exception ex) when (ex is MissingMethodException or TypeLoadException) { }
+
+[MethodImpl(MethodImplOptions.NoInlining)]
+private void ReadNewValues(TelemetrieDaten d)
+{
+    double? gravity = d.Umgebung?.Schwerkraft;
+}
+```
 
 ---
 
@@ -388,10 +437,10 @@ Always use `{DynamicResource}` for colours. **Without the last line no key reach
 - **Catch errors.** An error in a thread of your own ends all of SCOverlay. Always use `try/catch` there.
 - **Stay fast.** Nobody switches off a slow addon. Load nothing large in `Draw` or on the UI thread, otherwise the overlay stutters for everyone.
 - **Never ship `SCOverlay.API.dll`.** An old copy can hide new functions.
-- **Older versions of SCOverlay.** If a new function is missing there, your addon disappears without a note in the launcher. So put new calls into a method of their own with `NoInlining`, and the `try/catch` around the call to it, as in chapter 6. This also applies to the values that are new in 0.1.2.
+- **Older versions of SCOverlay.** If a new function is missing there, your addon does not start, or it fails only when the call is made. So put new calls into a method of their own with `NoInlining`, and the `try/catch` around the call to it, as in chapters 5 and 6.
 - **Existing addons keep working.** We only add to the interface and take nothing away.
 
-**Which version do I have?** The `SCOverlay.API.dll` here belongs to **SCOverlay 0.1.2**. The file properties still say 0.0.5.0. If you are missing `Fahrzeug.Schilde`, for example, download it again.
+**Which version do I have?** The `SCOverlay.API.dll` here belongs to **SCOverlay 0.1.3**. The file properties still say 0.0.5.0. If you are missing `host.Addons`, for example, download it again.
 
 ---
 
