@@ -191,21 +191,21 @@ All add-ons below are in the Gallery as of the review date. Table 1 shows what a
 | Cinematic Arrival | – | – | Location, jurisdiction, armistice, CrimeStat | – | – |
 | CitizenHauler | `api.uexcorp.space`, `scoverlay.it-en.ch`; to sign in, `scoverlay.com` opens in your browser | – | Location, balance, tracked contract | – | Yes, only when you press the photo button or the key that reads a contract (Insert by default) |
 | Crew Split | – | – | – | – | – |
-| ExecTimer | `scoverlay.it-en.ch` | – | Location (star system only) | – | – |
+| ExecTimer | `scoverlay.it-en.ch`, `scoverlay.com` | – | Location (star system only) | – | – |
 | Flight Log | – | – | Balance, vehicle, location, tracked contract, death and incapacitation; character name in memory only | – | – |
-| Grid Planner | `scoverlay.com`, only when you press "Load ships" | – | Vehicle, location | – | – |
+| Grid Planner | `scoverlay.com`, at start and when you press "Load ships" | – | Vehicle, location | – | – |
 | Life Signs | – | – | Vital signs, events | – | – |
 | MouseMover | – | – | – | Yes: moves the mouse when you are idle | – |
 | Omnia | `scoverlay.it-en.ch`, `scoverlay.com`; images on demand from `media.starcitizen.tools`, `cstone.space`, `cdn.star-citizen.wiki`; the speech package from `huggingface.co` and its download servers, only if you press "Load now" | `global.ini`, `Data.p4k`, `Game.log` (incl. backups) | Location, vehicle | – | – |
-| OreScout | `scoverlay.it-en.ch` | – | Location, seat mode | – | – |
+| OreScout | `scoverlay.com` | – | Location, seat mode | – | – |
 | OrgaStorage | `scoverlay.it-en.ch` (reads **and sends**) | – | – | – | – |
-| QuickSheets | – | – | Location | – | – |
+| QuickSheets | `scoverlay.com` | – | Location | – | – |
 | Ready Timer | – | – | Location, tracked contract | – | – |
-| RepTracker | – | `Game.log`, `global.ini` | Tracked contract | – | Yes, when you measure a reputation bar |
+| RepTracker | `scoverlay.com` | `Game.log` (incl. backups), `global.ini` | Tracked contract | – | Yes, when you measure a reputation bar |
 | Ship Voices | – | – | Vehicle with its condition, shields, fuel, flight values, warning lights and quantum travel; armistice; health | – | – |
-| Ship Workshop | `scoverlay.com`, only when you search, press "My ship" or open "Opponent" | – | Vehicle | – | – |
-| Wingman | – | `Game.log` | – | Yes: presses the accept key and can bring the game to the foreground | – |
-| Workbench | `scoverlay.it-en.ch`; to sign in, `scoverlay.com` opens in your browser; images on demand from `media.starcitizen.tools`, `cstone.space`, `cdn.star-citizen.wiki` | `Game.log` (incl. backups), `global.ini`, `build_manifest.id` | – | – | – |
+| Ship Workshop | `scoverlay.com`, at start and when you search, press "My ship" or open "Opponent" | – | Vehicle | – | – |
+| Wingman | – | `Game.log`, `global.ini` | – | Yes: presses the accept key and can bring the game to the foreground | – |
+| Workbench | `scoverlay.it-en.ch`, `scoverlay.com`; to sign in, `scoverlay.com` opens in your browser; images on demand from `media.starcitizen.tools`, `cstone.space`, `cdn.star-citizen.wiki` | `Game.log` (incl. backups), `global.ini`, `build_manifest.id` | – | – | – |
 
 ### Table 2: what is stored on your PC
 
@@ -217,21 +217,21 @@ Paths without a drive are below `%AppData%\SCOverlay\`. Unless stated otherwise,
 | Cinematic Arrival | The time of your last visit to each station or city, at most 400 places, in plain text in `settings.json`. This is on at first. You can turn it off and delete the places in the launcher. |
 | CitizenHauler | History, favourites, cargo contracts it has read and the approved contracts of other players in `AddonData\CitizenHauler\`; your website sign-in, encrypted, in `Konto\geraet.dat`; prices and terminal photos in the add-on's folder. **The UEXCorp token and secret key are stored as plain text in `settings.json`.** |
 | Crew Split | The names and amounts you type in, in `CrewSplit\`. If you split by time, also how long each person was there. |
-| ExecTimer | Cache of the hangar cycle; in `settings.json`, which boards you ticked and which clocks you started. |
+| ExecTimer | Cache of the hangar cycle and a list of game data; in `settings.json`, which boards you ticked and which clocks you started. |
 | Flight Log | One file per play session in `FlightLog\`, plain text: times, ships, places, tracked contracts, deaths and balance changes. Your character name is not stored. It asks you before the first recording. You can delete single sessions or all of them in the add-on. |
-| Grid Planner | Ship list and your cargo plan including the ship, in `AddonData\GridPlanr\`. |
+| Grid Planner | Ship list, a list of game data and your cargo plan including the ship, in `AddonData\GridPlanr\`. |
 | Life Signs | Only settings and two warning tones. Your vital signs are not stored. |
 | MouseMover | Settings only. |
 | Omnia | Search index, lists of game data, details and images in `Omnia\`, plus the English texts of the game and the speech package if you load it (can be deleted in the same window). Also what you put into or took out of station storage and crates, according to the game log. The list stays on your PC and can be switched off in the launcher. |
-| OreScout | Cache of the mining data. |
+| OreScout | Cache of the mining data and a list of game data. |
 | OrgaStorage | The device token in `OrgaStorage\`, DPAPI-encrypted under your Windows user, never in `settings.json`. Encrypted the same way in `texte.dat`: titles and text cells of the tables you opened, so they can be searched on your PC. The file is not sent and is deleted when the PC is disconnected from the account. |
-| QuickSheets | Settings only. Your maps are images you put in `QuickSheets\Karten\`. Maps from the add-on's old `sheets` folder are copied there. |
+| QuickSheets | Settings and a list of game data. Your maps are images you put in `QuickSheets\Karten\`. Maps from the add-on's old `sheets` folder are copied there. |
 | Ready Timer | Your pickup slips: type, time, what and where, in `ReadyTimer\`. |
-| RepTracker | Contracts, contractors and reputation, plus the images of the last measurement, in `RepTracker\`. One of them can show your whole screen. |
+| RepTracker | Contracts, contractors and reputation, plus the images of the last measurement, in `RepTracker\`. One of them can show your whole screen. Also lists of game data. If RepTracker corrects old entries after you agree, it first makes a copy of them. |
 | Ship Voices | The ships you have flown, with voice, volume and switched-off messages, in `settings.json`. You can remove any ship from the list in the add-on. |
-| Ship Workshop | Upgrades you save, per ship, in `settings.json`. The public lists of ships and parts in `AddonData\ShipWorkshop\`. |
+| Ship Workshop | Upgrades you save, per ship, in `settings.json`. The public lists of ships, parts and other game data in `AddonData\ShipWorkshop\`. |
 | Wingman | Settings only. |
-| Workbench | Which blueprints you own, derived from your logs, and images. Also your parts list, the material stock you enter, your own blueprints and the approved ones of other players. Your website sign-in is stored encrypted in `Konto\geraet.dat`. |
+| Workbench | Which blueprints you own, derived from your logs, and images. Also a list of game data, your parts list, the material stock you enter, your own blueprints and the approved ones of other players. Your website sign-in is stored encrypted in `Konto\geraet.dat`. |
 
 ### What else you should know
 
@@ -248,6 +248,8 @@ Paths without a drive are below `%AppData%\SCOverlay\`. Unless stated otherwise,
 - **Omnia and your microphone.** Voice search is off by default. If you switch it on, Omnia opens your microphone after you press the key and right after it asks you something, until you pause. If you also switch on "Hey Omnia", the microphone stays open while Star Citizen is running or Omnia is on screen. The sound is processed on your PC, is not stored and is not sent anywhere. Omnia loads the entry it found from my website, as it does when you click one.
 - **Omnia's speech package.** Listening and reading aloud need a speech package (about 350 MB in total). Omnia only downloads it when you click "Load now", straight from Hugging Face. Hugging Face sees your IP address when you do. Omnia checks every file against a fixed checksum. Reading aloud happens on your PC with a computer voice, the text is not sent anywhere.
 - **Game data in Omnia.** At start and every three hours after that, Omnia fetches whole public lists of game data from `scoverlay.com`, each at most every two hours. It only sends which list it wants and which version you already have, never anything about you, your character or your search.
+- **Game data in other add-ons.** At start, RepTracker, Workbench, Grid Planner, Ship Workshop, QuickSheets, OreScout and ExecTimer fetch small public lists of game data from `scoverlay.com`, each at most every two hours. After that, Workbench and OreScout check for new data every three hours. They only send which list they want and which version you already have, never anything about you or your character. Without a connection, what is on your PC or in the add-on applies.
+- **RepTracker** loads a list of blueprints from `scoverlay.com` when you press the button in the "Goal" tab. To find contracts assigned to the wrong company, it reads your old game logs once, only on your PC.
 - **OrgaStorage in Omnia.** If you use both add-ons, Omnia finds titles and text cells of the tables you opened in OrgaStorage. This happens on your PC. Omnia stores none of it and sends none of it.
 - **Game texts in Omnia** appear in the language of SCOverlay. If the English ones are missing, Omnia reads them once per game version from `Data.p4k`. The file is only read, and none of it is sent anywhere.
 - **Cinematic Arrival** remembers when you were last at a station or in a city, so it can show "last visit 3 days ago". It makes no internet connection. The melodies are computer-generated and come with the add-on.
@@ -270,6 +272,7 @@ Reports about add-ons are welcome in all of these places too. SCOverlay is a spa
 
 ## 8. History of this document
 
+- 2 January 2027: RepTracker, Workbench, Grid Planner, Ship Workshop, QuickSheets, OreScout and ExecTimer fetch lists of game data from `scoverlay.com` at start. RepTracker reads old game logs once, Wingman also reads `global.ini`.
 - 1 January 2027: Omnia 0.4.2.0 fetches lists of game data from `scoverlay.com` and searches opened OrgaStorage tables on your PC.
 - 1 January 2027: version 0.1.3.0. *Graphics & FPS* changes single settings of the game when you click. Add-ons can open other add-ons and install them after you say yes. More live data on surroundings, state of the game, role on board and weapons.
 - 1 January 2027: OrgaStorage 0.2.0.0 keeps titles and text cells of opened tables encrypted on your PC.
